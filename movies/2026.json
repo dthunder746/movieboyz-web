@@ -23323,6 +23323,52 @@
       "status": "SCHEDULED"
     },
     {
+      "imdb_id": "tt37171180",
+      "title": "Artificial",
+      "release_date": "2026-12-25",
+      "budget": null,
+      "estimated_budget": false,
+      "season": "FALL",
+      "gross_td": null,
+      "days_running": null,
+      "daily_change": {},
+      "weekly_gross": {},
+      "gross": {},
+      "ratings": {
+        "fetched_at": "2026-11-30",
+        "imdb": {
+          "score": 73,
+          "votes": 449
+        },
+        "rt_critic": {
+          "score": 95,
+          "votes": 44
+        },
+        "rt_audience": {
+          "score": null,
+          "votes": null
+        },
+        "metacritic": {
+          "score": 75,
+          "votes": 21
+        },
+        "tmdb": {
+          "score": null,
+          "votes": null
+        },
+        "letterboxd": {
+          "score": 74,
+          "votes": 4317
+        },
+        "trakt": {
+          "score": 70,
+          "votes": 3
+        }
+      },
+      "released_digital": null,
+      "status": "SCHEDULED"
+    },
+    {
       "imdb_id": "tt37185884",
       "title": "Tom and Jerry: Forbidden Compass",
       "release_date": "2026-09-04",
