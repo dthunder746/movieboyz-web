@@ -1030,9 +1030,9 @@
     {
       "imdb_id": "tt28069611",
       "title": "Star Wars: Starfighter",
-      "release_date": "2027-05-26",
-      "budget": null,
-      "estimated_budget": false,
+      "release_date": "2027-05-28",
+      "budget": 175000000,
+      "estimated_budget": true,
       "season": null,
       "gross_td": null,
       "days_running": null,
