@@ -1076,54 +1076,6 @@
       "status": "SCHEDULED"
     },
     {
-      "imdb_id": "tt2918116",
-      "title": "Gremlins 3",
-      "release_date": "2027-11-19",
-      "budget": null,
-      "estimated_budget": false,
-      "season": null,
-      "gross_td": null,
-      "days_running": null,
-      "daily_change": {},
-      "weekly_gross": {},
-      "gross": {
-        "2026-07-31": 0
-      },
-      "ratings": {
-        "fetched_at": "2026-11-22",
-        "imdb": {
-          "score": null,
-          "votes": null
-        },
-        "rt_critic": {
-          "score": null,
-          "votes": null
-        },
-        "rt_audience": {
-          "score": null,
-          "votes": null
-        },
-        "metacritic": {
-          "score": null,
-          "votes": null
-        },
-        "tmdb": {
-          "score": null,
-          "votes": null
-        },
-        "letterboxd": {
-          "score": null,
-          "votes": null
-        },
-        "trakt": {
-          "score": 60,
-          "votes": 11
-        }
-      },
-      "released_digital": null,
-      "status": "SCHEDULED"
-    },
-    {
       "imdb_id": "tt29873948",
       "title": "The Legend of Zelda",
       "release_date": "2027-04-30",
@@ -1556,7 +1508,7 @@
     {
       "imdb_id": "tt32328541",
       "title": "The Lord of the Rings: The Hunt for Gollum",
-      "release_date": "2027-12-16",
+      "release_date": "2027-12-17",
       "budget": null,
       "estimated_budget": false,
       "season": null,
@@ -2507,7 +2459,7 @@
         }
       },
       "released_digital": null,
-      "status": "SCHEDULED"
+      "status": "DENIED"
     },
     {
       "imdb_id": "tt35606013",
@@ -3948,7 +3900,7 @@
     {
       "imdb_id": "tt39104938",
       "title": "Paranormal Activity Sequel",
-      "release_date": "2027-10-27",
+      "release_date": "2027-10-22",
       "budget": null,
       "estimated_budget": false,
       "season": null,
