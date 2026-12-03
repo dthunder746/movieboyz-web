@@ -281,10 +281,10 @@
         "2026-12-01": 20701750
       },
       "ratings": {
-        "fetched_at": "2026-12-03",
+        "fetched_at": "2026-12-04",
         "imdb": {
           "score": 77,
-          "votes": 3113
+          "votes": 3123
         },
         "rt_critic": {
           "score": 71,
@@ -1050,14 +1050,14 @@
         "2026-12-01": 33270967
       },
       "ratings": {
-        "fetched_at": "2026-12-03",
+        "fetched_at": "2026-12-04",
         "imdb": {
           "score": 82,
-          "votes": 15705
+          "votes": 16246
         },
         "rt_critic": {
           "score": 90,
-          "votes": 213
+          "votes": 214
         },
         "rt_audience": {
           "score": 98,
@@ -1065,22 +1065,22 @@
         },
         "metacritic": {
           "score": 68,
-          "votes": 46
+          "votes": 47
         },
         "tmdb": {
-          "score": 84,
-          "votes": 104
+          "score": 83,
+          "votes": 116
         },
         "letterboxd": {
           "score": 76,
-          "votes": 114328
+          "votes": 122418
         },
         "trakt": {
           "score": 86,
-          "votes": 599
+          "votes": 646
         }
       },
-      "released_digital": null,
+      "released_digital": "2026-12-15",
       "status": "SCHEDULED"
     },
     {
@@ -2279,10 +2279,10 @@
         "2026-11-29": 3161377
       },
       "ratings": {
-        "fetched_at": "2026-12-03",
+        "fetched_at": "2026-12-04",
         "imdb": {
           "score": 64,
-          "votes": 3044
+          "votes": 3049
         },
         "rt_critic": {
           "score": 25,
@@ -2297,8 +2297,8 @@
           "votes": 28
         },
         "tmdb": {
-          "score": 61,
-          "votes": 36
+          "score": 62,
+          "votes": 37
         },
         "letterboxd": {
           "score": 62,
@@ -2309,7 +2309,7 @@
           "votes": 148
         }
       },
-      "released_digital": "2026-12-08",
+      "released_digital": null,
       "status": "SCHEDULED"
     },
     {
@@ -3116,14 +3116,14 @@
         "2026-12-01": 45896528
       },
       "ratings": {
-        "fetched_at": "2026-12-03",
+        "fetched_at": "2026-12-04",
         "imdb": {
           "score": 81,
-          "votes": 31395
+          "votes": 31810
         },
         "rt_critic": {
-          "score": 94,
-          "votes": 277
+          "score": 93,
+          "votes": 279
         },
         "rt_audience": {
           "score": 92,
@@ -3134,16 +3134,16 @@
           "votes": 52
         },
         "tmdb": {
-          "score": 79,
-          "votes": 353
+          "score": 78,
+          "votes": 370
         },
         "letterboxd": {
           "score": 82,
-          "votes": 379141
+          "votes": 390032
         },
         "trakt": {
           "score": 81,
-          "votes": 934
+          "votes": 968
         }
       },
       "released_digital": null,
@@ -3322,7 +3322,7 @@
         "2026-11-29": 171741705
       },
       "ratings": {
-        "fetched_at": "2026-12-03",
+        "fetched_at": "2026-12-04",
         "imdb": {
           "score": null,
           "votes": null
@@ -3387,34 +3387,34 @@
         "2026-12-01": 8075364
       },
       "ratings": {
-        "fetched_at": "2026-12-03",
+        "fetched_at": "2026-12-04",
         "imdb": {
           "score": 70,
-          "votes": 896
+          "votes": 974
         },
         "rt_critic": {
-          "score": 20,
-          "votes": 25
+          "score": 22,
+          "votes": 27
         },
         "rt_audience": {
           "score": 93,
-          "votes": 250
+          "votes": 500
         },
         "metacritic": {
           "score": 35,
           "votes": 8
         },
         "tmdb": {
-          "score": 87,
-          "votes": 7
+          "score": 89,
+          "votes": 8
         },
         "letterboxd": {
           "score": 52,
-          "votes": 3581
+          "votes": 4194
         },
         "trakt": {
-          "score": 74,
-          "votes": 21
+          "score": 72,
+          "votes": 27
         }
       },
       "released_digital": null,
@@ -3850,30 +3850,30 @@
         "2026-10-12": 0
       },
       "ratings": {
-        "fetched_at": "2026-12-01",
+        "fetched_at": "2026-12-04",
         "imdb": {
           "score": 75,
-          "votes": 403
+          "votes": 421
         },
         "rt_critic": {
-          "score": 90,
-          "votes": 62
+          "score": 89,
+          "votes": 76
         },
         "rt_audience": {
           "score": null,
           "votes": null
         },
         "metacritic": {
-          "score": 73,
-          "votes": 21
+          "score": 74,
+          "votes": 27
         },
         "tmdb": {
-          "score": 90,
-          "votes": 1
+          "score": 91,
+          "votes": 4
         },
         "letterboxd": {
           "score": 74,
-          "votes": 4762
+          "votes": 4910
         },
         "trakt": {
           "score": 82,
@@ -4108,10 +4108,10 @@
         "2026-12-01": 74312364
       },
       "ratings": {
-        "fetched_at": "2026-12-03",
+        "fetched_at": "2026-12-04",
         "imdb": {
           "score": 86,
-          "votes": 35853
+          "votes": 36008
         },
         "rt_critic": {
           "score": 97,
@@ -4547,7 +4547,7 @@
         "2026-11-29": 2520401
       },
       "ratings": {
-        "fetched_at": "2026-12-03",
+        "fetched_at": "2026-12-04",
         "imdb": {
           "score": 39,
           "votes": 187
@@ -5040,10 +5040,10 @@
         "2026-12-01": 81893534
       },
       "ratings": {
-        "fetched_at": "2026-12-03",
+        "fetched_at": "2026-12-04",
         "imdb": {
           "score": 65,
-          "votes": 2552
+          "votes": 2578
         },
         "rt_critic": {
           "score": 49,
@@ -5732,7 +5732,7 @@
         "2026-04-13": 0
       },
       "ratings": {
-        "fetched_at": "2026-11-27",
+        "fetched_at": "2026-12-04",
         "imdb": {
           "score": null,
           "votes": null
@@ -6646,10 +6646,10 @@
         "2026-10-15": 33591173
       },
       "ratings": {
-        "fetched_at": "2026-12-03",
+        "fetched_at": "2026-12-04",
         "imdb": {
           "score": 39,
-          "votes": 29979
+          "votes": 29991
         },
         "rt_critic": {
           "score": 21,
@@ -7470,10 +7470,10 @@
         "2026-12-01": 198568257
       },
       "ratings": {
-        "fetched_at": "2026-12-03",
+        "fetched_at": "2026-12-04",
         "imdb": {
           "score": 82,
-          "votes": 46888
+          "votes": 47007
         },
         "rt_critic": {
           "score": 78,
@@ -9834,7 +9834,7 @@
         "2026-11-30": 0
       },
       "ratings": {
-        "fetched_at": "2026-12-01",
+        "fetched_at": "2026-12-04",
         "imdb": {
           "score": null,
           "votes": null
@@ -9860,8 +9860,8 @@
           "votes": null
         },
         "trakt": {
-          "score": 100,
-          "votes": 1
+          "score": 85,
+          "votes": 4
         }
       },
       "released_digital": null,
@@ -9882,7 +9882,7 @@
         "2026-07-16": 0
       },
       "ratings": {
-        "fetched_at": "2026-11-27",
+        "fetched_at": "2026-12-04",
         "imdb": {
           "score": null,
           "votes": null
@@ -10017,7 +10017,7 @@
         "2026-07-16": 0
       },
       "ratings": {
-        "fetched_at": "2026-12-03",
+        "fetched_at": "2026-12-04",
         "imdb": {
           "score": null,
           "votes": null
@@ -11045,10 +11045,10 @@
         "2026-11-26": 5212443
       },
       "ratings": {
-        "fetched_at": "2026-12-03",
+        "fetched_at": "2026-12-04",
         "imdb": {
-          "score": 76,
-          "votes": 1294
+          "score": 77,
+          "votes": 1306
         },
         "rt_critic": {
           "score": 55,
@@ -11781,10 +11781,10 @@
         "2026-11-19": 51050116
       },
       "ratings": {
-        "fetched_at": "2026-12-03",
+        "fetched_at": "2026-12-04",
         "imdb": {
           "score": 75,
-          "votes": 49266
+          "votes": 49325
         },
         "rt_critic": {
           "score": 53,
@@ -11800,7 +11800,7 @@
         },
         "tmdb": {
           "score": 75,
-          "votes": 544
+          "votes": 545
         },
         "letterboxd": {
           "score": 78,
@@ -13392,10 +13392,10 @@
         "2026-11-29": 196855
       },
       "ratings": {
-        "fetched_at": "2026-12-03",
+        "fetched_at": "2026-12-04",
         "imdb": {
           "score": 80,
-          "votes": 1536
+          "votes": 1556
         },
         "rt_critic": {
           "score": 96,
@@ -14293,34 +14293,34 @@
         "2026-04-13": 0
       },
       "ratings": {
-        "fetched_at": "2026-11-30",
+        "fetched_at": "2026-12-04",
         "imdb": {
           "score": null,
           "votes": null
         },
         "rt_critic": {
-          "score": null,
-          "votes": null
+          "score": 50,
+          "votes": 18
         },
         "rt_audience": {
           "score": null,
           "votes": null
         },
         "metacritic": {
-          "score": null,
-          "votes": null
+          "score": 43,
+          "votes": 8
         },
         "tmdb": {
-          "score": 58,
-          "votes": 2
+          "score": 68,
+          "votes": 10
         },
         "letterboxd": {
           "score": null,
           "votes": null
         },
         "trakt": {
-          "score": 72,
-          "votes": 18
+          "score": 75,
+          "votes": 32
         }
       },
       "released_digital": null,
@@ -15021,7 +15021,7 @@
         "2026-04-13": 0
       },
       "ratings": {
-        "fetched_at": "2026-11-27",
+        "fetched_at": "2026-12-04",
         "imdb": {
           "score": null,
           "votes": null
@@ -15047,8 +15047,8 @@
           "votes": null
         },
         "trakt": {
-          "score": 74,
-          "votes": 14
+          "score": 73,
+          "votes": 15
         }
       },
       "released_digital": null,
@@ -15103,10 +15103,10 @@
         "2026-12-01": 427254089
       },
       "ratings": {
-        "fetched_at": "2026-12-03",
+        "fetched_at": "2026-12-04",
         "imdb": {
           "score": 74,
-          "votes": 49722
+          "votes": 51531
         },
         "rt_critic": {
           "score": 67,
@@ -18777,10 +18777,10 @@
         "2026-12-01": 2830089
       },
       "ratings": {
-        "fetched_at": "2026-12-03",
+        "fetched_at": "2026-12-04",
         "imdb": {
           "score": 63,
-          "votes": 1726
+          "votes": 1736
         },
         "rt_critic": {
           "score": 76,
@@ -19103,10 +19103,10 @@
         "2026-11-29": 112978633
       },
       "ratings": {
-        "fetched_at": "2026-12-03",
+        "fetched_at": "2026-12-04",
         "imdb": {
           "score": 78,
-          "votes": 34741
+          "votes": 34954
         },
         "rt_critic": {
           "score": 91,
@@ -19253,14 +19253,14 @@
         "2026-12-01": 4414565
       },
       "ratings": {
-        "fetched_at": "2026-12-03",
+        "fetched_at": "2026-12-04",
         "imdb": {
           "score": 70,
-          "votes": 4041
+          "votes": 4288
         },
         "rt_critic": {
           "score": 88,
-          "votes": 168
+          "votes": 174
         },
         "rt_audience": {
           "score": 69,
@@ -19268,19 +19268,19 @@
         },
         "metacritic": {
           "score": 81,
-          "votes": 40
+          "votes": 41
         },
         "tmdb": {
-          "score": 73,
-          "votes": 41
+          "score": 70,
+          "votes": 59
         },
         "letterboxd": {
           "score": 68,
-          "votes": 65536
+          "votes": 75843
         },
         "trakt": {
-          "score": 66,
-          "votes": 154
+          "score": 65,
+          "votes": 177
         }
       },
       "released_digital": null,
@@ -20165,14 +20165,14 @@
         "2026-12-01": 131417683
       },
       "ratings": {
-        "fetched_at": "2026-12-03",
+        "fetched_at": "2026-12-04",
         "imdb": {
-          "score": 75,
-          "votes": 59227
+          "score": 74,
+          "votes": 60053
         },
         "rt_critic": {
           "score": 77,
-          "votes": 234
+          "votes": 235
         },
         "rt_audience": {
           "score": 94,
@@ -20183,16 +20183,16 @@
           "votes": 46
         },
         "tmdb": {
-          "score": 74,
-          "votes": 493
+          "score": 75,
+          "votes": 556
         },
         "letterboxd": {
           "score": 74,
-          "votes": 891886
+          "votes": 914202
         },
         "trakt": {
-          "score": 79,
-          "votes": 3421
+          "score": 78,
+          "votes": 3858
         }
       },
       "released_digital": "2026-12-08",
@@ -20296,10 +20296,10 @@
         "2026-12-01": 63538670
       },
       "ratings": {
-        "fetched_at": "2026-12-03",
+        "fetched_at": "2026-12-04",
         "imdb": {
           "score": 63,
-          "votes": 5321
+          "votes": 5913
         },
         "rt_critic": {
           "score": 37,
@@ -20962,7 +20962,7 @@
         "2026-04-13": 0
       },
       "ratings": {
-        "fetched_at": "2026-11-27",
+        "fetched_at": "2026-12-04",
         "imdb": {
           "score": null,
           "votes": null
@@ -21816,10 +21816,10 @@
         "2026-12-01": 18909557
       },
       "ratings": {
-        "fetched_at": "2026-12-03",
+        "fetched_at": "2026-12-04",
         "imdb": {
           "score": 65,
-          "votes": 5902
+          "votes": 5944
         },
         "rt_critic": {
           "score": 41,
@@ -22281,10 +22281,10 @@
         "2026-12-01": 5000630
       },
       "ratings": {
-        "fetched_at": "2026-12-03",
+        "fetched_at": "2026-12-04",
         "imdb": {
           "score": 78,
-          "votes": 5117
+          "votes": 5630
         },
         "rt_critic": {
           "score": 77,
@@ -22299,8 +22299,8 @@
           "votes": 50
         },
         "tmdb": {
-          "score": 79,
-          "votes": 35
+          "score": 78,
+          "votes": 38
         },
         "letterboxd": {
           "score": 72,
@@ -22396,14 +22396,14 @@
         "2026-11-20": 0
       },
       "ratings": {
-        "fetched_at": "2026-11-30",
+        "fetched_at": "2026-12-04",
         "imdb": {
-          "score": 72,
-          "votes": 615
+          "score": 71,
+          "votes": 700
         },
         "rt_critic": {
-          "score": 81,
-          "votes": 64
+          "score": 80,
+          "votes": 107
         },
         "rt_audience": {
           "score": null,
@@ -22411,19 +22411,19 @@
         },
         "metacritic": {
           "score": 72,
-          "votes": 21
+          "votes": 27
         },
         "tmdb": {
-          "score": null,
-          "votes": null
+          "score": 63,
+          "votes": 8
         },
         "letterboxd": {
           "score": 70,
-          "votes": 8088
+          "votes": 9652
         },
         "trakt": {
           "score": 68,
-          "votes": 12
+          "votes": 16
         }
       },
       "released_digital": null,
@@ -22518,10 +22518,10 @@
         "2026-11-29": 5722750
       },
       "ratings": {
-        "fetched_at": "2026-12-03",
+        "fetched_at": "2026-12-04",
         "imdb": {
           "score": 73,
-          "votes": 3694
+          "votes": 3714
         },
         "rt_critic": {
           "score": 97,
@@ -23610,10 +23610,10 @@
         "2026-12-01": 855808
       },
       "ratings": {
-        "fetched_at": "2026-12-03",
+        "fetched_at": "2026-12-04",
         "imdb": {
           "score": 76,
-          "votes": 3431
+          "votes": 3508
         },
         "rt_critic": {
           "score": 95,
@@ -24387,17 +24387,17 @@
         "2026-12-01": 1182830
       },
       "ratings": {
-        "fetched_at": "2026-12-03",
+        "fetched_at": "2026-12-04",
         "imdb": {
           "score": 78,
-          "votes": 1311
+          "votes": 1381
         },
         "rt_critic": {
           "score": 85,
-          "votes": 117
+          "votes": 137
         },
         "rt_audience": {
-          "score": 97,
+          "score": 95,
           "votes": 100
         },
         "metacritic": {
@@ -24405,16 +24405,16 @@
           "votes": 35
         },
         "tmdb": {
-          "score": 90,
-          "votes": 3
+          "score": 80,
+          "votes": 5
         },
         "letterboxd": {
           "score": 78,
-          "votes": 18915
+          "votes": 21394
         },
         "trakt": {
-          "score": 80,
-          "votes": 32
+          "score": 79,
+          "votes": 35
         }
       },
       "released_digital": null,
@@ -25195,10 +25195,10 @@
         "2026-11-29": 6836088
       },
       "ratings": {
-        "fetched_at": "2026-12-03",
+        "fetched_at": "2026-12-04",
         "imdb": {
           "score": 81,
-          "votes": 4998
+          "votes": 5221
         },
         "rt_critic": {
           "score": 98,
@@ -25264,10 +25264,10 @@
         "2026-12-01": 57546564
       },
       "ratings": {
-        "fetched_at": "2026-12-03",
+        "fetched_at": "2026-12-04",
         "imdb": {
-          "score": 67,
-          "votes": 3426
+          "score": 66,
+          "votes": 3727
         },
         "rt_critic": {
           "score": 67,
@@ -25647,10 +25647,10 @@
         "2026-12-01": 15441431
       },
       "ratings": {
-        "fetched_at": "2026-12-03",
+        "fetched_at": "2026-12-04",
         "imdb": {
           "score": 66,
-          "votes": 2325
+          "votes": 2368
         },
         "rt_critic": {
           "score": 40,
@@ -25738,10 +25738,10 @@
         "2026-09-02": 36421234
       },
       "ratings": {
-        "fetched_at": "2026-12-03",
+        "fetched_at": "2026-12-04",
         "imdb": {
           "score": 75,
-          "votes": 6552
+          "votes": 6556
         },
         "rt_critic": {
           "score": null,
@@ -25830,14 +25830,14 @@
         "2026-12-01": 109308146
       },
       "ratings": {
-        "fetched_at": "2026-12-03",
+        "fetched_at": "2026-12-04",
         "imdb": {
           "score": 72,
-          "votes": 18345
+          "votes": 18769
         },
         "rt_critic": {
           "score": 55,
-          "votes": 168
+          "votes": 173
         },
         "rt_audience": {
           "score": 90,
@@ -25849,15 +25849,15 @@
         },
         "tmdb": {
           "score": 75,
-          "votes": 238
+          "votes": 244
         },
         "letterboxd": {
           "score": 64,
-          "votes": 127344
+          "votes": 135195
         },
         "trakt": {
           "score": 76,
-          "votes": 1081
+          "votes": 1152
         }
       },
       "released_digital": "2026-12-29",
@@ -25887,7 +25887,7 @@
         "2026-09-09": 2000000
       },
       "ratings": {
-        "fetched_at": "2026-12-03",
+        "fetched_at": "2026-12-04",
         "imdb": {
           "score": 80,
           "votes": 140
