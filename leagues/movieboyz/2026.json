@@ -1,6 +1,6 @@
 {
   "contract_version": 3,
-  "generated_at": "2026-12-05T03:44:32.908133Z",
+  "generated_at": "2026-12-05T04:44:41.311209Z",
   "league_slug": "movieboyz",
   "league_name": "MovieBoyz",
   "year": 2026,
@@ -29881,8 +29881,8 @@
       "title": "Violent Night 2",
       "release_date": "2026-12-04",
       "season": "FALL",
-      "budget": null,
-      "breakeven": null,
+      "budget": 25000000,
+      "breakeven": 50000000,
       "user_id": null,
       "pick_type": null,
       "draft_pick": null,
@@ -30122,7 +30122,7 @@
         "2026-11-30": 0,
         "2026-12-01": 0,
         "2026-12-02": 0,
-        "2026-12-03": 950000
+        "2026-12-03": -49050000
       },
       "profit_td": null
     },
