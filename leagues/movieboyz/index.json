@@ -1,6 +1,6 @@
 {
   "contract_version": 3,
-  "generated_at": "2026-12-08T10:56:02.156839Z",
+  "generated_at": "2026-12-08T21:57:37.533278Z",
   "league_slug": "movieboyz",
   "league_name": "MovieBoyz",
   "all_time": [
@@ -32,8 +32,8 @@
       "user_id": "emerson",
       "username": "Emerson",
       "color": "#e15759",
-      "profit": 1479165834,
-      "gross": 2539665833.5,
+      "profit": 1479247223,
+      "gross": 2539747222.5,
       "breakeven": 1060500000,
       "bomb_impact_absorbed": -93367500,
       "bomb_impact_dealt": -156055975,
