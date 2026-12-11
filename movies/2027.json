@@ -1458,6 +1458,52 @@
       "status": "SCHEDULED"
     },
     {
+      "imdb_id": "tt31970593",
+      "title": "Witch on the Holy Night",
+      "release_date": "2027-01-29",
+      "budget": null,
+      "estimated_budget": false,
+      "season": null,
+      "gross_td": null,
+      "days_running": null,
+      "daily_change": {},
+      "weekly_gross": {},
+      "gross": {},
+      "ratings": {
+        "fetched_at": "2026-12-12",
+        "imdb": {
+          "score": 79,
+          "votes": 77
+        },
+        "rt_critic": {
+          "score": null,
+          "votes": null
+        },
+        "rt_audience": {
+          "score": null,
+          "votes": null
+        },
+        "metacritic": {
+          "score": null,
+          "votes": null
+        },
+        "tmdb": {
+          "score": 90,
+          "votes": 1
+        },
+        "letterboxd": {
+          "score": null,
+          "votes": null
+        },
+        "trakt": {
+          "score": 70,
+          "votes": 5
+        }
+      },
+      "released_digital": null,
+      "status": "SCHEDULED"
+    },
+    {
       "imdb_id": "tt32102935",
       "title": "The Catch",
       "release_date": "2027-05-21",
@@ -1556,7 +1602,7 @@
     {
       "imdb_id": "tt32359344",
       "title": "Wife & Dog",
-      "release_date": "2027-02-19",
+      "release_date": "2027-02-12",
       "budget": null,
       "estimated_budget": false,
       "season": null,
