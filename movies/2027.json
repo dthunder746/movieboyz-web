@@ -1616,7 +1616,7 @@
         "2026-04-13": 0
       },
       "ratings": {
-        "fetched_at": "2026-11-22",
+        "fetched_at": "2026-12-14",
         "imdb": {
           "score": null,
           "votes": null
@@ -1904,10 +1904,10 @@
         "2026-11-20": 0
       },
       "ratings": {
-        "fetched_at": "2026-11-22",
+        "fetched_at": "2026-12-14",
         "imdb": {
           "score": 59,
-          "votes": 54
+          "votes": 65
         },
         "rt_critic": {
           "score": 64,
@@ -1927,11 +1927,11 @@
         },
         "letterboxd": {
           "score": 64,
-          "votes": 243
+          "votes": 256
         },
         "trakt": {
-          "score": 62,
-          "votes": 4
+          "score": 64,
+          "votes": 5
         }
       },
       "released_digital": null,
@@ -2044,7 +2044,7 @@
       "weekly_gross": {},
       "gross": {},
       "ratings": {
-        "fetched_at": "2026-12-07",
+        "fetched_at": "2026-12-14",
         "imdb": {
           "score": null,
           "votes": null
@@ -2332,7 +2332,7 @@
         "2026-07-31": 0
       },
       "ratings": {
-        "fetched_at": "2026-12-07",
+        "fetched_at": "2026-12-14",
         "imdb": {
           "score": null,
           "votes": null
@@ -2358,8 +2358,8 @@
           "votes": null
         },
         "trakt": {
-          "score": 80,
-          "votes": 29
+          "score": 79,
+          "votes": 31
         }
       },
       "released_digital": null,
@@ -2524,7 +2524,7 @@
         "2026-11-20": 0
       },
       "ratings": {
-        "fetched_at": "2026-12-07",
+        "fetched_at": "2026-12-14",
         "imdb": {
           "score": null,
           "votes": null
@@ -2572,7 +2572,7 @@
         "2026-04-13": 0
       },
       "ratings": {
-        "fetched_at": "2026-12-07",
+        "fetched_at": "2026-12-14",
         "imdb": {
           "score": null,
           "votes": null
@@ -2620,10 +2620,10 @@
         "2026-11-20": 0
       },
       "ratings": {
-        "fetched_at": "2026-12-07",
+        "fetched_at": "2026-12-14",
         "imdb": {
           "score": 78,
-          "votes": 853
+          "votes": 858
         },
         "rt_critic": {
           "score": 95,
@@ -2643,7 +2643,7 @@
         },
         "letterboxd": {
           "score": 70,
-          "votes": 1526
+          "votes": 1536
         },
         "trakt": {
           "score": 77,
@@ -2668,7 +2668,7 @@
         "2026-07-31": 0
       },
       "ratings": {
-        "fetched_at": "2026-12-07",
+        "fetched_at": "2026-12-14",
         "imdb": {
           "score": null,
           "votes": null
@@ -2812,7 +2812,7 @@
         "2026-11-20": 0
       },
       "ratings": {
-        "fetched_at": "2026-12-07",
+        "fetched_at": "2026-12-14",
         "imdb": {
           "score": null,
           "votes": null
@@ -3050,7 +3050,7 @@
         "2026-11-20": 0
       },
       "ratings": {
-        "fetched_at": "2026-12-07",
+        "fetched_at": "2026-12-14",
         "imdb": {
           "score": null,
           "votes": null
@@ -3098,7 +3098,7 @@
         "2026-11-20": 0
       },
       "ratings": {
-        "fetched_at": "2026-12-07",
+        "fetched_at": "2026-12-14",
         "imdb": {
           "score": null,
           "votes": null
@@ -3124,8 +3124,8 @@
           "votes": null
         },
         "trakt": {
-          "score": null,
-          "votes": 0
+          "score": 80,
+          "votes": 1
         }
       },
       "released_digital": null,
@@ -3242,10 +3242,10 @@
         "2026-11-20": 0
       },
       "ratings": {
-        "fetched_at": "2026-11-22",
+        "fetched_at": "2026-12-14",
         "imdb": {
           "score": 70,
-          "votes": 130
+          "votes": 149
         },
         "rt_critic": {
           "score": 100,
@@ -3264,12 +3264,12 @@
           "votes": null
         },
         "letterboxd": {
-          "score": 74,
-          "votes": 1416
+          "score": 76,
+          "votes": 1768
         },
         "trakt": {
-          "score": 78,
-          "votes": 5
+          "score": 81,
+          "votes": 8
         }
       },
       "released_digital": null,
@@ -4470,6 +4470,52 @@
       "status": "SCHEDULED"
     },
     {
+      "imdb_id": "tt44879019",
+      "title": "Cameron Winter at Carnegie Hall",
+      "release_date": "2027-01-29",
+      "budget": null,
+      "estimated_budget": false,
+      "season": null,
+      "gross_td": null,
+      "days_running": null,
+      "daily_change": {},
+      "weekly_gross": {},
+      "gross": {},
+      "ratings": {
+        "fetched_at": "2026-12-14",
+        "imdb": {
+          "score": 77,
+          "votes": 139
+        },
+        "rt_critic": {
+          "score": 100,
+          "votes": 20
+        },
+        "rt_audience": {
+          "score": null,
+          "votes": null
+        },
+        "metacritic": {
+          "score": 85,
+          "votes": 16
+        },
+        "tmdb": {
+          "score": 100,
+          "votes": 1
+        },
+        "letterboxd": {
+          "score": 86,
+          "votes": 9177
+        },
+        "trakt": {
+          "score": 93,
+          "votes": 5
+        }
+      },
+      "released_digital": null,
+      "status": "SCHEDULED"
+    },
+    {
       "imdb_id": "tt4540534",
       "title": "The Nightingale ",
       "release_date": "2027-03-19",
@@ -5058,7 +5104,7 @@
         "2026-04-13": 0
       },
       "ratings": {
-        "fetched_at": "2026-11-22",
+        "fetched_at": "2026-12-14",
         "imdb": {
           "score": null,
           "votes": null
