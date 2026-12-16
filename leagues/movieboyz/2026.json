@@ -1,6 +1,6 @@
 {
   "contract_version": 3,
-  "generated_at": "2026-12-15T22:20:38.377652Z",
+  "generated_at": "2026-12-16T00:20:56.170263Z",
   "league_slug": "movieboyz",
   "league_name": "MovieBoyz",
   "year": 2026,
@@ -1372,8 +1372,8 @@
       "title": "Dune: Part Three",
       "release_date": "2026-12-18",
       "season": "FALL",
-      "budget": 200000000,
-      "breakeven": 400000000,
+      "budget": 270000000,
+      "breakeven": 540000000,
       "user_id": "matt",
       "pick_type": "seasonal",
       "draft_pick": 2,
@@ -50516,7 +50516,7 @@
         "2026-12-14": -121949684
       },
       "total": 1343567419,
-      "slate_roi": 103.1328010556
+      "slate_roi": 93.8832224856
     },
     {
       "user_id": "chris",
