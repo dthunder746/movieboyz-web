@@ -1,6 +1,6 @@
 {
   "contract_version": 3,
-  "generated_at": "2026-12-22T22:34:35.350522Z",
+  "generated_at": "2026-12-22T23:34:43.766610Z",
   "league_slug": "movieboyz",
   "league_name": "MovieBoyz",
   "year": 2026,
@@ -33221,8 +33221,8 @@
       "title": "The Angry Birds Movie 3",
       "release_date": "2026-12-23",
       "season": "FALL",
-      "budget": null,
-      "breakeven": null,
+      "budget": 63000000,
+      "breakeven": 126000000,
       "user_id": null,
       "pick_type": null,
       "draft_pick": null,
@@ -33480,7 +33480,7 @@
         "2026-12-18": 0,
         "2026-12-19": 0,
         "2026-12-20": 0,
-        "2026-12-21": 65466
+        "2026-12-21": -125934534
       },
       "profit_td": null
     },
