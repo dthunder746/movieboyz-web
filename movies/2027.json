@@ -436,54 +436,6 @@
       "status": "SCHEDULED"
     },
     {
-      "imdb_id": "tt16911616",
-      "title": "Animal Friends",
-      "release_date": "2027-01-22",
-      "budget": null,
-      "estimated_budget": false,
-      "season": null,
-      "gross_td": null,
-      "days_running": null,
-      "daily_change": {},
-      "weekly_gross": {},
-      "gross": {
-        "2026-07-31": 0
-      },
-      "ratings": {
-        "fetched_at": "2026-12-20",
-        "imdb": {
-          "score": null,
-          "votes": null
-        },
-        "rt_critic": {
-          "score": null,
-          "votes": null
-        },
-        "rt_audience": {
-          "score": null,
-          "votes": null
-        },
-        "metacritic": {
-          "score": null,
-          "votes": null
-        },
-        "tmdb": {
-          "score": null,
-          "votes": null
-        },
-        "letterboxd": {
-          "score": null,
-          "votes": null
-        },
-        "trakt": {
-          "score": 10,
-          "votes": 3
-        }
-      },
-      "released_digital": null,
-      "status": "SCHEDULED"
-    },
-    {
       "imdb_id": "tt18795088",
       "title": "Day Drinker",
       "release_date": "2027-03-26",
@@ -3470,7 +3422,7 @@
     {
       "imdb_id": "tt37897207",
       "title": "The Revenge of La Llorona",
-      "release_date": "2027-02-26",
+      "release_date": "2027-05-21",
       "budget": null,
       "estimated_budget": false,
       "season": null,
@@ -4464,6 +4416,52 @@
         "trakt": {
           "score": null,
           "votes": 0
+        }
+      },
+      "released_digital": null,
+      "status": "SCHEDULED"
+    },
+    {
+      "imdb_id": "tt43683024",
+      "title": "Nasty",
+      "release_date": "2027-09-17",
+      "budget": null,
+      "estimated_budget": false,
+      "season": null,
+      "gross_td": null,
+      "days_running": null,
+      "daily_change": {},
+      "weekly_gross": {},
+      "gross": {},
+      "ratings": {
+        "fetched_at": "2026-12-24",
+        "imdb": {
+          "score": null,
+          "votes": null
+        },
+        "rt_critic": {
+          "score": null,
+          "votes": null
+        },
+        "rt_audience": {
+          "score": null,
+          "votes": null
+        },
+        "metacritic": {
+          "score": null,
+          "votes": null
+        },
+        "tmdb": {
+          "score": null,
+          "votes": null
+        },
+        "letterboxd": {
+          "score": null,
+          "votes": null
+        },
+        "trakt": {
+          "score": null,
+          "votes": null
         }
       },
       "released_digital": null,
