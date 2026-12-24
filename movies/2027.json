@@ -1602,6 +1602,52 @@
       "status": "SCHEDULED"
     },
     {
+      "imdb_id": "tt32367444",
+      "title": "Road house 2",
+      "release_date": "2027-03-31",
+      "budget": null,
+      "estimated_budget": false,
+      "season": null,
+      "gross_td": null,
+      "days_running": null,
+      "daily_change": {},
+      "weekly_gross": {},
+      "gross": {},
+      "ratings": {
+        "fetched_at": "2026-12-24",
+        "imdb": {
+          "score": null,
+          "votes": null
+        },
+        "rt_critic": {
+          "score": null,
+          "votes": null
+        },
+        "rt_audience": {
+          "score": null,
+          "votes": null
+        },
+        "metacritic": {
+          "score": null,
+          "votes": null
+        },
+        "tmdb": {
+          "score": null,
+          "votes": null
+        },
+        "letterboxd": {
+          "score": null,
+          "votes": null
+        },
+        "trakt": {
+          "score": 52,
+          "votes": 4
+        }
+      },
+      "released_digital": "2027-03-31",
+      "status": "SCHEDULED"
+    },
+    {
       "imdb_id": "tt32492552",
       "title": "The Exorcist: Martyrs",
       "release_date": "2027-03-12",
