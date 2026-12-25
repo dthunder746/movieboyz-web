@@ -13,6 +13,7 @@
 // Chart.js `interaction.mode: 'index'` lines the hover up across all of them.
 
 import { shiftIsoDate } from '../shared/format.js';
+import { movieSeries, slateSeries } from '../shared/score-fields.js';
 
 import { usernameMap } from './board.js';
 import { totalSeries } from './standings.js';
@@ -30,17 +31,24 @@ function valueAsOf(series, date) {
   return carried;
 }
 
-// Every date any line could plot: the Users' own series plus every Pick's, since
-// a Pick can carry Profit from before the first day its User was scored.
+// Every day from the first any line has a figure for to the last. A Pick can
+// carry Profit from before the first day its User was scored, and a series
+// recorded by change skips the days it did not move, so the gaps are filled in.
 function collectDates(campaign) {
   const dates = new Set();
   for (const user of campaign.users || []) {
-    for (const date of Object.keys(user.profit || {})) dates.add(date);
+    for (const date of Object.keys(slateSeries(user))) dates.add(date);
   }
   for (const movie of campaign.movies || []) {
-    for (const date of Object.keys(movie.profit || {})) dates.add(date);
+    for (const date of Object.keys(movieSeries(movie))) dates.add(date);
   }
-  return [...dates].sort();
+  const published = [...dates].sort();
+  if (published.length === 0) return [];
+
+  const last = published[published.length - 1];
+  const days = [];
+  for (let day = published[0]; day <= last; day = shiftIsoDate(day, 1)) days.push(day);
+  return days;
 }
 
 // The first index at or after a release, or -1 when the release falls past
@@ -82,7 +90,8 @@ function userLines(campaign, dates, users) {
 // line starts where the Movie did rather than being drawn flat along the axis
 // from the start of the Campaign.
 function movieLine(movie, dates) {
-  const published = Object.keys(movie.profit || {}).sort();
+  const profit = movieSeries(movie);
+  const published = Object.keys(profit).sort();
   if (published.length === 0) return null;
   const [firstDate] = published;
 
@@ -91,7 +100,7 @@ function movieLine(movie, dates) {
     label: movie.title,
     points: dates.map((date) => ({
       x: date,
-      y: date >= firstDate ? valueAsOf(movie.profit, date) / MILLION : null,
+      y: date >= firstDate ? valueAsOf(profit, date) / MILLION : null,
     })),
     releaseMarkers: {},
   };

@@ -9,22 +9,23 @@
 // its bomb exclusion was a scoring rule and ADR 0003 keeps those in one place.
 
 import { daysBetween } from '../shared/format.js';
+import { slateSeries } from '../shared/score-fields.js';
 
 import { usernameMap } from './board.js';
 
 // The per-day total, which the artifact does not publish: `users[].total` is a
 // single scalar for the latest scored day, while the chart needs a line. Summing
-// the two published series is the same join the processor made to produce that
+// the published series is the same join the processor made to produce that
 // scalar, and `agrees with the published total` in the tests holds it to it.
 //
-// Bomb Impact is held apart from Slate Profit precisely so a User's figure can be
-// explained back to what moved it (CONTEXT.md: Bomb impact), so the two stay
-// separate everywhere except here, where a single line is what is being drawn.
+// The total is the Slate Score, Bomb impact and Watch bonus. Contract 3 has no
+// Watch bonus.
 export function totalSeries(user) {
   const bombImpact = user.bomb_impact || {};
+  const watchBonus = user.watch_bonus || {};
   const series = {};
-  for (const [date, profit] of Object.entries(user.profit || {})) {
-    series[date] = profit + (bombImpact[date] || 0);
+  for (const [date, slate] of Object.entries(slateSeries(user))) {
+    series[date] = slate + (bombImpact[date] || 0) + (watchBonus[date] || 0);
   }
   return series;
 }
@@ -104,7 +105,7 @@ export function buildStandings(campaign, board) {
 
   const rows = (campaign.users || []).map((user) => {
     const slate = (campaign.movies || []).filter((movie) => movie.user_id === user.user_id);
-    const slateProfit = valueAt(user.profit, latestDate);
+    const slateProfit = valueAt(slateSeries(user), latestDate);
 
     const released = slate
       .filter((movie) => dated(movie) && movie.release_date <= latestDate)

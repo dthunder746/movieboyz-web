@@ -7,6 +7,8 @@
 // from the artifact's field names to the page's, plus the rank, which is the
 // row's own position.
 
+import { allTimeFigure } from '../shared/score-fields.js';
+
 // A figure the file does not carry. Absent rather than zero: the money
 // formatter draws a dash for one and "$0" for the other, and a User who has not
 // been measured is not a User who scored nothing.
@@ -31,7 +33,7 @@ export function buildAllTimeRows(landing) {
     // registry to look an id up in. A row that arrives without one still names
     // somebody rather than nobody.
     username: standing.username ?? standing.user_id,
-    profit: orNull(standing.profit),
+    profit: allTimeFigure(standing),
     // The two figures Profit is the difference of, with every bomb modelled as
     // a forced co-production (spec #58, decision 13). `breakeven` is that
     // co-production total and not an all-time break-even line: there is none,

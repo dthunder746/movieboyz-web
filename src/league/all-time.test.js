@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
+import { LANDING_CONTRACTS } from '../shared/testing/contracts.js';
+
 import { buildAllTimeRows } from './all-time.js';
 
 const LANDING = {
@@ -31,13 +33,15 @@ const LANDING = {
   ],
 };
 
-describe('buildAllTimeRows', () => {
+describe.each(LANDING_CONTRACTS)('buildAllTimeRows on $contract', ({ publish }) => {
+  const published = publish(LANDING);
+
   it('builds a row per User who has competed', () => {
-    expect(buildAllTimeRows(LANDING).map((row) => row.username)).toEqual(['Marcus', 'Chris']);
+    expect(buildAllTimeRows(published).map((row) => row.username)).toEqual(['Marcus', 'Chris']);
   });
 
   it('carries every figure the artifact publishes', () => {
-    expect(buildAllTimeRows(LANDING)[0]).toEqual({
+    expect(buildAllTimeRows(published)[0]).toEqual({
       rank: 1,
       userId: 'marcus',
       username: 'Marcus',
@@ -56,7 +60,7 @@ describe('buildAllTimeRows', () => {
   // that arrives out of order is a bug upstream, and re-sorting here would hide
   // it while making the site compute the one figure the League argues about.
   it('renders the published order rather than re-sorting it', () => {
-    const backwards = { all_time: [...LANDING.all_time].reverse() };
+    const backwards = { all_time: [...published.all_time].reverse() };
 
     expect(buildAllTimeRows(backwards).map((row) => row.username)).toEqual(['Chris', 'Marcus']);
     expect(buildAllTimeRows(backwards).map((row) => row.rank)).toEqual([1, 2]);
