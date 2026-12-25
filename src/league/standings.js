@@ -15,6 +15,8 @@
 // questions off the same file. The sort is what they have in common, and six
 // lines duplicated beats a dependency that misstates which page owns what.
 
+import { slateSeries } from '../shared/score-fields.js';
+
 // Highest total first. A User with no published total sorts last rather than to
 // the top, which is where an absent figure would otherwise land.
 function byTotalDescending(a, b) {
@@ -46,7 +48,7 @@ export function buildYearStandings(campaign) {
     // Held apart, as they are everywhere else: a bomb's Profit lands on every
     // Rostered User except the one who picked it, and a single combined figure
     // could not be explained back to what moved it (CONTEXT.md: Bomb impact).
-    slateProfit: valueAt(user.profit, latestDate),
+    slateProfit: valueAt(slateSeries(user), latestDate),
     bombImpact: valueAt(user.bomb_impact, latestDate),
     // Published, not derived. Excluding a bomb's Breakeven from its picker's
     // denominator is a scoring rule, and rules live in the processor

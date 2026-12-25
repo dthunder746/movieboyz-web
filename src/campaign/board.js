@@ -10,6 +10,8 @@
 // Pure: no fetching, no DOM. The caller decides which slices to load, which is
 // what `sliceYearsToFetch` answers.
 
+import { movieSeries } from '../shared/score-fields.js';
+
 // A User's id resolved to the name to show for them. The roster is the only
 // place the artifact publishes the pairing, and it is routinely a superset of
 // the Users a Campaign actually scored, so a name cannot be read off a scored
@@ -101,7 +103,7 @@ export function buildBoard(campaign, slices) {
       season: movie.season ?? null,
       budget: movie.budget ?? null,
       breakeven: movie.breakeven ?? null,
-      profit: movie.profit || {},
+      profit: movieSeries(movie),
       profitTd: movie.profit_td ?? null,
 
       userId,

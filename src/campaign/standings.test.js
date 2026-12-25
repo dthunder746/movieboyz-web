@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
+import { CAMPAIGN_CONTRACTS } from '../shared/testing/contracts.js';
+
 import { buildBoard } from './board.js';
 import { buildStandings, totalSeries } from './standings.js';
 
@@ -125,7 +127,7 @@ function slice(overrides = {}) {
 
 // The Standings read scored figures off the Campaign artifact and measurements
 // off the Board, so every case here goes through the same join the page does.
-function standings(artifact = campaign(), slices = [slice()]) {
+function standings(artifact, slices = [slice()]) {
   return buildStandings(artifact, buildBoard(artifact, slices));
 }
 
@@ -133,12 +135,12 @@ function rowFor(result, userId) {
   return result.rows.find((row) => row.userId === userId);
 }
 
-describe('totalSeries', () => {
+describe.each(CAMPAIGN_CONTRACTS)('totalSeries on $contract', ({ publish }) => {
   // The artifact publishes `total` as a single scalar, so the per-day total the
   // chart plots has to come from the two series it does publish. This is a join
   // of published figures, not a re-scoring: the site still computes no Standings.
   it('sums Slate Profit and Bomb Impact per day', () => {
-    const [marcus] = campaign().users;
+    const [marcus] = publish(campaign()).users;
     expect(totalSeries(marcus)).toEqual({
       '2026-03-01': 90,
       '2026-03-02': 280,
@@ -147,54 +149,55 @@ describe('totalSeries', () => {
   });
 
   it('agrees with the published total at the latest profit date', () => {
-    const artifact = campaign();
+    const artifact = publish(campaign());
     for (const user of artifact.users) {
       expect(totalSeries(user)[artifact.latest_profit_date]).toBe(user.total);
     }
   });
 
   it('treats a day missing from Bomb Impact as no impact', () => {
-    expect(totalSeries({ profit: { '2026-03-01': 100 }, bomb_impact: {} })).toEqual({
+    const { users: [user] } = publish({ users: [{ profit: { '2026-03-01': 100 }, bomb_impact: {} }] });
+    expect(totalSeries(user)).toEqual({
       '2026-03-01': 100,
     });
   });
 });
 
-describe('buildStandings', () => {
+describe.each(CAMPAIGN_CONTRACTS)('buildStandings on $contract', ({ publish }) => {
   it('ranks Users by total, highest first', () => {
-    const { rows } = standings();
+    const { rows } = standings(publish(campaign()));
     expect(rows.map((row) => row.userId)).toEqual(['connie', 'marcus', 'chris']);
     expect(rows.map((row) => row.rank)).toEqual([1, 2, 3]);
   });
 
   it('carries the published total rather than recomputing it', () => {
-    expect(rowFor(standings(), 'marcus').total).toBe(375);
+    expect(rowFor(standings(publish(campaign())), 'marcus').total).toBe(375);
   });
 
   it('reads Slate Profit and Bomb Impact at the latest profit date', () => {
-    const row = rowFor(standings(), 'marcus');
+    const row = rowFor(standings(publish(campaign())), 'marcus');
     expect(row.slateProfit).toBe(400);
     expect(row.bombImpact).toBe(-25);
   });
 
   it('denormalizes the username from the roster', () => {
-    expect(rowFor(standings(), 'connie').username).toBe('Connie');
+    expect(rowFor(standings(publish(campaign())), 'connie').username).toBe('Connie');
   });
 
   it('keeps a rostered User with an empty Slate', () => {
-    const row = rowFor(standings(), 'chris');
+    const row = rowFor(standings(publish(campaign())), 'chris');
     expect(row.username).toBe('Chris');
     expect(row.released).toEqual([]);
     expect(row.nextPick).toBeNull();
   });
 
   it('lists released Picks oldest first, excluding the unreleased', () => {
-    const row = rowFor(standings(), 'connie');
+    const row = rowFor(standings(publish(campaign())), 'connie');
     expect(row.released.map((pick) => pick.title)).toEqual(['The Bomb', 'Released Late']);
   });
 
   it('carries the display fields each released Pick renders', () => {
-    const [pick] = rowFor(standings(), 'marcus').released;
+    const [pick] = rowFor(standings(publish(campaign())), 'marcus').released;
     expect(pick).toMatchObject({
       imdbId: 'tt1',
       title: 'Released Early',
@@ -210,7 +213,7 @@ describe('buildStandings', () => {
   // The defect this replaces: gross_td was read off the Campaign artifact,
   // where ADR 0008 no longer puts it, so it was undefined against real output.
   it('takes gross to date off the Movie slice, not the Campaign artifact', () => {
-    const artifact = campaign();
+    const artifact = publish(campaign());
     // A Campaign artifact that wrongly still carried the field must not be
     // where the figure comes from.
     artifact.movies[0].gross_td = 99;
@@ -218,11 +221,11 @@ describe('buildStandings', () => {
   });
 
   it('leaves gross to date null while the slice has not landed', () => {
-    expect(rowFor(standings(campaign(), []), 'marcus').released[0].grossTd).toBeNull();
+    expect(rowFor(standings(publish(campaign()), []), 'marcus').released[0].grossTd).toBeNull();
   });
 
   it('carries the published Season rather than deriving one from the date', () => {
-    const artifact = campaign();
+    const artifact = publish(campaign());
     // A Campaign whose boundaries put early March in SUMMER must render SUMMER,
     // whatever the month alone would suggest.
     artifact.movies[0].season = 'SUMMER';
@@ -230,19 +233,19 @@ describe('buildStandings', () => {
   });
 
   it('leaves the Season null when the artifact publishes none', () => {
-    const artifact = campaign();
+    const artifact = publish(campaign());
     delete artifact.movies[0].season;
     expect(rowFor(standings(artifact), 'marcus').released[0].season).toBeNull();
   });
 
   it('names the next unreleased Pick and the days until it', () => {
-    const row = rowFor(standings(), 'marcus');
+    const row = rowFor(standings(publish(campaign())), 'marcus');
     expect(row.nextPick.title).toBe('Still To Come');
     expect(row.nextPick.daysUntil).toBe(10);
   });
 
   it('has no next Pick once every Pick has released', () => {
-    expect(rowFor(standings(), 'connie').nextPick).toBeNull();
+    expect(rowFor(standings(publish(campaign())), 'connie').nextPick).toBeNull();
   });
 
   // ROI is read, not worked out (#55). The rule behind it, the bomb exclusion
@@ -250,11 +253,11 @@ describe('buildStandings', () => {
   // left here is that the site renders the artifact's figure and invents
   // nothing when there is none.
   it('reads the Slate ROI the artifact publishes', () => {
-    expect(rowFor(standings(), 'connie').roi).toBe(45);
+    expect(rowFor(standings(publish(campaign())), 'connie').roi).toBe(45);
   });
 
   it('does not re-derive the ROI from the Breakevens on the Board', () => {
-    const artifact = campaign();
+    const artifact = publish(campaign());
     // Marcus stands at 10%, which the fixture publishes. Halving both his
     // Breakevens would double a figure worked out here and leaves a published
     // one alone.
@@ -264,14 +267,14 @@ describe('buildStandings', () => {
   });
 
   it('has no ROI where the artifact publishes none', () => {
-    expect(rowFor(standings(), 'chris').roi).toBeNull();
+    expect(rowFor(standings(publish(campaign())), 'chris').roi).toBeNull();
   });
 
   // An artifact written before #55 carries no such field at all. The Board
   // already renders against a missing Movie slice, and a missing scalar is the
   // milder version of the same case.
   it('has no ROI where the artifact is older than the field', () => {
-    const artifact = campaign();
+    const artifact = publish(campaign());
     delete artifact.users[1].slate_roi;
     expect(rowFor(standings(artifact), 'connie').roi).toBeNull();
   });
@@ -283,7 +286,7 @@ describe('buildStandings', () => {
   describe('average Letterboxd', () => {
     it('averages the score across a Slate’s released Picks', () => {
       // Connie holds the bomb at 40 and Released Late at 60.
-      expect(rowFor(standings(), 'connie').avgLetterboxd).toBeCloseTo(50);
+      expect(rowFor(standings(publish(campaign())), 'connie').avgLetterboxd).toBeCloseTo(50);
     });
 
     it('counts a Pick as released by its measurements, not by its date', () => {
@@ -294,7 +297,7 @@ describe('buildStandings', () => {
           movie.imdb_id === 'tt3' ? { ...movie, days_running: null } : movie
         )),
       });
-      expect(rowFor(standings(campaign(), [withoutRun]), 'connie').avgLetterboxd).toBeCloseTo(60);
+      expect(rowFor(standings(publish(campaign()), [withoutRun]), 'connie').avgLetterboxd).toBeCloseTo(60);
     });
 
     it('skips a released Pick with no Letterboxd score rather than scoring it zero', () => {
@@ -303,23 +306,23 @@ describe('buildStandings', () => {
           movie.imdb_id === 'tt3' ? { ...movie, ratings: null } : movie
         )),
       });
-      expect(rowFor(standings(campaign(), [unrated]), 'connie').avgLetterboxd).toBeCloseTo(60);
+      expect(rowFor(standings(publish(campaign()), [unrated]), 'connie').avgLetterboxd).toBeCloseTo(60);
     });
 
     it('has no average when nothing on the Slate has been rated', () => {
-      expect(rowFor(standings(), 'chris').avgLetterboxd).toBeNull();
-      expect(rowFor(standings(campaign(), []), 'marcus').avgLetterboxd).toBeNull();
+      expect(rowFor(standings(publish(campaign())), 'chris').avgLetterboxd).toBeNull();
+      expect(rowFor(standings(publish(campaign()), []), 'marcus').avgLetterboxd).toBeNull();
     });
   });
 
   it('counts released Picks against the whole Slate', () => {
-    const row = rowFor(standings(), 'marcus');
+    const row = rowFor(standings(publish(campaign())), 'marcus');
     expect(row.releasedCount).toBe(1);
     expect(row.pickCount).toBe(2);
   });
 
   it('treats a Pick with no release date as unreleased and never as next', () => {
-    const artifact = campaign();
+    const artifact = publish(campaign());
     artifact.movies[1].release_date = null;
     const row = rowFor(standings(artifact), 'marcus');
     expect(row.releasedCount).toBe(1);
@@ -332,7 +335,7 @@ describe('buildStandings', () => {
     // otherwise become the next release and count down to a date that is not
     // one. The Board rule should keep these off a Campaign now; the old site
     // excluded them explicitly and this stays tolerant of one arriving.
-    const artifact = campaign();
+    const artifact = publish(campaign());
     artifact.movies[1].release_date = 'TBA';
     const row = rowFor(standings(artifact), 'marcus');
     expect(row.releasedCount).toBe(1);
@@ -345,7 +348,7 @@ describe('buildStandings', () => {
     // scored yet. The old site anchors the Standings on the profit date, and a
     // Pick counted as released before its profit lands would show a released
     // Pick contributing nothing.
-    const artifact = campaign({ latest_date: '2026-03-13', latest_profit_date: '2026-03-03' });
+    const artifact = publish(campaign({ latest_date: '2026-03-13', latest_profit_date: '2026-03-03' }));
     const row = rowFor(standings(artifact), 'marcus');
     expect(row.releasedCount).toBe(1);
     expect(row.nextPick.title).toBe('Still To Come');

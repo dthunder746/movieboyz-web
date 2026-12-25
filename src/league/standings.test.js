@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
+import { CAMPAIGN_CONTRACTS } from '../shared/testing/contracts.js';
+
 import { buildYearStandings } from './standings.js';
 
 const CAMPAIGN = {
@@ -37,9 +39,11 @@ const CAMPAIGN = {
   ],
 };
 
-describe('buildYearStandings', () => {
+describe.each(CAMPAIGN_CONTRACTS)('buildYearStandings on $contract', ({ publish }) => {
+  const published = publish(CAMPAIGN);
+
   it('ranks the Users by their published total, highest first', () => {
-    const { rows } = buildYearStandings(CAMPAIGN);
+    const { rows } = buildYearStandings(published);
 
     expect(rows.map((row) => [row.rank, row.username, row.total])).toEqual([
       [1, 'Marcus', 900],
@@ -52,7 +56,7 @@ describe('buildYearStandings', () => {
   // scored against yet, and reading the series at the gross day would show a
   // blank where a figure belongs.
   it('reads each series at the latest scored day', () => {
-    const { latestDate, rows } = buildYearStandings(CAMPAIGN);
+    const { latestDate, rows } = buildYearStandings(published);
 
     expect(latestDate).toBe('2026-08-20');
     expect(rows[0].slateProfit).toBe(800);
@@ -62,27 +66,27 @@ describe('buildYearStandings', () => {
   // Published rather than derived: excluding a bomb's Breakeven from its
   // picker's denominator is a scoring rule and rules live in the processor.
   it('reads the Slate ROI the artifact publishes', () => {
-    expect(buildYearStandings(CAMPAIGN).rows[0].roi).toBe(40);
+    expect(buildYearStandings(published).rows[0].roi).toBe(40);
   });
 
   // The card draws the ranking. Everything the Campaign page puts around its
   // Standings needs the Board joined against the Movie slices, which this page
   // does not fetch, so nothing here is derived from `movies` at all.
   it('reads nothing off the Board', () => {
-    const boardless = { ...CAMPAIGN, movies: [] };
+    const boardless = { ...published, movies: [] };
 
-    expect(buildYearStandings(boardless)).toEqual(buildYearStandings(CAMPAIGN));
+    expect(buildYearStandings(boardless)).toEqual(buildYearStandings(published));
   });
 
   it('names each User off the Roster', () => {
-    expect(buildYearStandings(CAMPAIGN).rows.map((row) => row.userId)).toEqual([
+    expect(buildYearStandings(published).rows.map((row) => row.userId)).toEqual([
       'marcus',
       'connie',
     ]);
   });
 
   it('names a User the Roster does not carry by their id', () => {
-    const orphaned = { ...CAMPAIGN, roster: [] };
+    const orphaned = { ...published, roster: [] };
 
     expect(buildYearStandings(orphaned).rows.map((row) => row.username)).toEqual([
       'marcus',
@@ -94,8 +98,8 @@ describe('buildYearStandings', () => {
   // sort. A User with nothing published is not the leader.
   it('sorts a User with no published total last', () => {
     const partial = {
-      ...CAMPAIGN,
-      users: [{ user_id: 'ghost' }, ...CAMPAIGN.users],
+      ...published,
+      users: [{ user_id: 'ghost' }, ...published.users],
     };
     const { rows } = buildYearStandings(partial);
 
@@ -106,7 +110,7 @@ describe('buildYearStandings', () => {
   // A day the series does not reach reads as absent rather than as zero, which
   // is what a Rostered User who has not scored yet looks like.
   it('reads a day a series does not carry as absent', () => {
-    const early = { ...CAMPAIGN, latest_profit_date: '2026-08-18' };
+    const early = { ...published, latest_profit_date: '2026-08-18' };
     const { rows } = buildYearStandings(early);
 
     expect(rows[0].slateProfit).toBeNull();
