@@ -1424,10 +1424,10 @@
         "2026-12-11": 0
       },
       "ratings": {
-        "fetched_at": "2026-12-19",
+        "fetched_at": "2026-12-26",
         "imdb": {
           "score": 81,
-          "votes": 90
+          "votes": 101
         },
         "rt_critic": {
           "score": null,
@@ -1442,8 +1442,8 @@
           "votes": null
         },
         "tmdb": {
-          "score": 90,
-          "votes": 1
+          "score": 75,
+          "votes": 2
         },
         "letterboxd": {
           "score": null,
@@ -1520,7 +1520,7 @@
         "2026-07-31": 0
       },
       "ratings": {
-        "fetched_at": "2026-11-26",
+        "fetched_at": "2026-12-26",
         "imdb": {
           "score": null,
           "votes": null
@@ -1546,8 +1546,8 @@
           "votes": null
         },
         "trakt": {
-          "score": 77,
-          "votes": 13
+          "score": 75,
+          "votes": 12
         }
       },
       "released_digital": null,
