@@ -1,4 +1,4 @@
-// The figures contract 4 renamed, read from a file on contract 3 or contract 4.
+// Reads score figures from a file on contract 3 or contract 4.
 
 // A Movie's daily money series: its box office part, or its Score where the
 // Ruleset has the box office switched off. A day the series does not carry

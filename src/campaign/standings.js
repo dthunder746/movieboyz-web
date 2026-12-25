@@ -18,10 +18,8 @@ import { usernameMap } from './board.js';
 // the published series is the same join the processor made to produce that
 // scalar, and `agrees with the published total` in the tests holds it to it.
 //
-// Bomb Impact is held apart from Slate Profit precisely so a User's figure can be
-// explained back to what moved it (CONTEXT.md: Bomb impact), so the two stay
-// separate everywhere except here, where a single line is what is being drawn.
-// The Watch bonus is the third part of the total, and contract 3 has none.
+// The total is the Slate Score, Bomb impact and Watch bonus. Contract 3 has no
+// Watch bonus.
 export function totalSeries(user) {
   const bombImpact = user.bomb_impact || {};
   const watchBonus = user.watch_bonus || {};
