@@ -50,8 +50,8 @@
       },
       "released_digital": null,
       "status": "SCHEDULED",
-      "hype_score": null,
-      "bomb_hype_score": null,
+      "hype_score": 0.0,
+      "bomb_hype_score": 0.0,
       "awards": []
     },
     {
@@ -101,8 +101,8 @@
       },
       "released_digital": null,
       "status": "SCHEDULED",
-      "hype_score": null,
-      "bomb_hype_score": null,
+      "hype_score": 0.0,
+      "bomb_hype_score": 0.0,
       "awards": []
     },
     {
@@ -152,8 +152,8 @@
       },
       "released_digital": null,
       "status": "SCHEDULED",
-      "hype_score": null,
-      "bomb_hype_score": null,
+      "hype_score": 0.0,
+      "bomb_hype_score": 0.0,
       "awards": []
     },
     {
@@ -203,8 +203,8 @@
       },
       "released_digital": null,
       "status": "SCHEDULED",
-      "hype_score": null,
-      "bomb_hype_score": null,
+      "hype_score": 0.0,
+      "bomb_hype_score": 0.0,
       "awards": []
     }
   ]
