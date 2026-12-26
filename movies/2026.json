@@ -1,5 +1,5 @@
 {
-  "contract_version": 3,
+  "contract_version": 4,
   "release_year": 2026,
   "latest_date": "2026-12-24",
   "movies": [
@@ -208,7 +208,8 @@
         }
       },
       "released_digital": "2026-07-21",
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt10098420",
@@ -357,7 +358,8 @@
         }
       },
       "released_digital": "2026-12-08",
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt10329560",
@@ -552,7 +554,8 @@
         }
       },
       "released_digital": "2026-02-24",
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt10377864",
@@ -656,7 +659,8 @@
         }
       },
       "released_digital": "2026-11-03",
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt10794054",
@@ -788,7 +792,8 @@
         }
       },
       "released_digital": "2026-10-20",
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt11378946",
@@ -1037,7 +1042,8 @@
         }
       },
       "released_digital": "2026-06-09",
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt11995650",
@@ -1187,7 +1193,8 @@
         }
       },
       "released_digital": "2026-12-15",
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt12042730",
@@ -1540,7 +1547,8 @@
         }
       },
       "released_digital": "2026-05-12",
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt12824390",
@@ -1732,7 +1740,8 @@
         }
       },
       "released_digital": "2026-04-17",
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt1341338",
@@ -1851,7 +1860,8 @@
         }
       },
       "released_digital": "2026-03-10",
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt13570066",
@@ -1923,7 +1933,8 @@
         }
       },
       "released_digital": "2026-05-26",
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt13611778",
@@ -1999,7 +2010,8 @@
         }
       },
       "released_digital": "2026-11-04",
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt14129116",
@@ -2106,7 +2118,8 @@
         }
       },
       "released_digital": "2026-11-17",
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt14173636",
@@ -2359,7 +2372,8 @@
         }
       },
       "released_digital": "2026-08-11",
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt14371256",
@@ -2468,7 +2482,8 @@
         }
       },
       "released_digital": "2026-12-08",
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt14619456",
@@ -2544,7 +2559,8 @@
         }
       },
       "released_digital": "2026-05-12",
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt14850054",
@@ -2669,7 +2685,8 @@
         }
       },
       "released_digital": "2026-01-27",
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt14883538",
@@ -2812,7 +2829,8 @@
         }
       },
       "released_digital": "2026-02-24",
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt15047880",
@@ -3114,7 +3132,8 @@
         }
       },
       "released_digital": "2026-07-21",
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt15181326",
@@ -3193,7 +3212,8 @@
         }
       },
       "released_digital": "2026-02-24",
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt15799564",
@@ -3351,7 +3371,8 @@
         }
       },
       "released_digital": null,
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt17043156",
@@ -3568,7 +3589,8 @@
         }
       },
       "released_digital": null,
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt17055444",
@@ -3671,7 +3693,8 @@
         }
       },
       "released_digital": "2026-12-15",
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt17490712",
@@ -3861,7 +3884,8 @@
         }
       },
       "released_digital": "2026-06-09",
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt1756855",
@@ -4009,7 +4033,8 @@
         }
       },
       "released_digital": "2026-09-29",
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt1764551",
@@ -4090,7 +4115,8 @@
         }
       },
       "released_digital": "2026-04-07",
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt18270542",
@@ -4144,7 +4170,8 @@
         }
       },
       "released_digital": "2026-12-18",
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt2012616",
@@ -4267,7 +4294,8 @@
         }
       },
       "released_digital": "2026-08-25",
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt2056785",
@@ -4433,7 +4461,8 @@
         }
       },
       "released_digital": "2026-12-08",
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt21272942",
@@ -4600,7 +4629,8 @@
         }
       },
       "released_digital": "2026-02-10",
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt21285562",
@@ -4730,7 +4760,8 @@
         }
       },
       "released_digital": "2026-10-27",
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt21357150",
@@ -4801,7 +4832,8 @@
         }
       },
       "released_digital": null,
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt22030122",
@@ -4907,7 +4939,8 @@
         }
       },
       "released_digital": null,
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt22084616",
@@ -5213,7 +5246,8 @@
         }
       },
       "released_digital": "2026-10-06",
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt22868010",
@@ -5321,7 +5355,8 @@
         }
       },
       "released_digital": "2026-02-24",
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt2321555",
@@ -5477,7 +5512,8 @@
         }
       },
       "released_digital": "2026-12-22",
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt2467700",
@@ -5679,7 +5715,8 @@
         }
       },
       "released_digital": "2026-05-26",
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt26443616",
@@ -5952,7 +5989,8 @@
         }
       },
       "released_digital": "2026-04-28",
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt26657236",
@@ -6121,7 +6159,8 @@
         }
       },
       "released_digital": "2026-07-14",
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt26735127",
@@ -6175,7 +6214,8 @@
         }
       },
       "released_digital": null,
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt27047903",
@@ -6358,7 +6398,8 @@
         }
       },
       "released_digital": "2026-03-31",
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt27200708",
@@ -6488,7 +6529,8 @@
         }
       },
       "released_digital": "2026-05-19",
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt27369017",
@@ -6649,7 +6691,8 @@
         }
       },
       "released_digital": "2026-10-13",
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt27419420",
@@ -6804,7 +6847,8 @@
         }
       },
       "released_digital": "2026-11-26",
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt27419466",
@@ -7032,7 +7076,8 @@
         }
       },
       "released_digital": "2026-09-08",
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt27530512",
@@ -7104,7 +7149,8 @@
         }
       },
       "released_digital": null,
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt27564844",
@@ -7225,7 +7271,8 @@
         }
       },
       "released_digital": "2026-05-29",
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt27613895",
@@ -7506,7 +7553,8 @@
         }
       },
       "released_digital": "2026-03-24",
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt27681354",
@@ -7593,7 +7641,8 @@
         }
       },
       "released_digital": "2026-06-02",
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt27706593",
@@ -7747,7 +7796,8 @@
         }
       },
       "released_digital": "2026-09-15",
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt27739255",
@@ -7822,7 +7872,8 @@
         }
       },
       "released_digital": "2026-11-03",
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt27988879",
@@ -7963,7 +8014,8 @@
         }
       },
       "released_digital": "2026-12-17",
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt28083456",
@@ -8124,7 +8176,8 @@
         }
       },
       "released_digital": "2026-02-09",
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt28334938",
@@ -8256,7 +8309,8 @@
         }
       },
       "released_digital": "2026-02-24",
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt28535715",
@@ -8413,7 +8467,8 @@
         }
       },
       "released_digital": "2026-12-01",
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt28650488",
@@ -8823,7 +8878,8 @@
         }
       },
       "released_digital": "2026-05-19",
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt28682323",
@@ -8938,7 +8994,8 @@
         }
       },
       "released_digital": "2026-03-06",
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt29008864",
@@ -9103,7 +9160,8 @@
         }
       },
       "released_digital": "2026-10-06",
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt29355505",
@@ -9409,7 +9467,8 @@
         }
       },
       "released_digital": "2026-08-18",
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt29356163",
@@ -9608,7 +9667,8 @@
         }
       },
       "released_digital": "2026-09-29",
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt29373684",
@@ -9662,7 +9722,8 @@
         }
       },
       "released_digital": "2026-10-31",
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt29516222",
@@ -9926,7 +9987,8 @@
         }
       },
       "released_digital": "2026-06-16",
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt29550683",
@@ -10026,7 +10088,8 @@
         }
       },
       "released_digital": "2026-03-03",
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt29611136",
@@ -10167,7 +10230,8 @@
         }
       },
       "released_digital": "2026-11-24",
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt29612071",
@@ -10298,7 +10362,8 @@
         }
       },
       "released_digital": "2026-03-06",
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt29634374",
@@ -10377,7 +10442,8 @@
         }
       },
       "released_digital": null,
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt30093348",
@@ -10431,7 +10497,8 @@
         }
       },
       "released_digital": null,
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt30691214",
@@ -10518,7 +10585,8 @@
         }
       },
       "released_digital": "2026-04-28",
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt30815938",
@@ -10566,7 +10634,8 @@
         }
       },
       "released_digital": null,
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt30825738",
@@ -10792,7 +10861,8 @@
         }
       },
       "released_digital": "2026-07-21",
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt30827810",
@@ -11018,7 +11088,8 @@
         }
       },
       "released_digital": "2026-06-23",
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt30851137",
@@ -11134,7 +11205,8 @@
         }
       },
       "released_digital": "2026-04-07",
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt30887701",
@@ -11209,7 +11281,8 @@
         }
       },
       "released_digital": "2026-08-25",
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt31050594",
@@ -11331,7 +11404,8 @@
         }
       },
       "released_digital": "2026-02-17",
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt31170389",
@@ -11527,7 +11601,8 @@
         }
       },
       "released_digital": "2026-08-04",
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt31179962",
@@ -11623,7 +11698,8 @@
         }
       },
       "released_digital": "2026-12-22",
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt31192372",
@@ -11798,7 +11874,8 @@
         }
       },
       "released_digital": "2026-10-06",
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt31195136",
@@ -11914,7 +11991,8 @@
         }
       },
       "released_digital": "2026-05-19",
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt31349844",
@@ -12080,7 +12158,8 @@
         }
       },
       "released_digital": "2026-10-13",
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt31378509",
@@ -12150,7 +12229,8 @@
         }
       },
       "released_digital": null,
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt31434030",
@@ -12257,7 +12337,8 @@
         }
       },
       "released_digital": "2025-11-30",
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt31450459",
@@ -12393,7 +12474,8 @@
         }
       },
       "released_digital": "2026-12-29",
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt31456607",
@@ -12447,7 +12529,8 @@
         }
       },
       "released_digital": "2026-12-01",
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt31728330",
@@ -12581,7 +12664,8 @@
         }
       },
       "released_digital": "2026-04-28",
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt32093575",
@@ -12752,7 +12836,8 @@
         }
       },
       "released_digital": "2026-07-20",
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt32104007",
@@ -12943,7 +13028,8 @@
         }
       },
       "released_digital": "2026-08-04",
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt32141377",
@@ -13094,7 +13180,8 @@
         }
       },
       "released_digital": "2026-02-17",
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt32252801",
@@ -13164,7 +13251,8 @@
         }
       },
       "released_digital": "2026-06-23",
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt32261958",
@@ -13341,7 +13429,8 @@
         }
       },
       "released_digital": "2026-10-27",
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt32267691",
@@ -13516,7 +13605,8 @@
         }
       },
       "released_digital": "2026-06-23",
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt32268691",
@@ -13623,7 +13713,8 @@
         }
       },
       "released_digital": "2026-10-06",
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt32273171",
@@ -13809,7 +13900,8 @@
         }
       },
       "released_digital": "2026-07-28",
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt32306991",
@@ -13966,7 +14058,8 @@
         }
       },
       "released_digital": "2026-03-10",
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt32321285",
@@ -14071,7 +14164,8 @@
         }
       },
       "released_digital": null,
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt32321317",
@@ -14202,7 +14296,8 @@
         }
       },
       "released_digital": "2026-01-12",
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt32329539",
@@ -14359,7 +14454,8 @@
         }
       },
       "released_digital": "2026-11-09",
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt32332915",
@@ -14512,7 +14608,8 @@
         }
       },
       "released_digital": "2026-09-01",
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt32338669",
@@ -14678,7 +14775,8 @@
         }
       },
       "released_digital": "2026-09-08",
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt32357218",
@@ -14795,7 +14893,8 @@
         }
       },
       "released_digital": "2026-02-24",
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt32430579",
@@ -14942,7 +15041,8 @@
         }
       },
       "released_digital": "2026-04-01",
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt32432428",
@@ -15041,7 +15141,8 @@
         }
       },
       "released_digital": null,
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt32432654",
@@ -15220,7 +15321,8 @@
         }
       },
       "released_digital": "2026-07-07",
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt32499466",
@@ -15447,7 +15549,8 @@
         }
       },
       "released_digital": "2026-06-30",
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt32547691",
@@ -15736,7 +15839,8 @@
         }
       },
       "released_digital": "2026-06-16",
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt32557122",
@@ -15796,7 +15900,8 @@
         }
       },
       "released_digital": null,
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt32558705",
@@ -15927,7 +16032,8 @@
         }
       },
       "released_digital": "2026-12-28",
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt32565993",
@@ -16181,7 +16287,8 @@
         }
       },
       "released_digital": "2026-06-24",
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt32588798",
@@ -16344,7 +16451,8 @@
         }
       },
       "released_digital": "2026-10-13",
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt32612507",
@@ -16495,7 +16603,8 @@
         }
       },
       "released_digital": "2026-05-19",
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt32792934",
@@ -16585,7 +16694,8 @@
         }
       },
       "released_digital": "2026-02-03",
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt32890033",
@@ -16946,7 +17056,8 @@
         }
       },
       "released_digital": "2026-08-11",
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt32897959",
@@ -17127,7 +17238,8 @@
         }
       },
       "released_digital": "2026-03-30",
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt32915652",
@@ -17186,7 +17298,8 @@
         }
       },
       "released_digital": "2026-08-30",
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt33028778",
@@ -17322,7 +17435,8 @@
         }
       },
       "released_digital": "2026-02-10",
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt33070884",
@@ -17434,7 +17548,8 @@
         }
       },
       "released_digital": "2026-09-01",
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt33071426",
@@ -17573,7 +17688,8 @@
         }
       },
       "released_digital": "2026-05-05",
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt33095251",
@@ -17753,7 +17869,8 @@
         }
       },
       "released_digital": "2026-09-15",
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt33184695",
@@ -17848,7 +17965,8 @@
         }
       },
       "released_digital": "2026-11-17",
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt33296751",
@@ -18050,7 +18168,8 @@
         }
       },
       "released_digital": "2026-06-01",
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt33305867",
@@ -18207,7 +18326,8 @@
         }
       },
       "released_digital": "2026-09-22",
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt33612209",
@@ -18483,7 +18603,8 @@
         }
       },
       "released_digital": "2026-06-30",
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt33714084",
@@ -18754,7 +18875,8 @@
         }
       },
       "released_digital": "2026-04-14",
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt33763941",
@@ -18868,7 +18990,8 @@
         }
       },
       "released_digital": "2026-07-07",
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt33764258",
@@ -19231,7 +19354,8 @@
         }
       },
       "released_digital": "2026-11-17",
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt33978029",
@@ -19416,7 +19540,8 @@
         }
       },
       "released_digital": "2026-05-05",
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt34206385",
@@ -19619,7 +19744,8 @@
         }
       },
       "released_digital": "2026-11-03",
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt34374553",
@@ -19705,7 +19831,8 @@
         }
       },
       "released_digital": "2026-12-15",
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt34379051",
@@ -19830,7 +19957,8 @@
         }
       },
       "released_digital": "2026-10-20",
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt34379307",
@@ -19936,7 +20064,8 @@
         }
       },
       "released_digital": "2026-06-02",
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt34384661",
@@ -20064,7 +20193,8 @@
         }
       },
       "released_digital": null,
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt34385184",
@@ -20132,7 +20262,8 @@
         }
       },
       "released_digital": "2026-11-06",
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt34385689",
@@ -20248,7 +20379,8 @@
         }
       },
       "released_digital": "2026-12-15",
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt34459219",
@@ -20376,7 +20508,8 @@
         }
       },
       "released_digital": "2026-07-14",
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt34471850",
@@ -20484,7 +20617,8 @@
         }
       },
       "released_digital": "2026-03-06",
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt34491649",
@@ -20572,7 +20706,8 @@
         }
       },
       "released_digital": null,
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt34611096",
@@ -20646,7 +20781,8 @@
         }
       },
       "released_digital": "2026-10-27",
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt34685692",
@@ -20726,7 +20862,8 @@
         }
       },
       "released_digital": "2026-05-26",
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt34718200",
@@ -20796,7 +20933,8 @@
         }
       },
       "released_digital": null,
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt34819091",
@@ -20930,7 +21068,8 @@
         }
       },
       "released_digital": "2026-03-10",
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt34888646",
@@ -21084,7 +21223,8 @@
         }
       },
       "released_digital": "2026-03-24",
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt34890576",
@@ -21252,7 +21392,8 @@
         }
       },
       "released_digital": "2026-12-08",
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt34895535",
@@ -21314,7 +21455,8 @@
         }
       },
       "released_digital": "2026-09-15",
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt34966140",
@@ -21417,7 +21559,8 @@
         }
       },
       "released_digital": "2026-12-29",
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt35060353",
@@ -21498,7 +21641,8 @@
         }
       },
       "released_digital": "2026-09-01",
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt35114460",
@@ -21595,7 +21739,8 @@
         }
       },
       "released_digital": "2026-03-17",
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt35298123",
@@ -21766,7 +21911,8 @@
         }
       },
       "released_digital": "2026-09-18",
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt35410859",
@@ -21914,7 +22060,8 @@
         }
       },
       "released_digital": "2026-11-24",
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt35511966",
@@ -22092,7 +22239,8 @@
         }
       },
       "released_digital": "2026-12-02",
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt35514120",
@@ -22146,7 +22294,8 @@
         }
       },
       "released_digital": null,
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt35519455",
@@ -22287,7 +22436,8 @@
         }
       },
       "released_digital": "2025-12-10",
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt35524793",
@@ -22396,7 +22546,8 @@
         }
       },
       "released_digital": "2026-03-03",
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt35538033",
@@ -22607,7 +22758,8 @@
         }
       },
       "released_digital": "2026-11-03",
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt35672862",
@@ -22786,7 +22938,8 @@
         }
       },
       "released_digital": "2026-06-02",
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt35856037",
@@ -22932,7 +23085,8 @@
         }
       },
       "released_digital": "2026-11-03",
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt35866986",
@@ -23045,7 +23199,8 @@
         }
       },
       "released_digital": "2026-12-08",
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt35892608",
@@ -23165,7 +23320,8 @@
         }
       },
       "released_digital": "2026-04-14",
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt36352591",
@@ -23395,7 +23551,8 @@
         }
       },
       "released_digital": "2026-05-12",
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt36361934",
@@ -23449,7 +23606,8 @@
         }
       },
       "released_digital": "2026-10-27",
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt36408401",
@@ -23538,7 +23696,8 @@
         }
       },
       "released_digital": "2026-12-23",
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt36413910",
@@ -23605,7 +23764,8 @@
         }
       },
       "released_digital": "2026-11-25",
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt36415529",
@@ -23700,7 +23860,8 @@
         }
       },
       "released_digital": null,
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt36482679",
@@ -23842,7 +24003,8 @@
         }
       },
       "released_digital": "2026-12-15",
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt36583977",
@@ -24075,7 +24237,8 @@
         }
       },
       "released_digital": "2026-10-27",
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt36586020",
@@ -24272,7 +24435,8 @@
         }
       },
       "released_digital": "2026-11-10",
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt36629891",
@@ -24396,7 +24560,8 @@
         }
       },
       "released_digital": "2026-08-25",
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt36834010",
@@ -24531,7 +24696,8 @@
         }
       },
       "released_digital": "2026-08-11",
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt36841161",
@@ -24723,7 +24889,8 @@
         }
       },
       "released_digital": "2026-10-23",
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt36893729",
@@ -24806,7 +24973,8 @@
         }
       },
       "released_digital": "2026-09-22",
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt36983905",
@@ -24955,7 +25123,8 @@
         }
       },
       "released_digital": "2026-09-29",
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt37118301",
@@ -25079,7 +25248,8 @@
         }
       },
       "released_digital": null,
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt37171180",
@@ -25127,7 +25297,8 @@
         }
       },
       "released_digital": null,
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt37185884",
@@ -25271,7 +25442,8 @@
         }
       },
       "released_digital": "2025-10-03",
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt37281055",
@@ -25493,7 +25665,8 @@
         }
       },
       "released_digital": "2026-10-13",
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt37287335",
@@ -25790,7 +25963,8 @@
         }
       },
       "released_digital": "2026-06-30",
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt37363222",
@@ -25916,7 +26090,8 @@
         }
       },
       "released_digital": null,
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt37439146",
@@ -26120,7 +26295,8 @@
         }
       },
       "released_digital": "2026-10-26",
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt37510326",
@@ -26247,7 +26423,8 @@
         }
       },
       "released_digital": "2026-11-24",
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt37542993",
@@ -26393,7 +26570,8 @@
         }
       },
       "released_digital": "2026-11-03",
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt37887501",
@@ -26639,7 +26817,8 @@
         }
       },
       "released_digital": "2026-09-08",
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt37967547",
@@ -26710,7 +26889,8 @@
         }
       },
       "released_digital": "2027-01-08",
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt38058097",
@@ -26839,7 +27019,8 @@
         }
       },
       "released_digital": "2026-12-22",
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt38077943",
@@ -26955,7 +27136,8 @@
         }
       },
       "released_digital": null,
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt38128726",
@@ -27140,7 +27322,8 @@
         }
       },
       "released_digital": "2026-07-14",
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt38650409",
@@ -27241,7 +27424,8 @@
         }
       },
       "released_digital": "2026-07-31",
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt38686316",
@@ -27366,7 +27550,8 @@
         }
       },
       "released_digital": "2026-12-26",
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt38692727",
@@ -27457,7 +27642,8 @@
         }
       },
       "released_digital": "2026-06-20",
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt38773219",
@@ -27593,7 +27779,8 @@
         }
       },
       "released_digital": "2026-12-29",
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt38882652",
@@ -27650,7 +27837,8 @@
         }
       },
       "released_digital": null,
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt39018643",
@@ -27734,7 +27922,8 @@
         }
       },
       "released_digital": "2026-06-22",
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt39143902",
@@ -27936,7 +28125,8 @@
         }
       },
       "released_digital": "2026-07-28",
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt39149197",
@@ -28045,7 +28235,8 @@
         }
       },
       "released_digital": "2026-11-10",
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt39150234",
@@ -28120,7 +28311,8 @@
         }
       },
       "released_digital": "2026-11-03",
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt39316472",
@@ -28248,7 +28440,8 @@
         }
       },
       "released_digital": "2026-08-11",
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt39850240",
@@ -28356,7 +28549,8 @@
         }
       },
       "released_digital": "2026-11-10",
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt42004484",
@@ -28429,7 +28623,8 @@
         }
       },
       "released_digital": "2026-12-01",
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt42588704",
@@ -28501,7 +28696,8 @@
         }
       },
       "released_digital": "2026-12-01",
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt4357198",
@@ -28619,7 +28815,8 @@
         }
       },
       "released_digital": "2026-03-24",
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt43702710",
@@ -28684,7 +28881,8 @@
         }
       },
       "released_digital": "2026-10-28",
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt45368240",
@@ -28843,7 +29041,8 @@
         }
       },
       "released_digital": "2026-11-24",
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt6628920",
@@ -28933,7 +29132,8 @@
         }
       },
       "released_digital": "2026-09-22",
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt7526136",
@@ -29126,7 +29326,8 @@
         }
       },
       "released_digital": "2026-11-10",
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt7734244",
@@ -29268,7 +29469,8 @@
         }
       },
       "released_digital": "2026-05-12",
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt8036976",
@@ -29464,7 +29666,8 @@
         }
       },
       "released_digital": "2026-03-23",
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt8667404",
@@ -29611,7 +29814,8 @@
         }
       },
       "released_digital": "2026-03-27",
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt8814476",
@@ -29776,7 +29980,8 @@
         }
       },
       "released_digital": "2026-07-28",
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt8820258",
@@ -29901,7 +30106,8 @@
         }
       },
       "released_digital": "2026-09-22",
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt8879928",
@@ -29995,7 +30201,8 @@
         }
       },
       "released_digital": "2026-03-06",
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt9601292",
@@ -30103,7 +30310,8 @@
         }
       },
       "released_digital": "2026-09-18",
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     }
   ]
 }

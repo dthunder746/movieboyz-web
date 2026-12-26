@@ -1,5 +1,5 @@
 {
-  "contract_version": 3,
+  "contract_version": 4,
   "release_year": 2028,
   "latest_date": null,
   "movies": [
@@ -49,7 +49,8 @@
         }
       },
       "released_digital": null,
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt2918116",
@@ -97,7 +98,8 @@
         }
       },
       "released_digital": null,
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt32021219",
@@ -145,7 +147,8 @@
         }
       },
       "released_digital": null,
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt36731244",
@@ -193,7 +196,8 @@
         }
       },
       "released_digital": null,
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     }
   ]
 }

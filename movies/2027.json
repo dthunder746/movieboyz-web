@@ -1,5 +1,5 @@
 {
-  "contract_version": 3,
+  "contract_version": 4,
   "release_year": 2027,
   "latest_date": null,
   "movies": [
@@ -49,7 +49,8 @@
         }
       },
       "released_digital": "2027-12-22",
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt12455636",
@@ -97,7 +98,8 @@
         }
       },
       "released_digital": "2027-01-15",
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt12850068",
@@ -145,7 +147,8 @@
         }
       },
       "released_digital": null,
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt13655056",
@@ -193,7 +196,8 @@
         }
       },
       "released_digital": null,
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt14014196",
@@ -241,7 +245,8 @@
         }
       },
       "released_digital": null,
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt1441251",
@@ -289,7 +294,8 @@
         }
       },
       "released_digital": null,
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt16233314",
@@ -337,7 +343,8 @@
         }
       },
       "released_digital": null,
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt16360004",
@@ -385,7 +392,8 @@
         }
       },
       "released_digital": null,
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt16744566",
@@ -433,7 +441,8 @@
         }
       },
       "released_digital": null,
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt18795088",
@@ -481,7 +490,8 @@
         }
       },
       "released_digital": null,
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt19386976",
@@ -499,7 +509,8 @@
       },
       "ratings": null,
       "released_digital": null,
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt20374502",
@@ -547,7 +558,8 @@
         }
       },
       "released_digital": null,
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt21361444",
@@ -595,7 +607,8 @@
         }
       },
       "released_digital": null,
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt21438726",
@@ -643,7 +656,8 @@
         }
       },
       "released_digital": null,
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt22379462",
@@ -689,7 +703,8 @@
         }
       },
       "released_digital": null,
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt22408968",
@@ -737,7 +752,8 @@
         }
       },
       "released_digital": null,
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt26443610",
@@ -785,7 +801,8 @@
         }
       },
       "released_digital": null,
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt26680923",
@@ -833,7 +850,8 @@
         }
       },
       "released_digital": null,
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt27435653",
@@ -881,7 +899,8 @@
         }
       },
       "released_digital": null,
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt27706987",
@@ -929,7 +948,8 @@
         }
       },
       "released_digital": null,
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt28018076",
@@ -977,7 +997,8 @@
         }
       },
       "released_digital": null,
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt28069611",
@@ -1025,7 +1046,8 @@
         }
       },
       "released_digital": null,
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt29873948",
@@ -1073,7 +1095,8 @@
         }
       },
       "released_digital": null,
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt30017708",
@@ -1121,7 +1144,8 @@
         }
       },
       "released_digital": null,
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt30094801",
@@ -1169,7 +1193,8 @@
         }
       },
       "released_digital": null,
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt30343245",
@@ -1217,7 +1242,8 @@
         }
       },
       "released_digital": null,
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt31339071",
@@ -1263,7 +1289,8 @@
         }
       },
       "released_digital": null,
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt31512072",
@@ -1311,7 +1338,8 @@
         }
       },
       "released_digital": null,
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt31637517",
@@ -1359,7 +1387,8 @@
         }
       },
       "released_digital": null,
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt31888498",
@@ -1407,7 +1436,8 @@
         }
       },
       "released_digital": null,
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt31970593",
@@ -1455,7 +1485,8 @@
         }
       },
       "released_digital": null,
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt32102935",
@@ -1503,7 +1534,8 @@
         }
       },
       "released_digital": null,
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt32328541",
@@ -1551,7 +1583,8 @@
         }
       },
       "released_digital": null,
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt32359344",
@@ -1599,7 +1632,8 @@
         }
       },
       "released_digital": null,
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt32367444",
@@ -1647,7 +1681,8 @@
         }
       },
       "released_digital": "2027-03-31",
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt32492552",
@@ -1695,7 +1730,8 @@
         }
       },
       "released_digital": null,
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt32561550",
@@ -1743,7 +1779,8 @@
         }
       },
       "released_digital": null,
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt32605118",
@@ -1791,7 +1828,8 @@
         }
       },
       "released_digital": null,
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt32659463",
@@ -1839,7 +1877,8 @@
         }
       },
       "released_digital": null,
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt32744352",
@@ -1887,7 +1926,8 @@
         }
       },
       "released_digital": null,
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt33042320",
@@ -1935,7 +1975,8 @@
         }
       },
       "released_digital": null,
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt33075482",
@@ -1981,7 +2022,8 @@
         }
       },
       "released_digital": null,
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt33085567",
@@ -2029,7 +2071,8 @@
         }
       },
       "released_digital": null,
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt33295857",
@@ -2075,7 +2118,8 @@
         }
       },
       "released_digital": null,
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt33378087",
@@ -2123,7 +2167,8 @@
         }
       },
       "released_digital": null,
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt34378250",
@@ -2171,7 +2216,8 @@
         }
       },
       "released_digital": null,
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt34381444",
@@ -2219,7 +2265,8 @@
         }
       },
       "released_digital": null,
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt34381464",
@@ -2267,7 +2314,8 @@
         }
       },
       "released_digital": null,
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt34383418",
@@ -2315,7 +2363,8 @@
         }
       },
       "released_digital": null,
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt34512981",
@@ -2363,7 +2412,8 @@
         }
       },
       "released_digital": null,
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt34900169",
@@ -2411,7 +2461,8 @@
         }
       },
       "released_digital": null,
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt35050152",
@@ -2459,7 +2510,8 @@
         }
       },
       "released_digital": null,
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt35504660",
@@ -2507,7 +2559,8 @@
         }
       },
       "released_digital": null,
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt35606013",
@@ -2555,7 +2608,8 @@
         }
       },
       "released_digital": null,
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt35621542",
@@ -2603,7 +2657,8 @@
         }
       },
       "released_digital": null,
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt35893068",
@@ -2651,7 +2706,8 @@
         }
       },
       "released_digital": null,
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt35935357",
@@ -2699,7 +2755,8 @@
         }
       },
       "released_digital": null,
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt36416299",
@@ -2747,7 +2804,8 @@
         }
       },
       "released_digital": null,
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt36495786",
@@ -2795,7 +2853,8 @@
         }
       },
       "released_digital": null,
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt36593129",
@@ -2843,7 +2902,8 @@
         }
       },
       "released_digital": null,
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt36923931",
@@ -2891,7 +2951,8 @@
         }
       },
       "released_digital": null,
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt36931184",
@@ -2937,7 +2998,8 @@
         }
       },
       "released_digital": null,
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt36963968",
@@ -2985,7 +3047,8 @@
         }
       },
       "released_digital": null,
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt36972737",
@@ -3033,7 +3096,8 @@
         }
       },
       "released_digital": null,
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt37255755",
@@ -3081,7 +3145,8 @@
         }
       },
       "released_digital": null,
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt37360759",
@@ -3129,7 +3194,8 @@
         }
       },
       "released_digital": null,
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt37457723",
@@ -3177,7 +3243,8 @@
         }
       },
       "released_digital": null,
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt37458298",
@@ -3225,7 +3292,8 @@
         }
       },
       "released_digital": null,
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt37599264",
@@ -3273,7 +3341,8 @@
         }
       },
       "released_digital": null,
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt37618007",
@@ -3321,7 +3390,8 @@
         }
       },
       "released_digital": null,
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt37676881",
@@ -3369,7 +3439,8 @@
         }
       },
       "released_digital": null,
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt37788431",
@@ -3417,7 +3488,8 @@
         }
       },
       "released_digital": null,
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt37833661",
@@ -3465,7 +3537,8 @@
         }
       },
       "released_digital": null,
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt37897207",
@@ -3513,7 +3586,8 @@
         }
       },
       "released_digital": null,
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt38066489",
@@ -3561,7 +3635,8 @@
         }
       },
       "released_digital": null,
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt38120758",
@@ -3609,7 +3684,8 @@
         }
       },
       "released_digital": null,
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt38209102",
@@ -3657,7 +3733,8 @@
         }
       },
       "released_digital": null,
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt38492840",
@@ -3705,7 +3782,8 @@
         }
       },
       "released_digital": null,
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt38561132",
@@ -3753,7 +3831,8 @@
         }
       },
       "released_digital": null,
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt38593232",
@@ -3801,7 +3880,8 @@
         }
       },
       "released_digital": null,
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt38681919",
@@ -3847,7 +3927,8 @@
         }
       },
       "released_digital": null,
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt38804736",
@@ -3895,7 +3976,8 @@
         }
       },
       "released_digital": null,
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt38810776",
@@ -3943,7 +4025,8 @@
         }
       },
       "released_digital": null,
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt39104938",
@@ -3991,7 +4074,8 @@
         }
       },
       "released_digital": null,
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt39310806",
@@ -4039,7 +4123,8 @@
         }
       },
       "released_digital": null,
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt39634328",
@@ -4087,7 +4172,8 @@
         }
       },
       "released_digital": null,
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt39848323",
@@ -4135,7 +4221,8 @@
         }
       },
       "released_digital": null,
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt40424282",
@@ -4183,7 +4270,8 @@
         }
       },
       "released_digital": null,
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt41857193",
@@ -4231,7 +4319,8 @@
         }
       },
       "released_digital": null,
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt43438831",
@@ -4279,7 +4368,8 @@
         }
       },
       "released_digital": null,
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt43609247",
@@ -4325,7 +4415,8 @@
         }
       },
       "released_digital": null,
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt43617184",
@@ -4373,7 +4464,8 @@
         }
       },
       "released_digital": null,
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt43674934",
@@ -4421,7 +4513,8 @@
         }
       },
       "released_digital": null,
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt43677673",
@@ -4467,7 +4560,8 @@
         }
       },
       "released_digital": null,
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt43683024",
@@ -4513,7 +4607,8 @@
         }
       },
       "released_digital": null,
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt44879019",
@@ -4559,7 +4654,8 @@
         }
       },
       "released_digital": null,
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt4540534",
@@ -4607,7 +4703,8 @@
         }
       },
       "released_digital": null,
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt4776944",
@@ -4655,7 +4752,8 @@
         }
       },
       "released_digital": null,
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt49657624",
@@ -4703,7 +4801,8 @@
         }
       },
       "released_digital": null,
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt5500064",
@@ -4751,7 +4850,8 @@
         }
       },
       "released_digital": null,
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt5795232",
@@ -4799,7 +4899,8 @@
         }
       },
       "released_digital": null,
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt6113186",
@@ -4847,7 +4948,8 @@
         }
       },
       "released_digital": null,
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt6779038",
@@ -4893,7 +4995,8 @@
         }
       },
       "released_digital": null,
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt7008874",
@@ -4941,7 +5044,8 @@
         }
       },
       "released_digital": null,
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt7464054",
@@ -4989,7 +5093,8 @@
         }
       },
       "released_digital": null,
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt8483914",
@@ -5037,7 +5142,8 @@
         }
       },
       "released_digital": null,
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt8702454",
@@ -5085,7 +5191,8 @@
         }
       },
       "released_digital": null,
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt8992304",
@@ -5133,7 +5240,8 @@
         }
       },
       "released_digital": null,
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt9077514",
@@ -5181,7 +5289,8 @@
         }
       },
       "released_digital": "2027-04-01",
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     },
     {
       "imdb_id": "tt9198366",
@@ -5229,7 +5338,8 @@
         }
       },
       "released_digital": null,
-      "status": "SCHEDULED"
+      "status": "SCHEDULED",
+      "awards": []
     }
   ]
 }
