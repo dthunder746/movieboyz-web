@@ -1,6 +1,6 @@
 {
   "contract_version": 4,
-  "generated_at": "2026-12-26T22:22:48.593361Z",
+  "generated_at": "2026-12-27T01:23:17.667869Z",
   "league_slug": "movieboyz",
   "league_name": "MovieBoyz",
   "all_time": [
@@ -44,19 +44,6 @@
       "years_competed": 1
     },
     {
-      "user_id": "matt",
-      "username": "Matt",
-      "color": "#59a14f",
-      "score": 1116647801,
-      "gross": 2946147801.25,
-      "breakeven": 1829500000,
-      "beyond_the_box_office": 0,
-      "bomb_impact_absorbed": -121949684,
-      "bomb_impact_dealt": -41665786,
-      "movies_picked": 11,
-      "years_competed": 1
-    },
-    {
       "user_id": "chris",
       "username": "Chris",
       "color": "#4e79a7",
@@ -66,6 +53,19 @@
       "beyond_the_box_office": 0,
       "bomb_impact_absorbed": -117012774,
       "bomb_impact_dealt": -61413427,
+      "movies_picked": 11,
+      "years_competed": 1
+    },
+    {
+      "user_id": "matt",
+      "username": "Matt",
+      "color": "#59a14f",
+      "score": 816647801,
+      "gross": 2946147801.25,
+      "breakeven": 2129500000,
+      "beyond_the_box_office": 0,
+      "bomb_impact_absorbed": -121949684,
+      "bomb_impact_dealt": -41665786,
       "movies_picked": 11,
       "years_competed": 1
     }
