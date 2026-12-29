@@ -1,4 +1,4 @@
-// PROTOTYPE, throwaway. Three cards for a Campaign that scores more than the
+// PROTOTYPE, throwaway. Five cards for a Campaign that scores more than the
 // box office. They differ in how the Score is explained.
 import { colorClass, escapeHtml, fmt, formatFullDate, ratingColorClass } from '../../shared/format.js';
 import { movieTitleLink, plotButton, weekAxisIndexes } from '../../shared/cards.js';
@@ -46,6 +46,37 @@ function ledger(row, className) {
   return `<div class="${className}">`
     + partList(row).map((part) => line(part.label, part.detail, part.text, part.value)).join('')
     + '</div>';
+}
+
+// One row per part. `running` starts each bar where the last one ended and adds
+// a Score row, which makes it a waterfall; otherwise every bar starts at zero.
+function barRows(row, { running }) {
+  const parts = partList(row);
+  let total = 0;
+  const bars = parts.map((part) => {
+    const from = running ? total : 0;
+    total += part.value;
+    return { ...part, from, to: from + part.value };
+  });
+  if (running) {
+    bars.push({
+      key: 'total', label: 'Score', detail: '', value: row.scoreTd,
+      text: points(row.scoreTd), from: 0, to: row.scoreTd,
+    });
+  }
+  const low = Math.min(0, ...bars.flatMap(({ from, to }) => [from, to]));
+  const high = Math.max(0, ...bars.flatMap(({ from, to }) => [from, to]));
+  const at = (value) => ((value - low) / (high - low || 1)) * 100;
+
+  return `<div class="pcs-rows" style="--zero:${at(0).toFixed(2)}%">${bars.map((bar) => {
+    const tone = bar.key === 'total' ? 'pcs-tone-total' : bar.value < 0 ? 'pcs-tone-neg' : 'pcs-tone-pos';
+    const left = at(Math.min(bar.from, bar.to));
+    const width = Math.abs(at(bar.to) - at(bar.from));
+    return `<div class="pcs-row${bar.key === 'total' ? ' pcs-row-total' : ''}">`
+      + `<span class="pcs-name">${bar.label}${bar.detail ? ` <small>${bar.detail}</small>` : ''}</span>`
+      + `<span class="pcs-track"><i class="${tone}" style="left:${left.toFixed(2)}%;width:${width.toFixed(2)}%"></i></span>`
+      + `<span class="pcs-value ${colorClass(bar.value)}">${bar.text}</span></div>`;
+  }).join('')}</div>`;
 }
 
 function weeklyScore(row, color) {
@@ -130,5 +161,17 @@ export function VariantB(row, colorMap, isSelected) {
 export function VariantC(row, colorMap, isSelected) {
   return card(row, colorMap, isSelected, {
     hero: plainHero(row), explanation: row.parts ? ledger(row, 'pcs-ledger pcs-inline') : '',
+  });
+}
+
+export function VariantD(row, colorMap, isSelected) {
+  return card(row, colorMap, isSelected, {
+    hero: plainHero(row), explanation: row.parts ? barRows(row, { running: false }) : '',
+  });
+}
+
+export function VariantE(row, colorMap, isSelected) {
+  return card(row, colorMap, isSelected, {
+    hero: plainHero(row), explanation: row.parts ? barRows(row, { running: true }) : '',
   });
 }

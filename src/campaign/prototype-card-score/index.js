@@ -1,10 +1,12 @@
 // PROTOTYPE, throwaway: platform issue #229, "what replaces the ROI bar on a
-// card?" Three cards beside today's, switchable via `?variant=`, on the 2026
+// card?" Five cards beside today's, switchable via `?variant=`, on the 2026
 // Campaign page. Add `&oscars=1` for invented Oscar results.
 import { buildCards as buildSharedCards } from '../../shared/cards.js';
 import { buildCards as buildTodayCards } from '../cards.js';
 import { compareRows, scoredRows } from './model.js';
-import { VariantA, VariantB, VariantC } from './markup.js';
+import {
+  VariantA, VariantB, VariantC, VariantD, VariantE,
+} from './markup.js';
 import './prototype.css';
 
 const VARIANTS = {
@@ -12,6 +14,8 @@ const VARIANTS = {
   A: { name: 'Breakdown bar', markup: VariantA },
   B: { name: 'No bar, tap the Score', markup: VariantB },
   C: { name: 'Parts listed', markup: VariantC },
+  D: { name: 'Parts listed, a bar each', markup: VariantD },
+  E: { name: 'Waterfall', markup: VariantE },
 };
 const KEYS = Object.keys(VARIANTS);
 const params = () => new URLSearchParams(window.location.search);
