@@ -48,7 +48,9 @@ Mega league. They are visibly fenced behind a mode the reader has to turn on.
 And there is nothing upstream could publish instead, because the swaps exist
 only in one browser. The arithmetic mirrors the processor's closely enough to
 reproduce every published total to the dollar when no swaps are applied, which
-is what the tests beside `src/draft/standings.js` hold it to.
+is what the tests beside `src/draft/standings.js` hold it to. It does not cover
+the Watch bonus or `targeted` bombs, because the artifact does not say who
+watched what or who was targeted.
 
 ## Branches
 

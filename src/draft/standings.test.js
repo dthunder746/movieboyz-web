@@ -19,8 +19,8 @@ function view(overrides = {}) {
   };
 }
 
-function pick(userId, pickType, profitTd, imdbId = 'tt' + Math.random()) {
-  return { imdbId, title: 'A Film', userId, pickType, profitTd };
+function pick(userId, pickType, scoreTd, imdbId = 'tt' + Math.random()) {
+  return { imdbId, title: 'A Film', userId, pickType, scoreTd };
 }
 
 describe('roundHalfEven', () => {
@@ -62,14 +62,14 @@ describe('whatifStandings', () => {
     expect(rows.map((row) => [row.userId, row.total])).toEqual([['a', 500], ['b', 100], ['c', 0]]);
   });
 
-  it('ignores a Movie nobody holds and a Pick with no profit yet', () => {
+  it('ignores a Movie nobody holds and a Pick with no Score yet', () => {
     const rows = whatifStandings(view({
       rows: [pick('a', 'seasonal', 300), pick('a', 'seasonal', null), pick(null, null, 9999)],
     }));
     expect(rows[0].total).toBe(300);
   });
 
-  // The picker is untouched by their own bomb: the profit lands on everybody
+  // The picker is untouched by their own bomb: the Score lands on everybody
   // else, which is the whole of the rule.
   it('splits a bomb across the other roster members under split', () => {
     const rows = whatifStandings(view({

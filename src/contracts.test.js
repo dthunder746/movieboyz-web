@@ -5,6 +5,7 @@ import { buildProfitSeries } from './campaign/profit-series.js';
 import { buildStandings, totalSeries } from './campaign/standings.js';
 import { buildDraftBoard } from './draft/board.js';
 import { whatifStandings } from './draft/standings.js';
+import { applyToRows } from './draft/whatif-store.js';
 import { buildYearStandings } from './league/standings.js';
 import { buildMovieView } from './movies/movie/view.js';
 import contract3 from './shared/testing/fixtures/contract-3.json';
@@ -95,5 +96,61 @@ describe('a Campaign on contract 4 scoring every part', () => {
     const { series: [line] } = buildProfitSeries(campaign, [], [HIT]);
 
     expect(line.points.at(-1).y).toBe(100);
+  });
+});
+
+describe('what-if Standings on contract 4 with the Watch bonus off', () => {
+  function withoutWatchBonus() {
+    const campaign = structuredClone(everyPart);
+    campaign.ruleset.watch_bonus.on = false;
+    for (const user of campaign.users) {
+      user.total -= user.watch_bonus[campaign.latest_profit_date];
+      delete user.watch_bonus;
+    }
+    return campaign;
+  }
+
+  function totals(view) {
+    return whatifStandings(view).map((row) => [row.userId, row.total, row.delta]);
+  }
+
+  it('shows no change with no swaps', () => {
+    expect(totals(buildDraftBoard(withoutWatchBonus())))
+      .toEqual([['chris', 0, 0], ['marcus', -136_224_060, 0]]);
+  });
+
+  it('moves a swapped Movie’s whole Score, a bomb’s included', () => {
+    const campaign = withoutWatchBonus();
+    campaign.movies.push({
+      imdb_id: 'ttFree', title: 'Unheld', score_td: 5_000_000, profit_td: 1_000_000,
+      user_id: null, pick_type: null, draft_pick: null,
+    });
+    const view = buildDraftBoard(campaign);
+    const usernames = new Map(view.users.map((user) => [user.userId, user.username]));
+    const marcusAfterReplacing = (slotImdbId) => {
+      const { rows } = applyToRows(
+        view.rows, [{ slotImdbId, replacementImdbId: 'ttFree' }], usernames,
+      );
+      return whatifStandings({ ...view, rows }).find((row) => row.userId === 'marcus').total;
+    };
+
+    expect(marcusAfterReplacing(HIT)).toBe(-231_224_060);
+    expect(marcusAfterReplacing(BOMB)).toBe(105_000_000);
+  });
+
+  it('comes from Score where the box office is switched off', () => {
+    const campaign = withoutWatchBonus();
+    for (const movie of campaign.movies) movie.profit_td = null;
+
+    expect(totals(buildDraftBoard(campaign)))
+      .toEqual([['chris', 0, 0], ['marcus', -136_224_060, 0]]);
+  });
+
+  it('adds nothing for a Movie whose Score is null', () => {
+    const campaign = withoutWatchBonus();
+    campaign.movies.find((movie) => movie.imdb_id === HIT).score_td = null;
+
+    expect(whatifStandings(buildDraftBoard(campaign)).find((row) => row.userId === 'marcus').total)
+      .toBe(-236_224_060);
   });
 });

@@ -13,6 +13,8 @@
 //
 // Pure: no fetching, no DOM.
 
+import { movieScoreToDate } from '../shared/score-fields.js';
+
 // Where each Season starts, as the Campaign publishes them. The boundaries are
 // the Campaign's to set and it freezes them at finalize (#38), so a page that
 // re-derived a Season from a release month could disagree with the Campaign
@@ -39,6 +41,7 @@ export function buildDraftBoard(campaign) {
       budget: movie.budget ?? null,
       breakeven: movie.breakeven ?? null,
       profitTd: movie.profit_td ?? null,
+      scoreTd: movieScoreToDate(movie),
 
       // Null together for a Movie nobody holds, which is most of the Board.
       // The old page said the same thing with the string `'none'`; null is what

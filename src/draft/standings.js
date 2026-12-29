@@ -64,15 +64,13 @@ export function whatifStandings(view) {
     // roster rather than a figure to invent a row for.
     if (row.userId == null || !slate.has(row.userId)) continue;
 
-    // Profit is read off the Board, never recomputed: `profit_td` already nets
-    // off `breakeven`, which is already the budget times the multiplier, so the
-    // multiplier never reaches this calculation. A Movie with no profit yet
-    // contributes nothing.
-    const profit = row.profitTd;
-    if (profit == null) continue;
+    // The published Score already holds every Movie part and Diminishing
+    // returns, so none of them is worked out here.
+    const score = row.scoreTd;
+    if (score == null) continue;
 
     if (String(row.pickType ?? '').toLowerCase() !== 'bomb') {
-      slate.set(row.userId, slate.get(row.userId) + profit);
+      slate.set(row.userId, slate.get(row.userId) + score);
       continue;
     }
 
@@ -82,7 +80,7 @@ export function whatifStandings(view) {
     if (!others.length) continue;
 
     const divisor = view?.bombMode === BOMB_SPLIT ? others.length : 1;
-    const share = profit / divisor;
+    const share = score / divisor;
     for (const other of others) {
       bombImpact.set(other, bombImpact.get(other) + share);
     }

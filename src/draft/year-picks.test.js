@@ -31,6 +31,7 @@ function row(overrides = {}) {
     season: 'SUMMER',
     breakeven: 100,
     profitTd: null,
+    scoreTd: overrides.profitTd ?? null,
     userId: null,
     username: null,
     pickType: null,
