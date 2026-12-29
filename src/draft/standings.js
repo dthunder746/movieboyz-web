@@ -64,8 +64,8 @@ export function whatifStandings(view) {
     // roster rather than a figure to invent a row for.
     if (row.userId == null || !slate.has(row.userId)) continue;
 
-    // The published Score already holds every Movie part and Diminishing
-    // returns, so none of them is worked out here.
+    // The published Score already holds every Scoring category and
+    // Diminishing returns, so none of them is worked out here.
     const score = row.scoreTd;
     if (score == null) continue;
 
