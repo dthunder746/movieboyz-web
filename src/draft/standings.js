@@ -69,7 +69,10 @@ export function whatifStandings(view) {
     const score = row.scoreTd;
     if (score == null) continue;
 
-    if (String(row.pickType ?? '').toLowerCase() !== 'bomb') {
+    const pickType = String(row.pickType ?? '').toLowerCase();
+    if (pickType === 'alt') continue;
+
+    if (pickType !== 'bomb') {
       slate.set(row.userId, slate.get(row.userId) + score);
       continue;
     }

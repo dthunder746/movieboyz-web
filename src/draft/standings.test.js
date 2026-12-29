@@ -57,9 +57,16 @@ describe('whatifStandings', () => {
 
   it('adds up the holder own non-bomb Picks', () => {
     const rows = whatifStandings(view({
-      rows: [pick('a', 'seasonal', 300), pick('a', 'hit', 200), pick('b', 'alt', 100)],
+      rows: [pick('a', 'seasonal', 300), pick('a', 'hit', 200), pick('b', 'seasonal', 100)],
     }));
     expect(rows.map((row) => [row.userId, row.total])).toEqual([['a', 500], ['b', 100], ['c', 0]]);
+  });
+
+  it('scores nothing for an Alt pick', () => {
+    const rows = whatifStandings(view({
+      rows: [pick('a', 'seasonal', 300), pick('b', 'alt', 100)],
+    }));
+    expect(rows.map((row) => [row.userId, row.total])).toEqual([['a', 300], ['b', 0], ['c', 0]]);
   });
 
   it('ignores a Movie nobody holds and a Pick with no Score yet', () => {
