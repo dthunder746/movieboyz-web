@@ -1,6 +1,6 @@
 // PROTOTYPE, throwaway: platform issue #229, "what replaces the ROI bar on a
 // card?" Cards beside today's, switchable via `?variant=`, on the 2026
-// Campaign page. Add `&oscars=1` for invented Oscar results.
+// Campaign page. Invented Oscar results are on; `&oscars=0` removes them.
 import { buildCards as buildSharedCards } from '../../shared/cards.js';
 import { buildCards as buildTodayCards } from '../cards.js';
 import { compareRows, scoredRows } from './model.js';
@@ -21,7 +21,7 @@ const params = () => new URLSearchParams(window.location.search);
 export const prototypeOn = import.meta.env.DEV && params().has('variant');
 
 const currentKey = () => (VARIANTS[params().get('variant')] ? params().get('variant') : 'J');
-const afterOscars = () => params().get('oscars') === '1';
+const afterOscars = () => params().get('oscars') !== '0';
 
 export function buildPrototypeCards(board, colorMap, selection, visibleIds, sortField, sortDir) {
   const { markup } = VARIANTS[currentKey()];

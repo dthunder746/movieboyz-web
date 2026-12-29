@@ -47,28 +47,31 @@ const LOG = {
 const FIXED_HALF = METACRITIC_BASELINE * METACRITIC_RATE;
 const METACRITIC_MOST = (100 - METACRITIC_BASELINE) * METACRITIC_RATE;
 const inMillions = (value) => `${Math.round(value / M)}m`;
-const limited = (share, least, most) => ({
+const limited = (share, ticks, least, most) => ({
   share,
-  ticks: [],
+  ticks,
   least,
   most,
   ends: [least && [-1, least, `−${inMillions(least)}`], [1, most, `+${inMillions(most)}`]].filter(Boolean),
 });
-const scalesWith = (share) => ({
+const scalesWith = (share, ticks) => ({
   profit: LOG,
   diminishing: LOG,
-  metacritic: limited(share, FIXED_HALF, METACRITIC_MOST),
-  oscars: limited(share, 0, FIXED_HALF),
+  metacritic: limited(share, ticks, FIXED_HALF, METACRITIC_MOST),
+  oscars: limited(share, ticks, 0, FIXED_HALF),
 });
-const OWN_SCALES = scalesWith((size) => size / FIXED_HALF);
-const LOG_WITH_LIMITS = scalesWith(LOG.share);
+const OWN_SCALES = scalesWith((size) => size / FIXED_HALF, []);
+const LOG_WITH_LIMITS = scalesWith(LOG.share, LOG.ticks.slice(0, 2));
+
+// The Oscars cannot go below zero, so they have no left side.
+const sidesOf = ({ least }) => (least === 0 ? [1] : [-1, 1]);
 
 function centredBar(value, scale) {
   const share = scale.share(Math.abs(value));
   const over = Math.abs(value) > (scale.most ?? LOG_TOP);
   const width = (over ? scale.share(scale.most ?? LOG_TOP) : share) * 50;
   const side = value < 0 ? 'right' : 'left';
-  const ticks = scale.ticks.flatMap(([size]) => [-1, 1]
+  const ticks = scale.ticks.flatMap(([size]) => sidesOf(scale)
     .map((sign) => `<s style="left:${(50 + sign * scale.share(size) * 50).toFixed(2)}%"></s>`)).join('');
   const range = scale.ends
     ? ` pcs-ranged" style="--from:${50 - scale.share(scale.least) * 50}%;--to:${50 - scale.share(scale.most) * 50}%` : '';
@@ -76,14 +79,15 @@ function centredBar(value, scale) {
     + `<i class="${tone(value)}${over ? ` pcs-over-${side}` : ''}" style="${side}:50%;width:${width.toFixed(2)}%"></i></span>`;
 }
 
-function scaleLabels({ share, ticks, ends = [] }) {
+function scaleLabels(scale) {
+  const { share, ticks, ends = [] } = scale;
   const label = (at, text) => {
     const shift = at <= 0 ? '0' : at >= 100 ? '-100%' : '-50%';
     return `<span style="left:${at.toFixed(2)}%;transform:translateX(${shift})">${text}</span>`;
   };
   return '<div class="pcs-scale">' + label(50, '0')
-    + ticks.map(([size, text]) => label(50 - share(size) * 50, `−${text}`)
-      + label(50 + share(size) * 50, `+${text}`)).join('')
+    + ticks.flatMap(([size, text]) => sidesOf(scale)
+      .map((sign) => label(50 + sign * share(size) * 50, `${sign < 0 ? '−' : '+'}${text}`))).join('')
     + ends.map(([sign, size, text]) => label(50 + sign * share(size) * 50, text)).join('') + '</div>';
 }
 
