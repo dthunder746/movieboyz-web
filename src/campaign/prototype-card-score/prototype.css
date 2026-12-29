@@ -1,11 +1,5 @@
 /* PROTOTYPE, throwaway. */
 #movie-cards { scroll-margin-top: 130px; }
-.pcs-ledger { font-variant-numeric: tabular-nums; text-align: left; }
-.pcs-line { display: grid; grid-template-columns: 1fr auto 5.5rem; gap: 10px; }
-.pcs-line > :last-child { text-align: right; font-weight: 600; }
-.pcs-detail { opacity: 0.7; }
-.pcs-inline { margin-top: 8px; font-size: 0.8rem; line-height: 1.55; }
-.pcs-inline .pcs-line > :first-child { color: var(--bs-secondary-color); }
 
 .pcs-zero { fill: var(--bs-secondary-color); }
 
@@ -13,13 +7,8 @@
 .pcs-switcher button { border: 0; border-radius: 999px; padding: 4px 10px; background: #111; color: #ffe14d; font-weight: 600; }
 @media (max-width: 480px) { .pcs-switcher { font-size: 0.72rem; gap: 5px; } }
 
-.pcs-rows { margin-top: 9px; font-size: 0.78rem; font-variant-numeric: tabular-nums; }
-.pcs-row { display: grid; grid-template-columns: 8.4rem 1fr 4.6rem; align-items: center; gap: 8px; height: 1.35rem; }
 .pcs-name { color: var(--bs-secondary-color); white-space: nowrap; }
 .pcs-name small { opacity: 0.8; }
-.pcs-track { position: relative; align-self: stretch; }
-.pcs-track::before { content: ''; position: absolute; left: var(--zero); top: 0; bottom: 0; width: 1px; background: var(--bs-secondary-color); }
-.pcs-track i { position: absolute; top: 6px; bottom: 6px; min-width: 2px; border-radius: 2px; }
 .pcs-tone-pos { background: var(--bs-success); }
 .pcs-tone-neg { background: var(--bs-danger); }
 .pcs-value { text-align: right; font-weight: 600; }
@@ -28,7 +17,6 @@
 .pcs-item { margin-bottom: 5px; }
 .pcs-item-text { display: flex; justify-content: space-between; line-height: 1.35; }
 .pcs-centred { display: block; position: relative; height: 9px; background: color-mix(in srgb, var(--bs-border-color) 45%, transparent); border-radius: 2px; }
-.pcs-single .pcs-centred { height: 12px; }
 .pcs-centred::after { content: ''; position: absolute; left: 50%; top: -2px; bottom: -2px; width: 2px; margin-left: -1px; background: var(--bs-body-color); }
 .pcs-centred s { position: absolute; top: 0; bottom: 0; width: 1px; margin-left: -0.5px; background: var(--bs-border-color); }
 .pcs-centred i { position: absolute; top: 1px; bottom: 1px; min-width: 2px; }
@@ -36,3 +24,5 @@
 .pcs-centred i.pcs-over-right { clip-path: polygon(100% 0, 6px 0, 0 50%, 6px 100%, 100% 100%); }
 .pcs-scale { position: relative; height: 0.9rem; font-size: 0.62rem; color: var(--bs-secondary-color); }
 .pcs-scale span { position: absolute; top: 1px; white-space: nowrap; }
+.pcs-ranged { background: none; }
+.pcs-ranged::before { content: ''; position: absolute; left: var(--from); right: var(--to); top: 0; bottom: 0; border-radius: 2px; background: color-mix(in srgb, var(--bs-border-color) 45%, transparent); }

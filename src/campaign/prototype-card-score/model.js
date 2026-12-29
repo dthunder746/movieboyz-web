@@ -2,13 +2,19 @@
 // Oscar results are invented.
 const M = 1e6;
 const NOMINATION = 10 * M;
-const WIN = 10 * M;
+const BEST_PICTURE = 250 * M;
+const MAJOR = 50 * M;
+const OTHER = 10 * M;
+export const METACRITIC_RATE = 10 * M;
+export const METACRITIC_BASELINE = 60;
+
+// Nominations, then what each win pays.
 const INVENTED_OSCARS = {
-  'The Odyssey': [9, 2],
-  'Project Hail Mary': [4, 1],
-  'Sense and Sensibility': [2, 0],
-  'Dune: Part Three': [5, 1],
-  'The Invite': [1, 0],
+  'The Odyssey': [9, [BEST_PICTURE, OTHER]],
+  'Project Hail Mary': [4, [OTHER]],
+  'Sense and Sensibility': [2, []],
+  'Dune: Part Three': [5, [MAJOR]],
+  'The Invite': [1, []],
 };
 const NOMINATIONS_WEEK = '2027-W03';
 const CEREMONY_WEEK = '2027-W10';
@@ -48,7 +54,7 @@ function weeksBetween(from, to) {
 function partsAt(row, gross, oscars) {
   const profit = gross - (row.budget ?? 0);
   const rating = row.ratings?.metacritic?.score ?? null;
-  const metacritic = rating === null ? 0 : (rating - 60) * 10 * M;
+  const metacritic = rating === null ? 0 : (rating - METACRITIC_BASELINE) * METACRITIC_RATE;
   const raw = profit + metacritic + oscars;
   const score = dampen(raw);
   return { profit, rating, metacritic, oscars, diminishing: score - raw, score };
@@ -70,9 +76,10 @@ export function scoredRows(board, afterOscars) {
     };
     if (row.profitTd === null || row.grossTd === null || !row.releaseDate) return base;
 
-    const [nominations, wins] = (afterOscars && INVENTED_OSCARS[row.title]) || [0, 0];
+    const [nominations, wins] = (afterOscars && INVENTED_OSCARS[row.title]) || [0, []];
+    const winPoints = wins.reduce((sum, value) => sum + value, 0);
     const oscarsAt = (week) => (week >= NOMINATIONS_WEEK ? nominations * NOMINATION : 0)
-      + (week >= CEREMONY_WEEK ? wins * WIN : 0);
+      + (week >= CEREMONY_WEEK ? winPoints : 0);
 
     const opened = weekOf(row.releaseDate);
     const lastGross = Object.keys(row.weeklyGross).sort().at(-1) ?? opened;
@@ -91,7 +98,7 @@ export function scoredRows(board, afterOscars) {
 
     const parts = partsAt(row, row.grossTd, oscarsAt(end));
     return {
-      ...base, nominations, wins, parts, weeks,
+      ...base, nominations, wins: wins.length, parts, weeks,
       scoreTd: parts.score,
       thisWeek: weeks.find((week) => week.key === thisWeek)?.score ?? null,
     };

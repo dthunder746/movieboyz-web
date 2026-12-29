@@ -1,10 +1,13 @@
 // PROTOTYPE, throwaway. Cards for a Campaign that scores more than the
-// box office. D scales each card to itself; F, G and H put zero in the centre
-// and use one scale on every card.
+// box office. Both put zero in the centre and use the same scales on every
+// card. F has one log scale for all parts. I gives Metacritic and the Oscars a
+// linear scale over their own range. J keeps F's scale, with the track cut off
+// at the most each part can reach.
 import { colorClass, escapeHtml, fmt, formatFullDate, ratingColorClass } from '../../shared/format.js';
 import { movieTitleLink, plotButton, weekAxisIndexes } from '../../shared/cards.js';
 import { pickOrSeasonIcon, userBadge } from '../../shared/icons.js';
 import { ratingIconUrl } from '../../shared/location.js';
+import { METACRITIC_BASELINE, METACRITIC_RATE } from './model.js';
 
 const points = (value) => fmt(value).replace('$', '');
 const signed = (value, text) => (value > 0 ? `+${text}` : text);
@@ -27,30 +30,6 @@ function partList(row) {
   }));
 }
 
-function ledger(row, className) {
-  const line = (label, detail, text, value) => `<div class="pcs-line"><span>${label}</span>`
-    + `<span class="pcs-detail">${detail}</span><span class="${colorClass(value)}">${text}</span></div>`;
-  return `<div class="${className}">`
-    + partList(row).map((part) => line(part.label, part.detail, part.text, part.value)).join('')
-    + '</div>';
-}
-
-// The first D: every card has its own scale, so zero moves from card to card.
-function ownScaleRows(row) {
-  const parts = partList(row);
-  const low = Math.min(0, ...parts.map(({ value }) => value));
-  const high = Math.max(0, ...parts.map(({ value }) => value));
-  const at = (value) => ((value - low) / (high - low || 1)) * 100;
-  return `<div class="pcs-rows" style="--zero:${at(0).toFixed(2)}%">${parts.map((part) => {
-    const left = at(Math.min(0, part.value));
-    const width = Math.abs(at(part.value) - at(0));
-    return '<div class="pcs-row">'
-      + `<span class="pcs-name">${part.label}${part.detail ? ` <small>${part.detail}</small>` : ''}</span>`
-      + `<span class="pcs-track"><i class="${tone(part.value)}" style="left:${left.toFixed(2)}%;width:${width.toFixed(2)}%"></i></span>`
-      + `<span class="pcs-value ${colorClass(part.value)}">${part.text}</span></div>`;
-  }).join('')}</div>`;
-}
-
 const M = 1e6;
 const tone = (value) => (value < 0 ? 'pcs-tone-neg' : 'pcs-tone-pos');
 
@@ -62,41 +41,58 @@ const LOG = {
   share: (size) => Math.log1p(size / LOG_FLOOR) / Math.log1p(LOG_TOP / LOG_FLOOR),
   ticks: [[10 * M, '10m'], [100 * M, '100m'], [1000 * M, '1b']],
 };
-const linearTo = (limit, ticks) => ({ share: (size) => size / limit, ticks });
-const PARTS_LINEAR = linearTo(250 * M, [[125 * M, '125m'], [250 * M, '250m']]);
-const SCORE_LINEAR = linearTo(500 * M, [[250 * M, '250m'], [500 * M, '500m']]);
+
+// Metacritic and the Oscars have limits, and their track stops there. The Oscars
+// have no exact limit: this one is a round number near the best real haul.
+const FIXED_HALF = METACRITIC_BASELINE * METACRITIC_RATE;
+const METACRITIC_MOST = (100 - METACRITIC_BASELINE) * METACRITIC_RATE;
+const inMillions = (value) => `${Math.round(value / M)}m`;
+const limited = (share, least, most) => ({
+  share,
+  ticks: [],
+  least,
+  most,
+  ends: [least && [-1, least, `−${inMillions(least)}`], [1, most, `+${inMillions(most)}`]].filter(Boolean),
+});
+const scalesWith = (share) => ({
+  profit: LOG,
+  diminishing: LOG,
+  metacritic: limited(share, FIXED_HALF, METACRITIC_MOST),
+  oscars: limited(share, 0, FIXED_HALF),
+});
+const OWN_SCALES = scalesWith((size) => size / FIXED_HALF);
+const LOG_WITH_LIMITS = scalesWith(LOG.share);
 
 function centredBar(value, scale) {
   const share = scale.share(Math.abs(value));
-  const over = share > 1;
-  const width = Math.min(share, 1) * 50;
+  const over = Math.abs(value) > (scale.most ?? LOG_TOP);
+  const width = (over ? scale.share(scale.most ?? LOG_TOP) : share) * 50;
   const side = value < 0 ? 'right' : 'left';
   const ticks = scale.ticks.flatMap(([size]) => [-1, 1]
     .map((sign) => `<s style="left:${(50 + sign * scale.share(size) * 50).toFixed(2)}%"></s>`)).join('');
-  return `<span class="pcs-centred">${ticks}`
+  const range = scale.ends
+    ? ` pcs-ranged" style="--from:${50 - scale.share(scale.least) * 50}%;--to:${50 - scale.share(scale.most) * 50}%` : '';
+  return `<span class="pcs-centred${range}">${ticks}`
     + `<i class="${tone(value)}${over ? ` pcs-over-${side}` : ''}" style="${side}:50%;width:${width.toFixed(2)}%"></i></span>`;
 }
 
-function scaleLabels({ share, ticks }) {
+function scaleLabels({ share, ticks, ends = [] }) {
   const label = (at, text) => {
     const shift = at <= 0 ? '0' : at >= 100 ? '-100%' : '-50%';
     return `<span style="left:${at.toFixed(2)}%;transform:translateX(${shift})">${text}</span>`;
   };
   return '<div class="pcs-scale">' + label(50, '0')
     + ticks.map(([size, text]) => label(50 - share(size) * 50, `−${text}`)
-      + label(50 + share(size) * 50, `+${text}`)).join('') + '</div>';
+      + label(50 + share(size) * 50, `+${text}`)).join('')
+    + ends.map(([sign, size, text]) => label(50 + sign * share(size) * 50, text)).join('') + '</div>';
 }
 
-function centredRows(row, scale) {
+function centredRows(row, scaleOf, labelEach) {
   return `<div class="pcs-stack">${partList(row).map((part) => '<div class="pcs-item"><div class="pcs-item-text">'
     + `<span class="pcs-name">${part.label}${part.detail ? ` <small>${part.detail}</small>` : ''}</span>`
     + `<span class="pcs-value ${colorClass(part.value)}">${part.text}</span></div>`
-    + `${centredBar(part.value, scale)}</div>`).join('')}${scaleLabels(scale)}</div>`;
-}
-
-function scoreBar(row) {
-  return `<div class="pcs-stack pcs-single">${centredBar(row.scoreTd, SCORE_LINEAR)}${scaleLabels(SCORE_LINEAR)}</div>`
-    + ledger(row, 'pcs-ledger pcs-inline');
+    + `${centredBar(part.value, scaleOf(part.key))}${labelEach ? scaleLabels(scaleOf(part.key)) : ''}</div>`).join('')}`
+    + `${labelEach ? '' : scaleLabels(LOG)}</div>`;
 }
 
 function weeklyScore(row, color) {
@@ -164,26 +160,20 @@ function card(row, colorMap, isSelected, { hero, explanation }) {
 const plainHero = (row) => `<span class="hero-profit ${colorClass(row.scoreTd)}">`
   + `${row.scoreTd === null ? '—' : points(row.scoreTd)}</span>`;
 
-export function VariantD(row, colorMap, isSelected) {
-  return card(row, colorMap, isSelected, {
-    hero: plainHero(row), explanation: row.parts ? ownScaleRows(row) : '',
-  });
-}
-
 export function VariantF(row, colorMap, isSelected) {
   return card(row, colorMap, isSelected, {
-    hero: plainHero(row), explanation: row.parts ? centredRows(row, LOG) : '',
+    hero: plainHero(row), explanation: row.parts ? centredRows(row, () => LOG, false) : '',
   });
 }
 
-export function VariantG(row, colorMap, isSelected) {
+export function VariantI(row, colorMap, isSelected) {
   return card(row, colorMap, isSelected, {
-    hero: plainHero(row), explanation: row.parts ? centredRows(row, PARTS_LINEAR) : '',
+    hero: plainHero(row), explanation: row.parts ? centredRows(row, (key) => OWN_SCALES[key], true) : '',
   });
 }
 
-export function VariantH(row, colorMap, isSelected) {
+export function VariantJ(row, colorMap, isSelected) {
   return card(row, colorMap, isSelected, {
-    hero: plainHero(row), explanation: row.parts ? scoreBar(row) : '',
+    hero: plainHero(row), explanation: row.parts ? centredRows(row, (key) => LOG_WITH_LIMITS[key], true) : '',
   });
 }

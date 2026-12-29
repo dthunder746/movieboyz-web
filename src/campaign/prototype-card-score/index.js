@@ -5,23 +5,22 @@ import { buildCards as buildSharedCards } from '../../shared/cards.js';
 import { buildCards as buildTodayCards } from '../cards.js';
 import { compareRows, scoredRows } from './model.js';
 import {
-  VariantD, VariantF, VariantG, VariantH,
+  VariantF, VariantI, VariantJ,
 } from './markup.js';
 import './prototype.css';
 
 const VARIANTS = {
   now: { name: "Today's card, 2026 rules" },
-  D: { name: 'Before: own scale per card', markup: VariantD },
-  F: { name: 'Zero centred, log scale', markup: VariantF },
-  G: { name: 'Zero centred, stops at 250m', markup: VariantG },
-  H: { name: 'One bar for the Score', markup: VariantH },
+  F: { name: 'One log scale for every part', markup: VariantF },
+  I: { name: 'Metacritic and Oscars on their own range', markup: VariantI },
+  J: { name: 'Shared log scale, tracks stop at the limits', markup: VariantJ },
 };
 const KEYS = Object.keys(VARIANTS);
 const params = () => new URLSearchParams(window.location.search);
 
 export const prototypeOn = import.meta.env.DEV && params().has('variant');
 
-const currentKey = () => (VARIANTS[params().get('variant')] ? params().get('variant') : 'G');
+const currentKey = () => (VARIANTS[params().get('variant')] ? params().get('variant') : 'J');
 const afterOscars = () => params().get('oscars') === '1';
 
 export function buildPrototypeCards(board, colorMap, selection, visibleIds, sortField, sortDir) {
