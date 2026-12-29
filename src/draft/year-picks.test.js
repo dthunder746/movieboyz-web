@@ -31,6 +31,7 @@ function row(overrides = {}) {
     season: 'SUMMER',
     breakeven: 100,
     profitTd: null,
+    scoreTd: null,
     userId: null,
     username: null,
     pickType: null,
@@ -237,9 +238,9 @@ describe('a year-long swap', () => {
 
   function board() {
     return [
-      row({ imdbId: 'ttHit', title: 'The Hit', pickType: 'hit', draftPick: 1, userId: 'a', username: 'Ann', season: 'SUMMER', profitTd: 400 }),
-      row({ imdbId: 'ttBomb', title: 'The Bomb', pickType: 'bomb', draftPick: 7, userId: 'b', username: 'Bob', season: 'FALL', profitTd: -100 }),
-      row({ imdbId: 'ttSeasonal', title: 'A Seasonal', pickType: 'seasonal', draftPick: 6, userId: 'c', username: 'Cal', season: 'WINTER', profitTd: 20 }),
+      row({ imdbId: 'ttHit', title: 'The Hit', pickType: 'hit', draftPick: 1, userId: 'a', username: 'Ann', season: 'SUMMER', profitTd: 400, scoreTd: 400 }),
+      row({ imdbId: 'ttBomb', title: 'The Bomb', pickType: 'bomb', draftPick: 7, userId: 'b', username: 'Bob', season: 'FALL', profitTd: -100, scoreTd: -100 }),
+      row({ imdbId: 'ttSeasonal', title: 'A Seasonal', pickType: 'seasonal', draftPick: 6, userId: 'c', username: 'Cal', season: 'WINTER', profitTd: 20, scoreTd: 20 }),
       row({ imdbId: 'ttFree', title: 'Unheld', season: 'FALL', releaseDate: '2026-10-01' }),
     ];
   }
