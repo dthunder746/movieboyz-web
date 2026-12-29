@@ -1,5 +1,6 @@
-// PROTOTYPE, throwaway. Five cards for a Campaign that scores more than the
-// box office. They differ in how the Score is explained.
+// PROTOTYPE, throwaway. Cards for a Campaign that scores more than the
+// box office. D scales each card to itself; F, G and H put zero in the centre
+// and use one scale on every card.
 import { colorClass, escapeHtml, fmt, formatFullDate, ratingColorClass } from '../../shared/format.js';
 import { movieTitleLink, plotButton, weekAxisIndexes } from '../../shared/cards.js';
 import { pickOrSeasonIcon, userBadge } from '../../shared/icons.js';
@@ -26,20 +27,6 @@ function partList(row) {
   }));
 }
 
-function breakdownBar(row) {
-  const parts = partList(row);
-  const sum = (sign) => parts.reduce((total, { value }) => total + Math.max(0, sign * value), 0);
-  const scale = Math.max(sum(1), sum(-1)) || 1;
-  const segments = (sign) => parts.filter(({ value }) => sign * value > 0)
-    .map(({ key, value }) => `<span class="pcs-seg pcs-${key}" style="width:${(Math.abs(value) / scale * 100).toFixed(1)}%"></span>`)
-    .join('');
-  return '<div class="pcs-bar">'
-    + `<div class="pcs-half pcs-loss">${segments(-1)}</div>`
-    + `<div class="pcs-half pcs-gain">${segments(1)}</div>`
-    + '</div>'
-    + `<div class="pcs-key">${parts.map((part) => `<span><i class="pcs-${part.key}"></i>${part.label} <b>${part.text}</b></span>`).join('')}</div>`;
-}
-
 function ledger(row, className) {
   const line = (label, detail, text, value) => `<div class="pcs-line"><span>${label}</span>`
     + `<span class="pcs-detail">${detail}</span><span class="${colorClass(value)}">${text}</span></div>`;
@@ -48,35 +35,68 @@ function ledger(row, className) {
     + '</div>';
 }
 
-// One row per part. `running` starts each bar where the last one ended and adds
-// a Score row, which makes it a waterfall; otherwise every bar starts at zero.
-function barRows(row, { running }) {
+// The first D: every card has its own scale, so zero moves from card to card.
+function ownScaleRows(row) {
   const parts = partList(row);
-  let total = 0;
-  const bars = parts.map((part) => {
-    const from = running ? total : 0;
-    total += part.value;
-    return { ...part, from, to: from + part.value };
-  });
-  if (running) {
-    bars.push({
-      key: 'total', label: 'Score', detail: '', value: row.scoreTd,
-      text: points(row.scoreTd), from: 0, to: row.scoreTd,
-    });
-  }
-  const low = Math.min(0, ...bars.flatMap(({ from, to }) => [from, to]));
-  const high = Math.max(0, ...bars.flatMap(({ from, to }) => [from, to]));
+  const low = Math.min(0, ...parts.map(({ value }) => value));
+  const high = Math.max(0, ...parts.map(({ value }) => value));
   const at = (value) => ((value - low) / (high - low || 1)) * 100;
-
-  return `<div class="pcs-rows" style="--zero:${at(0).toFixed(2)}%">${bars.map((bar) => {
-    const tone = bar.key === 'total' ? 'pcs-tone-total' : bar.value < 0 ? 'pcs-tone-neg' : 'pcs-tone-pos';
-    const left = at(Math.min(bar.from, bar.to));
-    const width = Math.abs(at(bar.to) - at(bar.from));
-    return `<div class="pcs-row${bar.key === 'total' ? ' pcs-row-total' : ''}">`
-      + `<span class="pcs-name">${bar.label}${bar.detail ? ` <small>${bar.detail}</small>` : ''}</span>`
-      + `<span class="pcs-track"><i class="${tone}" style="left:${left.toFixed(2)}%;width:${width.toFixed(2)}%"></i></span>`
-      + `<span class="pcs-value ${colorClass(bar.value)}">${bar.text}</span></div>`;
+  return `<div class="pcs-rows" style="--zero:${at(0).toFixed(2)}%">${parts.map((part) => {
+    const left = at(Math.min(0, part.value));
+    const width = Math.abs(at(part.value) - at(0));
+    return '<div class="pcs-row">'
+      + `<span class="pcs-name">${part.label}${part.detail ? ` <small>${part.detail}</small>` : ''}</span>`
+      + `<span class="pcs-track"><i class="${tone(part.value)}" style="left:${left.toFixed(2)}%;width:${width.toFixed(2)}%"></i></span>`
+      + `<span class="pcs-value ${colorClass(part.value)}">${part.text}</span></div>`;
   }).join('')}</div>`;
+}
+
+const M = 1e6;
+const tone = (value) => (value < 0 ? 'pcs-tone-neg' : 'pcs-tone-pos');
+
+// Each scale turns a size into a share of half the track. `ticks` are the sizes
+// marked on both sides of zero.
+const LOG_FLOOR = 10 * M;
+const LOG_TOP = 2500 * M;
+const LOG = {
+  share: (size) => Math.log1p(size / LOG_FLOOR) / Math.log1p(LOG_TOP / LOG_FLOOR),
+  ticks: [[10 * M, '10m'], [100 * M, '100m'], [1000 * M, '1b']],
+};
+const linearTo = (limit, ticks) => ({ share: (size) => size / limit, ticks });
+const PARTS_LINEAR = linearTo(250 * M, [[125 * M, '125m'], [250 * M, '250m']]);
+const SCORE_LINEAR = linearTo(500 * M, [[250 * M, '250m'], [500 * M, '500m']]);
+
+function centredBar(value, scale) {
+  const share = scale.share(Math.abs(value));
+  const over = share > 1;
+  const width = Math.min(share, 1) * 50;
+  const side = value < 0 ? 'right' : 'left';
+  const ticks = scale.ticks.flatMap(([size]) => [-1, 1]
+    .map((sign) => `<s style="left:${(50 + sign * scale.share(size) * 50).toFixed(2)}%"></s>`)).join('');
+  return `<span class="pcs-centred">${ticks}`
+    + `<i class="${tone(value)}${over ? ` pcs-over-${side}` : ''}" style="${side}:50%;width:${width.toFixed(2)}%"></i></span>`;
+}
+
+function scaleLabels({ share, ticks }) {
+  const label = (at, text) => {
+    const shift = at <= 0 ? '0' : at >= 100 ? '-100%' : '-50%';
+    return `<span style="left:${at.toFixed(2)}%;transform:translateX(${shift})">${text}</span>`;
+  };
+  return '<div class="pcs-scale">' + label(50, '0')
+    + ticks.map(([size, text]) => label(50 - share(size) * 50, `−${text}`)
+      + label(50 + share(size) * 50, `+${text}`)).join('') + '</div>';
+}
+
+function centredRows(row, scale) {
+  return `<div class="pcs-stack">${partList(row).map((part) => '<div class="pcs-item"><div class="pcs-item-text">'
+    + `<span class="pcs-name">${part.label}${part.detail ? ` <small>${part.detail}</small>` : ''}</span>`
+    + `<span class="pcs-value ${colorClass(part.value)}">${part.text}</span></div>`
+    + `${centredBar(part.value, scale)}</div>`).join('')}${scaleLabels(scale)}</div>`;
+}
+
+function scoreBar(row) {
+  return `<div class="pcs-stack pcs-single">${centredBar(row.scoreTd, SCORE_LINEAR)}${scaleLabels(SCORE_LINEAR)}</div>`
+    + ledger(row, 'pcs-ledger pcs-inline');
 }
 
 function weeklyScore(row, color) {
@@ -144,34 +164,26 @@ function card(row, colorMap, isSelected, { hero, explanation }) {
 const plainHero = (row) => `<span class="hero-profit ${colorClass(row.scoreTd)}">`
   + `${row.scoreTd === null ? '—' : points(row.scoreTd)}</span>`;
 
-export function VariantA(row, colorMap, isSelected) {
-  return card(row, colorMap, isSelected, {
-    hero: plainHero(row), explanation: row.parts ? breakdownBar(row) : '',
-  });
-}
-
-export function VariantB(row, colorMap, isSelected) {
-  const hero = row.parts
-    ? `<button type="button" class="pcs-tip hero-profit ${colorClass(row.scoreTd)}"`
-      + ` data-bs-title="${escapeHtml(ledger(row, 'pcs-ledger'))}">${points(row.scoreTd)}</button>`
-    : plainHero(row);
-  return card(row, colorMap, isSelected, { hero, explanation: '' });
-}
-
-export function VariantC(row, colorMap, isSelected) {
-  return card(row, colorMap, isSelected, {
-    hero: plainHero(row), explanation: row.parts ? ledger(row, 'pcs-ledger pcs-inline') : '',
-  });
-}
-
 export function VariantD(row, colorMap, isSelected) {
   return card(row, colorMap, isSelected, {
-    hero: plainHero(row), explanation: row.parts ? barRows(row, { running: false }) : '',
+    hero: plainHero(row), explanation: row.parts ? ownScaleRows(row) : '',
   });
 }
 
-export function VariantE(row, colorMap, isSelected) {
+export function VariantF(row, colorMap, isSelected) {
   return card(row, colorMap, isSelected, {
-    hero: plainHero(row), explanation: row.parts ? barRows(row, { running: true }) : '',
+    hero: plainHero(row), explanation: row.parts ? centredRows(row, LOG) : '',
+  });
+}
+
+export function VariantG(row, colorMap, isSelected) {
+  return card(row, colorMap, isSelected, {
+    hero: plainHero(row), explanation: row.parts ? centredRows(row, PARTS_LINEAR) : '',
+  });
+}
+
+export function VariantH(row, colorMap, isSelected) {
+  return card(row, colorMap, isSelected, {
+    hero: plainHero(row), explanation: row.parts ? scoreBar(row) : '',
   });
 }
