@@ -76,7 +76,7 @@ function roiMeterMarkup(roi) {
 
 // ── The card ──────────────────────────────────────────────────────────────
 
-function cardMarkup(row, colorMap, isSelected) {
+function cardMarkup(row, colorMap, isSelected, boxOfficeAlone) {
   const unheld = row.userId === null || row.userId === undefined;
   const color = unheld ? UNHELD_COLOR : (colorMap[row.userId] || '#888');
   const holder = unheld ? 'Unowned' : row.username;
@@ -119,7 +119,7 @@ function cardMarkup(row, colorMap, isSelected) {
     + roiChip
     + ratingChip
     + '</div>'
-    + roiMeterMarkup(row.roi)
+    + (boxOfficeAlone ? roiMeterMarkup(row.roi) : '')
     + (spark ? `<div class="movie-card-spark">${spark}</div>` : '')
     + '<div class="movie-card-extra d-none">'
     + rankLine
@@ -134,7 +134,7 @@ export function buildCards(board, colorMap, selection, visibleIds, sortField, so
   return buildSharedCards({
     rows: cardRows(board),
     compare: (field, direction) => compareCards(field, direction, weekKeys),
-    cardMarkup: (row, isSelected) => cardMarkup(row, colorMap, isSelected),
+    cardMarkup: (row, isSelected) => cardMarkup(row, colorMap, isSelected, board.boxOfficeAlone),
     selection,
     visibleIds,
     sortField,

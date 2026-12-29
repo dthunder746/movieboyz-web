@@ -79,6 +79,14 @@ function measurementDate(campaign, slices) {
   return dates.reduce((newest, date) => (date > newest ? date : newest));
 }
 
+// Whether the Ruleset scores the box office and nothing else. A contract 3 file
+// lists no Scoring categories, because the box office was the only one.
+function scoresBoxOfficeAlone(ruleset) {
+  return Object.entries(ruleset ?? {}).every(([name, setting]) => (
+    typeof setting?.on !== 'boolean' || setting.on === (name === 'box_office')
+  ));
+}
+
 export function buildBoard(campaign, slices) {
   const usernames = usernameMap(campaign);
 
@@ -128,6 +136,7 @@ export function buildBoard(campaign, slices) {
     latestDate: campaign.latest_date,
     latestProfitDate: campaign.latest_profit_date,
     measurementDate: measurementDate(campaign, slices),
+    boxOfficeAlone: scoresBoxOfficeAlone(campaign.ruleset),
     rows,
     byId: new Map(rows.map((row) => [row.imdbId, row])),
   };

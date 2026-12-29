@@ -26,6 +26,7 @@ beforeEach(() => {
 });
 
 const BOARD = {
+  boxOfficeAlone: true,
   rows: [{
     imdbId: 'tt0111161',
     title: 'Heat',
@@ -37,13 +38,14 @@ const BOARD = {
     breakeven: 100,
     grossTd: 300,
     profitTd: 200,
+    roi: 200,
     weeklyGross: {},
     ratings: {},
   }],
 };
 
-function draw() {
-  buildCards(BOARD, { u1: '#123456' }, { has: () => false, toArray: () => [] }, null, null, null);
+function draw(board = BOARD) {
+  buildCards(board, { u1: '#123456' }, { has: () => false, toArray: () => [] }, null, null, null);
   return grid.innerHTML;
 }
 
@@ -60,5 +62,15 @@ describe('the Campaign card', () => {
   // carry it is gone rather than duplicated.
   it('no longer carries a separate way into the Movie page', () => {
     expect(draw()).not.toContain('Open Movie page');
+  });
+
+  it('draws the ROI bar where the box office is all that scores', () => {
+    expect(draw()).toContain('class="roi-meter"');
+  });
+
+  it('draws no bar where the Campaign scores more than the box office', () => {
+    const html = draw({ ...BOARD, boxOfficeAlone: false });
+    expect(html).not.toContain('roi-meter');
+    expect(html).toContain('roi-chip');
   });
 });
