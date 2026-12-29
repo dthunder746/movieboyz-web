@@ -238,3 +238,27 @@ describe('buildBoard', () => {
     expect(buildBoard(campaign(), []).year).toBe(null);
   });
 });
+
+describe('whether the box office is all that scores', () => {
+  const boxOfficeAlone = (ruleset) => buildBoard(campaign({ ruleset }), []).boxOfficeAlone;
+
+  it('holds with every other category switched off', () => {
+    expect(boxOfficeAlone({
+      breakeven_multiplier: 2, bomb_mode: 'split', box_office: { on: true }, metacritic: { on: false },
+    })).toBe(true);
+  });
+
+  it('fails once any other category is on', () => {
+    expect(boxOfficeAlone({ box_office: { on: true }, metacritic: { on: true } })).toBe(false);
+    expect(boxOfficeAlone({ box_office: { on: true }, diminishing_returns: { on: true } })).toBe(false);
+  });
+
+  it('fails with the box office off', () => {
+    expect(boxOfficeAlone({ box_office: { on: false }, oscars: { on: true } })).toBe(false);
+  });
+
+  it('holds for a file that publishes no categories', () => {
+    expect(boxOfficeAlone({ breakeven_multiplier: 2, bomb_mode: 'split' })).toBe(true);
+    expect(boxOfficeAlone(undefined)).toBe(true);
+  });
+});
