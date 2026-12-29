@@ -698,7 +698,9 @@
       "days_running": null,
       "daily_change": {},
       "weekly_gross": {},
-      "gross": {},
+      "gross": {
+        "2026-12-28": 0
+      },
       "ratings": {
         "fetched_at": "2026-12-27",
         "imdb": {
@@ -798,7 +800,9 @@
       "days_running": null,
       "daily_change": {},
       "weekly_gross": {},
-      "gross": {},
+      "gross": {
+        "2026-12-28": 0
+      },
       "ratings": {
         "fetched_at": "2026-12-29",
         "imdb": {
