@@ -37,6 +37,7 @@ import { buildStandings } from './standings.js';
 import { buildCompactTable, buildDetailedTable } from './table.js';
 import { hasNegativeDaily } from './table-rows.js';
 import { createToolbar } from './toolbar.js';
+import { buildPrototypeCards, mountSwitcher, prototypeOn } from './prototype-card-score/index.js';
 import { createModeSwitcher, initialMode } from '../shared/view-mode.js';
 
 const SORT_KEY = 'mbTableSort';
@@ -90,7 +91,7 @@ function init({ campaign, slices }) {
   let table = null;
   let cards = null;
 
-  let renderedMode = initialMode();
+  let renderedMode = prototypeOn ? 'cards' : initialMode();
   let initialSort = null;
   let latestWeekColumn = null;
   let sortId = localStorage.getItem(SORT_KEY) || 'default';
@@ -287,7 +288,7 @@ function init({ campaign, slices }) {
 
     if (mode === 'cards') {
       const spec = CARD_SORT[sortId] || CARD_SORT.default;
-      cards = buildCards(board, colorMap, selection, visibleIds, spec.field, spec.dir);
+      cards = (prototypeOn ? buildPrototypeCards : buildCards)(board, colorMap, selection, visibleIds, spec.field, spec.dir);
       markActiveSort(sortId);
       requestAnimationFrame(finishSwap);
       return;
@@ -349,6 +350,7 @@ function init({ campaign, slices }) {
   rebuildChart([], []);
   renderTable(renderedMode);
   toolbar.refresh();
+  if (prototypeOn) mountSwitcher(() => renderTable('cards'));
 
   // ── Remaining controls ──────────────────────────────────────────────────
 
