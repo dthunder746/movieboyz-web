@@ -9,14 +9,16 @@
 //
 // Everything decided is next door in `standings.js`. What is here is markup.
 
-import { colorClass, escapeHtml, fmt } from '../shared/format.js';
+import { colorClass, escapeHtml, signed } from '../shared/format.js';
 
-// `fmt` signs only negatives, so a gain has to have its plus put on here, the
-// way `fmtPct` already does it for percentages. Zero is a measurement that came
-// out level and reads as one.
-function fmtDelta(value) {
-  if (value === 0) return fmt(0);
-  return (value > 0 ? '+' : '') + fmt(value);
+import { scoreFormat } from './score-text.js';
+
+// What the totals cannot work out under this Campaign's Ruleset, or nothing.
+function noteHtml({ watchBonusOn, bombMode }) {
+  const notes = [];
+  if (watchBonusOn) notes.push('The Watch bonus stays as published, whatever you swap.');
+  if (bombMode === 'targeted') notes.push('A swapped bomb counts against every other player.');
+  return notes.length ? `<div class="draft-standings-note">${notes.join(' ')}</div>` : '';
 }
 
 // An empty cell, not a zero and not `fmt`'s em dash. The strip is collapsed
@@ -42,7 +44,7 @@ function movementHtml(rankChange) {
     + '</span>';
 }
 
-export function buildStandingsStrip(rows, colorMap, mountEl, { enabled } = {}) {
+export function buildStandingsStrip(board, rows, colorMap, mountEl, { enabled } = {}) {
   if (!mountEl) return;
 
   if (!rows.length) {
@@ -50,13 +52,15 @@ export function buildStandingsStrip(rows, colorMap, mountEl, { enabled } = {}) {
     return;
   }
 
+  const format = scoreFormat(board);
+
   const body = rows.map((row) => {
     const color = colorMap[row.userId] || '#ccc';
 
     // The delta and the movement are what-if's own columns: off, they are blank
     // rather than zeroed.
     const deltaHtml = enabled && row.delta !== null
-      ? `<span class="${colorClass(row.delta)}">${fmtDelta(row.delta)}</span>`
+      ? `<span class="${colorClass(row.delta)}">${signed(row.delta, format(row.delta))}</span>`
       : EMPTY_CELL;
     const orderHtml = `<span class="text-neu">${row.rank}</span>`
       + (enabled ? movementHtml(row.rankChange) : EMPTY_CELL);
@@ -67,7 +71,7 @@ export function buildStandingsStrip(rows, colorMap, mountEl, { enabled } = {}) {
       + `<span class="owner-dot" style="background:${color}"></span>`
       + escapeHtml(row.username ?? row.userId)
       + '</span>'
-      + `<span class="draft-standings-total ${colorClass(row.total)}">${fmt(row.total)}</span>`
+      + `<span class="draft-standings-total ${colorClass(row.total)}">${format(row.total)}</span>`
       + `<span class="draft-standings-delta">${deltaHtml}</span>`
       + '</div>';
   }).join('');
@@ -86,5 +90,6 @@ export function buildStandingsStrip(rows, colorMap, mountEl, { enabled } = {}) {
     + '</div>'
     + body
     + '</div>'
+    + noteHtml(board)
     + '</div>';
 }

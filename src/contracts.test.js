@@ -59,12 +59,13 @@ describe.each([
     expect(byId.get(BOMB)).toMatchObject({ profitTd: -86_224_060 });
   });
 
-  it('puts Profit to date on the draft Board, whose Standings match the published totals', () => {
+  it('puts Profit to date on the draft Board, whose Scores add up to the published totals', () => {
     const view = buildDraftBoard(campaign);
 
     expect(view.rows.find((row) => row.imdbId === HIT).profitTd).toBe(70_000_000);
-    expect(whatifStandings(view).map((row) => [row.userId, row.total, row.delta]))
-      .toEqual([['chris', 0, 0], ['marcus', -16_224_060, 0]]);
+    // Without published totals the Standings are rebuilt from the Movies alone.
+    expect(whatifStandings({ ...view, publishedTotals: {} }).map((row) => [row.userId, row.total]))
+      .toEqual([['chris', 0], ['marcus', -16_224_060]]);
   });
 
   it('puts Profit to date on the Movie page', () => {
@@ -99,58 +100,50 @@ describe('a Campaign on contract 4 scoring every part', () => {
   });
 });
 
-describe('what-if Standings on contract 4 with the Watch bonus off', () => {
-  function withoutWatchBonus() {
-    const campaign = structuredClone(everyPart);
-    campaign.ruleset.watch_bonus.on = false;
-    for (const user of campaign.users) {
-      user.total -= user.watch_bonus[campaign.latest_profit_date];
-      delete user.watch_bonus;
-    }
-    return campaign;
+describe('what-if Standings in a Campaign scoring every part', () => {
+  const FREE = {
+    imdb_id: 'ttFree', title: 'Unheld', score_td: 5_000_000, profit_td: 1_000_000,
+    user_id: null, pick_type: null, draft_pick: null,
+  };
+
+  function totals(board, swaps = []) {
+    const usernames = new Map(board.users.map((user) => [user.userId, user.username]));
+    const { rows } = applyToRows(board.rows, swaps, usernames);
+    return Object.fromEntries(
+      whatifStandings(board, rows).map((row) => [row.userId, [row.total, row.delta]]),
+    );
   }
 
-  function totals(view) {
-    return whatifStandings(view).map((row) => [row.userId, row.total, row.delta]);
-  }
+  it('shows every User’s published total and no change with no swaps', () => {
+    const published = Object.fromEntries(everyPart.users.map((user) => [user.user_id, [user.total, 0]]));
 
-  it('shows no change with no swaps', () => {
-    expect(totals(buildDraftBoard(withoutWatchBonus())))
-      .toEqual([['chris', 0, 0], ['marcus', -136_224_060, 0]]);
+    expect(totals(buildDraftBoard(everyPart))).toEqual(published);
+    expect(published.marcus).toEqual([-126_224_060, 0]);
   });
 
   it('moves a swapped Movie’s whole Score, a bomb’s included', () => {
-    const campaign = withoutWatchBonus();
-    campaign.movies.push({
-      imdb_id: 'ttFree', title: 'Unheld', score_td: 5_000_000, profit_td: 1_000_000,
-      user_id: null, pick_type: null, draft_pick: null,
-    });
-    const view = buildDraftBoard(campaign);
-    const usernames = new Map(view.users.map((user) => [user.userId, user.username]));
-    const marcusAfterReplacing = (slotImdbId) => {
-      const { rows } = applyToRows(
-        view.rows, [{ slotImdbId, replacementImdbId: 'ttFree' }], usernames,
-      );
-      return whatifStandings({ ...view, rows }).find((row) => row.userId === 'marcus').total;
-    };
+    const board = buildDraftBoard({ ...everyPart, movies: [...everyPart.movies, FREE] });
+    const marcusAfterReplacing = (slotImdbId) => (
+      totals(board, [{ slotImdbId, replacementImdbId: 'ttFree' }]).marcus
+    );
 
-    expect(marcusAfterReplacing(HIT)).toBe(-231_224_060);
-    expect(marcusAfterReplacing(BOMB)).toBe(105_000_000);
+    expect(marcusAfterReplacing(HIT)).toEqual([-221_224_060, -95_000_000]);
+    expect(marcusAfterReplacing(BOMB)).toEqual([115_000_000, 241_224_060]);
   });
 
   it('comes from Score where the box office is switched off', () => {
-    const campaign = withoutWatchBonus();
-    for (const movie of campaign.movies) movie.profit_td = null;
+    const movies = [...everyPart.movies, FREE].map((movie) => ({ ...movie, profit_td: null }));
 
-    expect(totals(buildDraftBoard(campaign)))
-      .toEqual([['chris', 0, 0], ['marcus', -136_224_060, 0]]);
+    expect(totals(buildDraftBoard({ ...everyPart, movies }), [
+      { slotImdbId: HIT, replacementImdbId: 'ttFree' },
+    ]).marcus).toEqual([-221_224_060, -95_000_000]);
   });
 
-  it('adds nothing for a Movie whose Score is null', () => {
-    const campaign = withoutWatchBonus();
-    campaign.movies.find((movie) => movie.imdb_id === HIT).score_td = null;
+  it('keeps the published total where a held Movie has no Score to rebuild it from', () => {
+    const movies = everyPart.movies.map((movie) => (
+      movie.imdb_id === HIT ? { ...movie, score_td: null } : movie
+    ));
 
-    expect(whatifStandings(buildDraftBoard(campaign)).find((row) => row.userId === 'marcus').total)
-      .toBe(-236_224_060);
+    expect(totals(buildDraftBoard({ ...everyPart, movies })).marcus).toEqual([-126_224_060, 0]);
   });
 });

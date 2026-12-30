@@ -1,14 +1,11 @@
-// What the overall Standings would be under the reader's what-if swaps (#88).
+// What the overall Standings would be under the reader's what-if swaps: each
+// User's published total, plus what the swaps change.
 //
-// This is the one place on the site that scores rather than renders. Everywhere
-// else a figure on the page was computed upstream and published; a what-if
-// total cannot be, because the swaps exist only in this browser and upstream
-// has nothing to publish for them. So one league rule, the bomb split, lives
-// here in a second language, and the arithmetic mirrors the processor's
-// (`services/processor/src/processor/scoring.py`) closely enough to reproduce
-// the published totals to the dollar when no swaps are applied.
+// The change is worked out here because the swaps exist only in this browser.
+// It mirrors the processor's bomb split and rounding
+// (`services/processor/src/processor/scoring.py`).
 //
-// Pure: no DOM, and it reads a Board the what-if store has already swapped.
+// Pure: no DOM.
 
 // The literal the processor checks `bomb_mode` against
 // (`mbz_db.enums.BOMB_SPLIT`). Anything else is savage, including a value
@@ -47,10 +44,11 @@ function rankMap(entries) {
   return new Map(ordered.map((entry, index) => [entry.userId, index + 1]));
 }
 
-export function whatifStandings(view) {
-  const users = view?.users || [];
-  const roster = users.map((user) => user.userId);
-  const published = view?.publishedTotals || {};
+// Each User's total from the Scores of the Movies in `rows`. The Watch bonus is
+// not in it, and a `targeted` bomb lands on every other player, because the
+// artifact publishes neither Watches nor Bomb targets.
+function rebuiltTotals(board, rows) {
+  const roster = (board?.users || []).map((user) => user.userId);
 
   // The two halves are kept apart all the way to the end, because rounding
   // them separately and adding the results is not the same as rounding their
@@ -58,7 +56,7 @@ export function whatifStandings(view) {
   const slate = new Map(roster.map((userId) => [userId, 0]));
   const bombImpact = new Map(roster.map((userId) => [userId, 0]));
 
-  for (const row of view?.rows || []) {
+  for (const row of rows || []) {
     // A Movie nobody holds, or one whose holder has left the roster: neither
     // has anywhere to land, and the second is the Board disagreeing with the
     // roster rather than a figure to invent a row for.
@@ -82,20 +80,32 @@ export function whatifStandings(view) {
     // skips it for the same reason: the divisor would be zero.
     if (!others.length) continue;
 
-    const divisor = view?.bombMode === BOMB_SPLIT ? others.length : 1;
+    const divisor = board?.bombMode === BOMB_SPLIT ? others.length : 1;
     const share = score / divisor;
     for (const other of others) {
       bombImpact.set(other, bombImpact.get(other) + share);
     }
   }
 
-  const totals = users.map((user) => ({
-    userId: user.userId,
-    username: user.username,
-    // Both halves rounded, and only then added.
-    total: roundHalfEven(slate.get(user.userId)) + roundHalfEven(bombImpact.get(user.userId)),
-    publishedTotal: published[user.userId] ?? null,
-  }));
+  return new Map(roster.map((userId) => (
+    [userId, roundHalfEven(slate.get(userId)) + roundHalfEven(bombImpact.get(userId))]
+  )));
+}
+
+// The Standings with the Board's rows swapped for `rows`, highest total first. A
+// User with no published total gets the rebuilt one, and no change.
+export function whatifStandings(board, rows = board?.rows) {
+  const published = board?.publishedTotals || {};
+  const before = rebuiltTotals(board, board?.rows);
+  const after = rebuiltTotals(board, rows);
+
+  const totals = (board?.users || []).map(({ userId, username }) => {
+    const publishedTotal = published[userId] ?? null;
+    const total = publishedTotal === null
+      ? after.get(userId)
+      : publishedTotal + after.get(userId) - before.get(userId);
+    return { userId, username, total, publishedTotal };
+  });
 
   // Rank change is measured over the Users the Campaign actually published a
   // total for, on both sides. A User with no published figure has no place to

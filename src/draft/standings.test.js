@@ -178,25 +178,16 @@ describe('whatifStandings', () => {
     expect(rows.map((row) => row.userId)).toEqual(['c', 'a', 'b']);
   });
 
-  // One code path, whether or not the mode is on: the total is always the
-  // computed one, never the published figure handed back. A renderer decides
-  // what to say about the mode, and there is nothing here for it to switch on.
-  it('reports the computed total even where the published one disagrees', () => {
-    const rows = whatifStandings(view({
-      publishedTotals: { a: 999 },
-      rows: [pick('a', 'seasonal', 300)],
-    }));
-    expect(rows.find((row) => row.userId === 'a').total).toBe(300);
-  });
+  it('adds what the swaps change to the published total', () => {
+    const board = view({
+      publishedTotals: { a: 999, b: 100, c: 0 },
+      rows: [pick('a', 'seasonal', 300, 'tt1'), pick(null, null, 350, 'tt2')],
+    });
+    const swapped = [pick(null, null, 300, 'tt1'), pick('a', 'seasonal', 350, 'tt2')];
 
-  it('measures the delta against the published total', () => {
-    const rows = whatifStandings(view({
-      publishedTotals: { a: 250, b: 100, c: 0 },
-      rows: [pick('a', 'seasonal', 300)],
-    }));
-    expect(rows.find((row) => row.userId === 'a')).toMatchObject({
-      total: 300,
-      publishedTotal: 250,
+    expect(whatifStandings(board, swapped).find((row) => row.userId === 'a')).toMatchObject({
+      total: 1049,
+      publishedTotal: 999,
       delta: 50,
     });
   });
@@ -215,19 +206,15 @@ describe('whatifStandings', () => {
 
   // Positive is a move up the table, which is a fall in the rank number.
   it('reports a rank change as places gained', () => {
-    const rows = whatifStandings(view({
-      publishedTotals: { a: 300, b: 200, c: 100 },
-      rows: [pick('c', 'seasonal', 900)],
-    }));
+    const board = view({ publishedTotals: { a: 300, b: 200, c: 100 } });
+    const rows = whatifStandings(board, [pick('c', 'seasonal', 900)]);
     const byUser = Object.fromEntries(rows.map((row) => [row.userId, row.rankChange]));
     expect(byUser).toEqual({ c: 2, a: -1, b: -1 });
   });
 
   it('reports no rank change when the swaps left the order alone', () => {
-    const rows = whatifStandings(view({
-      publishedTotals: { a: 300, b: 200, c: 100 },
-      rows: [pick('a', 'seasonal', 300), pick('b', 'seasonal', 200), pick('c', 'seasonal', 100)],
-    }));
+    const board = view({ publishedTotals: { a: 300, b: 200, c: 100 } });
+    const rows = whatifStandings(board, [pick('b', 'seasonal', 50)]);
     expect(rows.every((row) => row.rankChange === 0)).toBe(true);
   });
 });

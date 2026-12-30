@@ -78,8 +78,9 @@ export function buildDraftBoard(campaign, slices) {
     // string upstream, and the strip mirrors the processor's expression rather
     // than guarding against a value neither side knows.
     bombMode: campaign?.ruleset?.bomb_mode ?? null,
-    // The published Standings total per User, which the strip's delta column is
-    // measured against. `users` is published ranked highest first, so the
+    watchBonusOn: campaign?.ruleset?.watch_bonus?.on === true,
+    // The published Standings total per User, which the what-if totals start
+    // from. `users` is published ranked highest first, so the
     // published rank is the index and nothing here re-derives it.
     publishedTotals: Object.fromEntries(
       (campaign?.users || [])
