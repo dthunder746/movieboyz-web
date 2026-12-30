@@ -11,7 +11,7 @@ import { displayRatings } from '../../shared/ratings.js';
 import { campaignPath } from '../../shared/route.js';
 import { scoreBreakdown } from '../../shared/score-breakdown.js';
 import { movieScoreToDate } from '../../shared/score-fields.js';
-import { scoresBoxOfficeAlone } from '../../shared/score-parts.js';
+import { SCORE_PARTS, scoresBoxOfficeAlone } from '../../shared/score-parts.js';
 
 import { SEASON_LABELS } from '../rows.js';
 
@@ -76,6 +76,24 @@ function buildPicks(measured, campaigns) {
   return picks.sort((a, b) => b.year - a.year);
 }
 
+// A Movie's Awards by awards body, wins first in each. Unlike a Score's Awards
+// these stop at no Campaign's latest date, because they belong to no Campaign.
+function awardsByBody(awards) {
+  return SCORE_PARTS.filter((part) => part.award).map(({ key, label }) => ({
+    key,
+    label,
+    awards: (awards ?? [])
+      .filter((award) => award.body === key)
+      .map((award) => ({
+        category: award.category,
+        nominee: award.nominee,
+        won: Boolean(award.won_on),
+        date: award.won_on ?? award.nominated_on,
+      }))
+      .sort((a, b) => Number(b.won) - Number(a.won)),
+  })).filter((body) => body.awards.length > 0);
+}
+
 // The newest day any loaded slice was measured on. It stands in for a Movie
 // whose own slice has never been measured, which is every film in a release
 // year nothing in has opened yet: that slice publishes no `latest_date`, so
@@ -123,6 +141,8 @@ export function buildMovieView({ imdbId, slices, campaigns } = {}) {
 
     ratings: displayRatings(movie.ratings),
     ratingsFetchedAt: movie.ratings?.fetched_at ?? null,
+
+    awards: awardsByBody(movie.awards),
 
     // The day this Movie's "to date" figures are measured on, taken from the
     // slice it came out of rather than the newest one loaded: ADR 0008 anchors

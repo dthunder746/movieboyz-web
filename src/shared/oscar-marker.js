@@ -22,7 +22,7 @@ export function oscarNameClass(record) {
   return record.won ? 'oscar-won' : 'oscar-nominated';
 }
 
-function trophyGlyph(filled) {
+export function trophyGlyph(filled) {
   return '<svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24"'
     + ` fill="${filled ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2"`
     + ' stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'

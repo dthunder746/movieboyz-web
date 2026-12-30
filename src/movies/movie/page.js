@@ -17,6 +17,7 @@ import { renderNotice } from '../../shared/notice.js';
 import { movieIdFromSearch } from '../../shared/route.js';
 import { createThemeSwitch } from '../../shared/theme.js';
 
+import { awardsMarkup } from './awards.js';
 import { applyChartTheme, buildMovieChart } from './chart.js';
 import { loadMovie } from './data.js';
 import { picksMarkup } from './picks.js';
@@ -129,6 +130,11 @@ function renderRatings(view) {
     + `<div class="movie-ratings-grid">${cards.join('')}</div>${read}`;
 }
 
+function renderAwards(view) {
+  const host = document.getElementById('movie-awards');
+  if (host) host.innerHTML = awardsMarkup(view.awards);
+}
+
 // ── The way back to the contests ──────────────────────────────────────────
 
 // A Movie belongs to no League. This is the only part of the page that names
@@ -218,6 +224,7 @@ function init({ manifest, slices, campaigns, missingYears }, imdbId) {
   renderHeader(view);
   renderFacts(view);
   renderRatings(view);
+  renderAwards(view);
   renderPicks(view);
   mountDetails();
 
