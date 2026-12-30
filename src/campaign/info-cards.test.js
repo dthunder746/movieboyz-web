@@ -1,5 +1,9 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
+import contract4 from '../shared/testing/fixtures/contract-4.json';
+
+import { buildBoard } from './board.js';
+import { buildHighlights } from './highlights.js';
 import { buildInfoCards } from './info-cards.js';
 
 // The card is faked the way the scorecard strip's test fakes the strip: the
@@ -65,5 +69,25 @@ describe('the info tabs', () => {
     ]) {
       expect(card.innerHTML).toContain(`<a class="movie-title-link" href="/movies/?id=${id}">${title}</a>`);
     }
+  });
+});
+
+describe('a Campaign scoring the box office alone', () => {
+  it('keeps its tabs', () => {
+    const board = buildBoard(contract4, [{
+      release_year: 2026,
+      latest_date: '2026-08-06',
+      movies: contract4.movies.map((movie) => ({
+        imdb_id: movie.imdb_id,
+        gross_td: 80_000_000,
+        days_running: 62,
+        released_digital: '2026-08-01',
+        daily_change: { '2026-07-30': 200_000, '2026-08-05': 100_000, '2026-08-06': 150_000 },
+        weekly_gross: { '2026-W31': 900_000, '2026-W32': 700_000 },
+      })),
+    }]);
+    buildInfoCards(buildHighlights(board), { chris: '#123456', marcus: '#654321' }, board);
+    expect(board.boxOfficeAlone).toBe(true);
+    expect(card.innerHTML.replace(/></g, '>\n<')).toMatchSnapshot();
   });
 });
