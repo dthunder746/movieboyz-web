@@ -66,6 +66,25 @@ describe('a Campaign scoring the box office alone', () => {
     expect(column.minWidth).toBeGreaterThanOrEqual('100%'.length * 7 + 28);
   });
 
+  it('makes its Financials columns wide enough for a very large ROI', () => {
+    const cheap = {
+      ...boxOfficeOnly,
+      movies: boxOfficeOnly.movies.map((movie) => ({ ...movie, breakeven: 5_000 })),
+    };
+    const [, , , financials] = readDetailed(buildBoard(cheap, [slice]), COLORS).columns;
+    const roi = financials.columns.find((column) => column.title === 'ROI');
+    const widest = Math.max(...roi.cells.map((cell) => cell.replace(/<[^>]*>/g, '').length));
+    expect(roi.minWidth).toBeGreaterThanOrEqual(widest * 7 + 28);
+    expect(roi.minWidth).toBeGreaterThan(80);
+  });
+
+  it('gives a rating with no vote count no tooltip', () => {
+    const ratings = readDetailed(board, COLORS).columns[2];
+    const metacritic = ratings.columns.find((column) => column.title === 'Metacritic');
+    expect(metacritic.tooltips).toContain('');
+    expect(metacritic.tooltips).not.toContain(false);
+  });
+
   it('keeps its sort menu', () => {
     const start = CAMPAIGN_LAYOUT.indexOf('<ul class="dropdown-menu" id="sort-menu">');
     const menu = CAMPAIGN_LAYOUT.slice(start, CAMPAIGN_LAYOUT.indexOf('</ul>', start));

@@ -202,7 +202,10 @@ function scoredRatings(board) {
 
 function detailedGroups(board, rows, tableRef) {
   if (board.boxOfficeAlone) {
-    return [fitGroup(ratingsGroup(tableRef), rows), { title: 'Financials', columns: financialColumns(board) }];
+    return [
+      ratingsGroup(tableRef),
+      { title: 'Financials', columns: financialColumns(board) },
+    ].map((group) => fitGroup(group, rows));
   }
   const rated = scoredRatings(board);
   return [

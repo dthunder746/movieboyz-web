@@ -232,7 +232,7 @@ exports[`a Campaign scoring the box office alone > keeps its detailed table 1`] 
           "sorter": "number",
           "title": "Letterboxd",
           "tooltips": [
-            false,
+            "",
             "1,200 votes",
           ],
           "visible": true,
@@ -251,8 +251,8 @@ exports[`a Campaign scoring the box office alone > keeps its detailed table 1`] 
           "sorter": "number",
           "title": "IMDb",
           "tooltips": [
-            false,
-            false,
+            "",
+            "",
           ],
           "visible": false,
         },
@@ -270,8 +270,8 @@ exports[`a Campaign scoring the box office alone > keeps its detailed table 1`] 
           "sorter": "number",
           "title": "RT Audience Score",
           "tooltips": [
-            false,
-            false,
+            "",
+            "",
           ],
           "visible": false,
         },
@@ -289,8 +289,8 @@ exports[`a Campaign scoring the box office alone > keeps its detailed table 1`] 
           "sorter": "number",
           "title": "RT Tomatometer",
           "tooltips": [
-            false,
-            false,
+            "",
+            "",
           ],
           "visible": false,
         },
@@ -308,8 +308,8 @@ exports[`a Campaign scoring the box office alone > keeps its detailed table 1`] 
           "sorter": "number",
           "title": "TMDB",
           "tooltips": [
-            false,
-            false,
+            "",
+            "",
           ],
           "visible": false,
         },
@@ -327,7 +327,7 @@ exports[`a Campaign scoring the box office alone > keeps its detailed table 1`] 
           "sorter": "number",
           "title": "Metacritic",
           "tooltips": [
-            false,
+            "",
             "40 votes",
           ],
           "visible": false,

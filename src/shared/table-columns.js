@@ -314,10 +314,11 @@ export function ratingColumns(shownKeys = RATINGS_SHOWN) {
       return `<span class="${ratingColorClass(value)}">${source.display(value)}</span>`;
     },
     // How many people the score speaks for. A source that does not publish a
-    // count gets no tooltip rather than a misleading zero.
+    // count gets no tooltip rather than a misleading zero. Tabulator skips an
+    // empty tooltip but draws a box for `false`.
     tooltip(event, cell) {
       const votes = cell.getRow().getData().ratings?.[source.key]?.votes;
-      if (votes === null || votes === undefined) return false;
+      if (votes === null || votes === undefined) return '';
       return `${votes.toLocaleString()} votes`;
     },
   }));
