@@ -1,13 +1,10 @@
 // One year's Standings, as an expanded card shows them. Pure: no DOM, no
 // fetching.
 //
-// This is the ranking, which is what Standings are (CONTEXT.md: Standings), and
-// it is read off the Campaign artifact's `users` and nothing else. The Board is
-// in the same file and is deliberately not touched: what the Campaign page puts
-// around its Standings, each Pick's gross and its audience, comes from joining
-// that Board against the Movie slices, and a landing card that did the same
-// would fetch a megabyte of Movie facts to draw eight rows. The Board is one
-// click away on the card's own link.
+// This is the ranking (CONTEXT.md: Standings), read off the Campaign artifact
+// alone. What the Campaign page puts around its Standings, each Pick's gross
+// and its audience, needs the Movie slices too, and those are a megabyte of
+// Movie facts this card does not show.
 //
 // It does not import `campaign/standings.js` for the same reason that module
 // does not import this one. A page group depends on `shared` and on nothing
@@ -16,6 +13,7 @@
 // lines duplicated beats a dependency that misstates which page owns what.
 
 import { slateSeries } from '../shared/score-fields.js';
+import { totalPartsByUser } from '../shared/total-parts.js';
 
 // Highest total first. A User with no published total sorts last rather than to
 // the top, which is where an absent figure would otherwise land.
@@ -32,10 +30,11 @@ function valueAt(series, date) {
 }
 
 export function buildYearStandings(campaign) {
-  // The latest scored day, not the latest gross day. The two part whenever the
-  // Board moves on a day the Standings do not, and reading the series at the
-  // gross day would show a blank where a figure belongs.
-  const latestDate = campaign?.latest_profit_date ?? null;
+  const partsByUser = totalPartsByUser(campaign);
+  // The box office alone is read on the latest scored day, because the gross can
+  // move on a day the Standings do not and the series would be blank there. A
+  // Campaign scoring more is read on the latest date, where its totals stand.
+  const latestDate = (partsByUser ? campaign.latest_date : campaign?.latest_profit_date) ?? null;
 
   const usernames = new Map(
     (campaign?.roster ?? []).map((member) => [member.user_id, member.username]),
@@ -55,6 +54,8 @@ export function buildYearStandings(campaign) {
     // (ADR 0003). Absent on an artifact written before the field existed,
     // which reads the same way as a Slate with nothing to divide by.
     roi: user.slate_roi ?? null,
+    // Null where the box office is all that scores.
+    totalParts: partsByUser?.get(user.user_id) ?? null,
   }));
 
   rows.sort(byTotalDescending);

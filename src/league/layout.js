@@ -10,6 +10,8 @@
 // Two columns, per decision 26 of the parent spec (#58): the mega league down
 // the left, the per-year accordion down the right.
 
+import { allTimeHead, allTimeNote } from './all-time-table.js';
+
 export const LEAGUE_LAYOUT = `
 <!-- ── Header ─────────────────────────────────────────────────────────── -->
 <nav class="navbar navbar-expand-lg site-navbar mb-3 border-bottom">
@@ -36,25 +38,10 @@ export const LEAGUE_LAYOUT = `
     <!-- The mega league. A League read across every Campaign it has run. -->
     <section class="league-panel" aria-labelledby="all-time-heading">
       <h2 id="all-time-heading" class="league-panel-heading">All time</h2>
-      <p class="league-panel-note">
-        Every player who has competed, ranked by all-time profit. Each year's
-        profit is added according to the rules used that year.
-      </p>
+      <p id="all-time-note" class="league-panel-note">${allTimeNote([])}</p>
       <div class="league-table-scroll">
         <table class="table table-sm league-table">
-          <thead>
-            <tr>
-              <th scope="col" class="league-rank-col">#</th>
-              <th scope="col">Player</th>
-              <th scope="col" class="league-num-col">All-time profit</th>
-              <th scope="col" class="league-num-col">Gross</th>
-              <th scope="col" class="league-num-col">Breakeven</th>
-              <th scope="col" class="league-num-col">Bombs absorbed</th>
-              <th scope="col" class="league-num-col">Bombs dealt</th>
-              <th scope="col" class="league-num-col">Movies picked</th>
-              <th scope="col" class="league-num-col">Years</th>
-            </tr>
-          </thead>
+          <thead id="all-time-head">${allTimeHead()}</thead>
           <tbody id="all-time-rows"></tbody>
         </table>
       </div>
