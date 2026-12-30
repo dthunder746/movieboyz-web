@@ -1,5 +1,5 @@
 // One Movie, as the detail page reads it: the facts off whichever slice carries
-// it, the ratings it has collected, and every Campaign Pick of it. Pure: no
+// it, its ratings, its Awards, and every Campaign Pick of it. Pure: no
 // fetching, no DOM.
 //
 // This is the lookup row (`../rows.js`) turned inside out. A lookup row is one
@@ -80,7 +80,6 @@ function buildPicks(measured, campaigns) {
 // these stop at no Campaign's latest date, because they belong to no Campaign.
 function awardsByBody(awards) {
   return SCORE_PARTS.filter((part) => part.award).map(({ key, label }) => ({
-    key,
     label,
     awards: (awards ?? [])
       .filter((award) => award.body === key)

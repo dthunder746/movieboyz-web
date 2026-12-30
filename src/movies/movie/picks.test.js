@@ -18,7 +18,7 @@ function draw(campaigns, measured) {
 }
 
 describe('Picked in, for a Campaign scoring the box office alone', () => {
-  it('keeps its card', () => {
+  it('makes the whole card a link and shows Profit', () => {
     expect(draw([contract4])).toMatchSnapshot();
   });
 });
@@ -51,7 +51,6 @@ describe('Picked in, for a Campaign scoring more than the box office', () => {
     expect(details).toContain('Oscars, 1 nomination, 1 win');
   });
 
-  // A link takes every tap inside it, so the Score has to sit outside.
   it('keeps the Score out of the link to the Campaign', () => {
     const [link] = draw([everyPart], MEASURED).match(/<a [\s\S]*?<\/a>/g);
 

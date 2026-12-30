@@ -1,6 +1,6 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
-exports[`Picked in, for a Campaign scoring the box office alone > keeps its card 1`] = `
+exports[`Picked in, for a Campaign scoring the box office alone > makes the whole card a link and shows Profit 1`] = `
 "<h2 class="movie-section-heading">Picked in</h2><div class="movie-picks-grid"><a class="movie-pick" href="../league/movieboyz/2026/">
         <div class="movie-pick-title">
           Movieboyz 2026
