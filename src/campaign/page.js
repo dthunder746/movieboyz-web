@@ -33,6 +33,7 @@ import { buildHighlights } from './highlights.js';
 import { buildInfoCards } from './info-cards.js';
 import { CAMPAIGN_LAYOUT } from './layout.js';
 import { buildScorecards } from './scorecards.js';
+import { sortById, sortMenuMarkup, sortsFor } from './sort-menu.js';
 import { buildStandings } from './standings.js';
 import { buildCompactTable, buildDetailedTable } from './table.js';
 import { hasNegativeDaily } from './table-rows.js';
@@ -40,32 +41,6 @@ import { createToolbar } from './toolbar.js';
 import { createModeSwitcher, initialMode } from '../shared/view-mode.js';
 
 const SORT_KEY = 'mbTableSort';
-
-// The sort menu's ids, mapped onto a card comparator. `default` is the tables'
-// week-gross order, reproduced in `table-rows.js` so switching view does not
-// reshuffle the page.
-const CARD_SORT = {
-  default: { field: 'default', dir: 'asc' },
-  release_asc: { field: 'releaseDate', dir: 'asc' },
-  release_desc: { field: 'releaseDate', dir: 'desc' },
-  profit_desc: { field: 'profitTd', dir: 'desc' },
-  profit_asc: { field: 'profitTd', dir: 'asc' },
-  roi_desc: { field: 'roi', dir: 'desc' },
-  roi_asc: { field: 'roi', dir: 'asc' },
-  week_desc: { field: 'thisWeek', dir: 'desc' },
-  week_asc: { field: 'thisWeek', dir: 'asc' },
-  lb_desc: { field: 'ratingLetterboxd', dir: 'desc' },
-  lb_asc: { field: 'ratingLetterboxd', dir: 'asc' },
-};
-
-// The same ids against the Tabulator column that carries the figure. The week
-// column is not here because its name depends on which week is latest.
-const SORT_COLUMNS = {
-  release: 'releaseDate',
-  profit: 'profitTd',
-  roi: 'roi',
-  lb: 'rating_letterboxd',
-};
 
 function init({ campaign, slices }) {
   const board = buildBoard(campaign, slices);
@@ -103,6 +78,8 @@ function init({ campaign, slices }) {
 
   const clearSelectionButton = document.getElementById('clear-movie-selection');
   const sortMenu = document.getElementById('sort-menu');
+  const sorts = sortsFor(board);
+  if (sortMenu) sortMenu.innerHTML = sortMenuMarkup(sorts, board.boxOfficeAlone ? 'gross' : 'score');
 
   const selection = createSelection((activeMovieIds) => {
     const activeUsers = filters.snapshot().users || [];
@@ -160,22 +137,25 @@ function init({ campaign, slices }) {
 
   // ── Sorting ─────────────────────────────────────────────────────────────
 
-  function sortColumnFor(id) {
-    const prefix = id.slice(0, id.lastIndexOf('_'));
-    if (prefix === 'week') return latestWeekColumn;
-    return SORT_COLUMNS[prefix] ?? null;
-  }
-
   function tableSortSpec(id) {
-    if (id === 'default' || !CARD_SORT[id]) return initialSort;
+    const sort = sortById(sorts, id);
+    if (!sort) return initialSort;
 
-    const column = sortColumnFor(id);
-    // A view can lack the column a sort names: the compact table has no ratings,
-    // and a Campaign with no gross yet has no week columns. Falling back beats
-    // asking Tabulator to sort on something that is not there.
+    const column = sort.key === 'week' ? latestWeekColumn : sort.column;
+    // A view can lack the column a sort names: a box office only compact table
+    // has no ratings, and a Campaign with no gross yet has no week columns.
+    // Falling back beats asking Tabulator to sort on something that is not
+    // there.
     if (!column || !table?.getColumn(column)) return initialSort;
 
-    return [{ column, dir: id.endsWith('_asc') ? 'asc' : 'desc' }];
+    return [{ column, dir: sort.dir }];
+  }
+
+  // `table-rows.js` reproduces the tables' default order for the cards, so
+  // switching view does not reshuffle the page.
+  function cardSortSpec(id) {
+    const sort = sortById(sorts, id);
+    return sort ? { field: sort.cardField, dir: sort.dir } : { field: 'default', dir: 'asc' };
   }
 
   // The reverse: which menu entry a click on a column header amounts to, so the
@@ -192,11 +172,9 @@ function init({ campaign, slices }) {
     // release-date sort the reader asked for.
     if (sorters.length > 1 && field === 'releaseDate') return 'default';
 
-    if (field === 'releaseDate') return `release_${suffix}`;
-    if (field === 'profitTd') return `profit_${suffix}`;
-    if (field === 'roi') return `roi_${suffix}`;
-    if (field === 'rating_letterboxd') return `lb_${suffix}`;
     if (latestWeekColumn && field === latestWeekColumn) return `week_${suffix}`;
+    const sort = sorts.find((candidate) => candidate.column === field);
+    if (sort) return `${sort.key}_${suffix}`;
     return 'custom';
   }
 
@@ -213,7 +191,7 @@ function init({ campaign, slices }) {
     markActiveSort(id);
 
     if (renderedMode === 'cards') {
-      const spec = CARD_SORT[id] || CARD_SORT.default;
+      const spec = cardSortSpec(id);
       cards?.setSort(spec.field, spec.dir);
     } else if (table && id !== 'custom') {
       suppressSortEcho = true;
@@ -255,8 +233,9 @@ function init({ campaign, slices }) {
     }
   }
 
-  // The footnote explains the daily columns, which only the detailed view has.
-  const boardHasNegativeDaily = hasNegativeDaily(board.rows);
+  // The footnote explains the daily gross columns, which only the detailed view
+  // has. A negative day of Score is a real loss.
+  const boardHasNegativeDaily = board.boxOfficeAlone && hasNegativeDaily(board.rows);
   function updateDailyFootnote(mode) {
     const footnote = document.getElementById('daily-neg-footnote');
     if (footnote) {
@@ -265,7 +244,7 @@ function init({ campaign, slices }) {
   }
 
   function renderTable(mode) {
-    if (!CARD_SORT[sortId]) sortId = 'default';
+    if (!sortById(sorts, sortId)) sortId = 'default';
     const finishSwap = beginSwap(!!(table || cards));
 
     if (table) { table.destroy(); table = null; }
@@ -286,7 +265,7 @@ function init({ campaign, slices }) {
     updateDailyFootnote(mode);
 
     if (mode === 'cards') {
-      const spec = CARD_SORT[sortId] || CARD_SORT.default;
+      const spec = cardSortSpec(sortId);
       cards = buildCards(board, colorMap, selection, visibleIds, spec.field, spec.dir);
       markActiveSort(sortId);
       requestAnimationFrame(finishSwap);

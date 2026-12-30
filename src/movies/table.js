@@ -27,6 +27,7 @@ import { MOVIE_LINK_CLASS, guardMovieLinks, movieUrl } from '../shared/location.
 import {
   BASE_TABLE_OPTIONS,
   compactWeekColumn,
+  fitGroup,
   ratingsGroup,
   releaseDateCell,
   weekGroup,
@@ -193,7 +194,7 @@ function columnSource({ columnRows }, rows) {
 }
 
 export function buildCompactMovieTable(rows, options) {
-  const weekColumns = newestWeeksFirst(columnSource(options, rows)).map(compactWeekColumn);
+  const weekColumns = newestWeeksFirst(columnSource(options, rows)).map((key) => compactWeekColumn(key));
 
   return buildTable(rows, [...baseColumns(), ...weekColumns], options);
 }
@@ -217,7 +218,7 @@ export function buildDetailedMovieTable(rows, options) {
 
   const table = buildTable(
     rows,
-    [...baseColumns(), ratingsGroup(tableRef), ...weekColumns],
+    [...baseColumns(), fitGroup(ratingsGroup(tableRef), source), ...weekColumns],
     options,
   );
   tableRef.current = table;

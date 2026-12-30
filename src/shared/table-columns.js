@@ -23,6 +23,7 @@ import {
   colorClass,
   fmt,
   fmtPct,
+  fmtPoints,
   formatDayMonth,
   formatFullDate,
   getWeekdayAbbr,
@@ -104,6 +105,12 @@ export function signedMoneyCell(cell) {
   return `<span class="${colorClass(value)}">${fmt(value)}</span>`;
 }
 
+export function pointsCell(cell) {
+  const value = cell.getValue();
+  if (value === null || value === undefined) return DASH;
+  return `<span class="${colorClass(value)}">${fmtPoints(value)}</span>`;
+}
+
 export function roiCell(cell) {
   const value = cell.getValue();
   if (value === null || value === undefined) return DASH;
@@ -177,6 +184,38 @@ function dayColMinWidth(isoDate) {
   return Math.ceil(textWidth(formatDayMonth(isoDate), DAY_FONT)) + 25 + 10 + 8;
 }
 
+const CELL_FONT = '13.6px system-ui, -apple-system, "Segoe UI", Roboto, sans-serif';
+
+// The text, plus the cell padding (12px each side), the border and a little
+// slack.
+function cellMinWidth(text) {
+  return Math.ceil(textWidth(text, CELL_FONT)) + 28;
+}
+
+// A title wraps between words, so its longest word sets the width. The rest is
+// the sort arrow's padding (25px), the content padding (8px each side) and slack.
+function titleMinWidth(title) {
+  const words = title.split(' ').map((word) => textWidth(word, HEADER_FONT));
+  return Math.ceil(Math.max(...words)) + 45;
+}
+
+// A group with each column at least as wide as its widest cell in `rows`.
+// Tabulator measures only the first row, and only the header of a column that
+// starts hidden, so it cuts off anything wider.
+export function fitGroup(group, rows) {
+  const columns = group.columns.map((column) => {
+    const texts = new Set(rows.map((row) => (
+      column.formatter({ getValue: () => row[column.field] }).replace(/<[^>]*>/g, '')
+    )));
+    const title = column.titleFormatter ? 0 : titleMinWidth(column.title);
+    return {
+      ...column,
+      minWidth: Math.max(column.minWidth, title, ...[...texts].map(cellMinWidth)),
+    };
+  });
+  return { ...group, columns };
+}
+
 // ── Expandable column groups ──────────────────────────────────────────────
 
 // A group header carrying a [+]/[−] that shows and hides the fields named in
@@ -224,9 +263,9 @@ export function makeExpandableGroup(title, childColumns, hiddenFields, tableRef,
 
 // ── Ratings ───────────────────────────────────────────────────────────────
 
-// Six of the seven sources the platform publishes, on one axis. Only
-// Letterboxd is shown by default, because it is the one the league watches;
-// the rest come in behind the group's expander. What each source is called and
+// Six of the seven sources the platform publishes, on one axis. A Campaign that
+// scores Ratings shows those; every other table shows Letterboxd. The rest come
+// in behind the group's expander. What each source is called and
 // how its score is read are the shared catalogue's answer (`shared/ratings.js`);
 // what this adds is the column over them.
 //
@@ -238,28 +277,35 @@ export function makeExpandableGroup(title, childColumns, hiddenFields, tableRef,
 // The rows are expected to carry `rating_<key>` per source, which is what both
 // pages' row builders write.
 const RATING_COLUMN_SOURCES = RATING_SOURCES
-  .filter((source) => TABLE_RATING_KEYS.includes(source.key))
-  .map((source) => ({
-    ...source,
-    field: `rating_${source.key}`,
-    visible: source.key === 'letterboxd',
-  }));
+  .filter((source) => TABLE_RATING_KEYS.includes(source.key));
 
-export function ratingColumns() {
-  return RATING_COLUMN_SOURCES.map((source, index) => ({
+export function ratingIcon(source) {
+  if (source.emoji) return `<span style="font-size:14px;line-height:1">${source.icon}</span>`;
+  // Resolved here rather than in the catalogue: the badge is a file at the
+  // site root and only the document knows how far above it this page sits.
+  return `<img src="${ratingIconUrl(source.icon)}" width="16" height="16"`
+    + ` style="vertical-align:middle" alt="${source.label}">`;
+}
+
+// The keys in `shownKeys` lead and stay visible; the rest follow, hidden.
+function arrangedSources(shownKeys) {
+  const sources = RATING_COLUMN_SOURCES.map((source) => ({
+    ...source, field: `rating_${source.key}`, visible: shownKeys.includes(source.key),
+  }));
+  return [...sources.filter((s) => s.visible), ...sources.filter((s) => !s.visible)];
+}
+
+const RATINGS_SHOWN = ['letterboxd'];
+
+export function ratingColumns(shownKeys = RATINGS_SHOWN) {
+  return arrangedSources(shownKeys).map((source, index) => ({
     title: source.label,
     field: source.field,
     cssClass: index === 0 ? 'week-sep' : undefined,
-    titleFormatter() {
-      if (source.emoji) return `<span style="font-size:14px;line-height:1">${source.icon}</span>`;
-      // Resolved here rather than in the catalogue: the badge is a file at the
-      // site root and only the document knows how far above it this page sits.
-      return `<img src="${ratingIconUrl(source.icon)}" width="16" height="16"`
-        + ` style="vertical-align:middle" alt="${source.label}">`;
-    },
+    titleFormatter: () => ratingIcon(source),
     headerTooltip: source.label,
     hozAlign: 'center',
-    minWidth: source.visible ? 120 : 50,
+    minWidth: source.visible ? Math.max(50, 120 / shownKeys.length) : 50,
     visible: source.visible,
     sorter: 'number',
     formatter(cell) {
@@ -277,14 +323,12 @@ export function ratingColumns() {
   }));
 }
 
-// The Ratings group as both tables carry it: Letterboxd in the open and the
-// other five behind the [+] on the group header.
-export function ratingsGroup(tableRef) {
-  const hidden = RATING_COLUMN_SOURCES
-    .filter((source) => !source.visible)
-    .map((source) => source.field);
-
-  return makeExpandableGroup('Ratings', ratingColumns(), hidden, tableRef, false);
+// The Ratings group: the sources in `shownKeys` in the open and the others
+// behind the [+] on the group header.
+export function ratingsGroup(tableRef, shownKeys = RATINGS_SHOWN) {
+  const columns = ratingColumns(shownKeys);
+  const hidden = columns.filter((column) => !column.visible).map((column) => column.field);
+  return makeExpandableGroup('Ratings', columns, hidden, tableRef, false);
 }
 
 // ── Sort orders ───────────────────────────────────────────────────────────
@@ -311,6 +355,16 @@ export function buildSortMap(weekKeys, initialSort) {
 
 // ── Week columns ──────────────────────────────────────────────────────────
 
+// What the week and day columns count: the word for it, and how a week's total,
+// a compact week and a day are drawn. `widest` is the longest figure a day can
+// hold, where a day's header is too narrow for it.
+export const GROSS_WEEKS = {
+  label: 'Gross', total: weekTotalCell, compact: weekGrossCell, day: dailyCell,
+};
+export const SCORE_WEEKS = {
+  label: 'Score', total: pointsCell, compact: pointsCell, day: pointsCell, widest: '-888.8m',
+};
+
 // Which days a week gets a column for, most recent first. The current week only
 // gets the days that have reported, since a column for a day that has not
 // happened yet would read as a Movie taking nothing. Every earlier week gets all
@@ -324,7 +378,7 @@ export function daysForWeek(weekKey, isCurrentWeek, datesByWeek) {
   return days;
 }
 
-export function dayColumn(isoDate, isCurrentWeek) {
+export function dayColumn(isoDate, isCurrentWeek, counts = GROSS_WEEKS) {
   const abbr = getWeekdayAbbr(isoDate);
   const isWeekend = abbr === 'SAT' || abbr === 'SUN';
 
@@ -332,7 +386,9 @@ export function dayColumn(isoDate, isCurrentWeek) {
     title: formatDayMonth(isoDate),
     field: `daily_${isoDate}`,
     hozAlign: 'right',
-    minWidth: dayColMinWidth(isoDate),
+    minWidth: Math.max(
+      dayColMinWidth(isoDate), counts.widest ? cellMinWidth(counts.widest) : 0,
+    ),
     cssClass: ['col-day-column', isWeekend ? 'col-weekend' : null].filter(Boolean).join(' '),
     // Only the current week opens expanded; the rest are behind their expander.
     visible: isCurrentWeek,
@@ -340,14 +396,16 @@ export function dayColumn(isoDate, isCurrentWeek) {
       const cls = `col-day-label${isWeekend ? ' col-weekend-label' : ''}`;
       return `<span class="${cls}">${abbr}</span><br>${formatDayMonth(isoDate)}`;
     },
-    formatter: dailyCell,
+    formatter: counts.day,
     sorter: 'number',
   };
 }
 
 // One week of the detailed view: a total, the days behind an expander, and the
 // dates in the header.
-export function weekGroup(weekKey, isCurrentWeek, datesByWeek, tableRef) {
+export function weekGroup(
+  weekKey, isCurrentWeek, datesByWeek, tableRef, counts = GROSS_WEEKS,
+) {
   const weekNum = parseInt(weekKey.split('-W')[1], 10);
   const dates = daysForWeek(weekKey, isCurrentWeek, datesByWeek);
 
@@ -359,7 +417,7 @@ export function weekGroup(weekKey, isCurrentWeek, datesByWeek, tableRef) {
     // column and the only part that can clip.
     minWidth: weekGroupMinWidth(weekTitle(weekKey)),
     cssClass: isCurrentWeek ? 'week-sep week-current-total' : 'week-sep',
-    formatter: weekTotalCell,
+    formatter: counts.total,
     sorter: 'number',
   };
 
@@ -373,7 +431,7 @@ export function weekGroup(weekKey, isCurrentWeek, datesByWeek, tableRef) {
       element.textContent = `week #${weekNum}`;
       return element;
     },
-    columns: [totalColumn, ...dates.map((date) => dayColumn(date, isCurrentWeek))],
+    columns: [totalColumn, ...dates.map((date) => dayColumn(date, isCurrentWeek, counts))],
   };
 
   const group = makeExpandableGroup(
@@ -399,22 +457,22 @@ export function weekGroup(weekKey, isCurrentWeek, datesByWeek, tableRef) {
 }
 
 // One week of the compact view: the total alone, under a two-line header.
-export function compactWeekColumn(weekKey) {
+export function compactWeekColumn(weekKey, counts = GROSS_WEEKS) {
   const weekNum = parseInt(weekKey.split('-W')[1], 10);
 
   return {
-    title: `Gross Week #${weekNum}`,
+    title: `${counts.label} Week #${weekNum}`,
     titleFormatter() {
       const element = document.createElement('div');
       element.className = 'compact-week-title';
-      element.innerHTML = `Gross<br>Week&nbsp;#${weekNum}`;
+      element.innerHTML = `${counts.label}<br>Week&nbsp;#${weekNum}`;
       return element;
     },
     field: `week_${weekKey}`,
     hozAlign: 'right',
     width: 96,
     minWidth: 88,
-    formatter: weekGrossCell,
+    formatter: counts.compact,
     sorter: 'number',
   };
 }

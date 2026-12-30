@@ -9,8 +9,8 @@
 //
 // Shared by dependency rather than by vocabulary: this needs nothing from
 // either page group. Which sources a surface shows, and in what order, stays
-// with that surface. The Campaign table shows Letterboxd and hides the rest
-// behind an expander; the Movie page shows everything that has answered.
+// with that surface. The Campaign table shows the Ratings its Campaign
+// scores, or Letterboxd, and hides the rest behind an expander; the Movie page shows everything that has answered.
 
 // Each source's badge is a file shipped with the site, named here and resolved
 // against the site root where it is rendered (`shared/location.js`,

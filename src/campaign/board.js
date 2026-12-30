@@ -10,7 +10,10 @@
 // Pure: no fetching, no DOM. The caller decides which slices to load, which is
 // what `sliceYearsToFetch` answers.
 
-import { movieSeries } from '../shared/score-fields.js';
+import { oscarRecord } from '../shared/oscar-marker.js';
+import { scoreBreakdown } from '../shared/score-breakdown.js';
+import { dailyScore, movieScoreToDate, movieSeries, weeklyScore } from '../shared/score-fields.js';
+import { partsScored, partsToDate } from '../shared/score-parts.js';
 
 // A User's id resolved to the name to show for them. The roster is the only
 // place the artifact publishes the pairing, and it is routinely a superset of
@@ -89,6 +92,7 @@ function scoresBoxOfficeAlone(ruleset) {
 
 export function buildBoard(campaign, slices) {
   const usernames = usernameMap(campaign);
+  const boxOfficeAlone = scoresBoxOfficeAlone(campaign.ruleset);
 
   // One lookup across every slice. Slices are keyed by release year and a Board
   // spans several, so a Movie's measurements can come from any of them.
@@ -103,6 +107,7 @@ export function buildBoard(campaign, slices) {
   const rows = (campaign.movies || []).map((movie) => {
     const measured = measurements.get(movie.imdb_id) ?? NO_MEASUREMENTS;
     const userId = movie.user_id ?? null;
+    const scoreByDay = boxOfficeAlone ? {} : dailyScore(movie, campaign.latest_date);
 
     return {
       imdbId: movie.imdb_id,
@@ -113,6 +118,12 @@ export function buildBoard(campaign, slices) {
       breakeven: movie.breakeven ?? null,
       profit: movieSeries(movie),
       profitTd: movie.profit_td ?? null,
+      scoreTd: movieScoreToDate(movie),
+      dailyScore: scoreByDay,
+      weeklyScore: weeklyScore(scoreByDay),
+      scoreParts: partsToDate(campaign, movie),
+      breakdown: boxOfficeAlone ? null : scoreBreakdown(campaign, movie, measured),
+      oscars: oscarRecord(campaign, movie, measured),
 
       userId,
       username: userId === null ? null : (usernames.get(userId) ?? userId),
@@ -136,7 +147,14 @@ export function buildBoard(campaign, slices) {
     latestDate: campaign.latest_date,
     latestProfitDate: campaign.latest_profit_date,
     measurementDate: measurementDate(campaign, slices),
-    boxOfficeAlone: scoresBoxOfficeAlone(campaign.ruleset),
+    boxOfficeAlone,
+    boxOfficeScored: boxOfficeAlone || campaign.ruleset.box_office.on,
+    breakevenMultiplier: campaign.ruleset?.breakeven_multiplier ?? null,
+    // The scored parts to show, an awards body's only once it has nominated a
+    // Movie on the Board.
+    parts: partsScored(campaign.ruleset).filter((part) => (
+      !part.award || rows.some((row) => row.scoreParts[part.key] !== null)
+    )),
     rows,
     byId: new Map(rows.map((row) => [row.imdbId, row])),
   };

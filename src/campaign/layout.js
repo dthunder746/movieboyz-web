@@ -11,6 +11,7 @@
 // shared module that drives it so both pages carry the same skeleton (#160).
 
 import { RENDER_OVERLAY_MARKUP } from '../shared/swap.js';
+import { BOX_OFFICE_SORTS, sortMenuMarkup } from './sort-menu.js';
 
 export const CAMPAIGN_LAYOUT = `
 <!-- ── Header ─────────────────────────────────────────────────────────── -->
@@ -109,18 +110,7 @@ export const CAMPAIGN_LAYOUT = `
       <div class="dropdown" id="sort-dropdown">
         <button id="sort-toggle" class="btn btn-sm btn-outline-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">Sort</button>
         <ul class="dropdown-menu" id="sort-menu">
-          <li><button class="dropdown-item" type="button" data-sort="default">Default (wkly gross)</button></li>
-          <li><hr class="dropdown-divider"></li>
-          <li><button class="dropdown-item" type="button" data-sort="release_asc">Released &uarr; (oldest)</button></li>
-          <li><button class="dropdown-item" type="button" data-sort="release_desc">Released &darr; (newest)</button></li>
-          <li><button class="dropdown-item" type="button" data-sort="profit_desc">Profit &darr; (highest)</button></li>
-          <li><button class="dropdown-item" type="button" data-sort="profit_asc">Profit &uarr; (lowest)</button></li>
-          <li><button class="dropdown-item" type="button" data-sort="roi_desc">ROI &darr; (highest)</button></li>
-          <li><button class="dropdown-item" type="button" data-sort="roi_asc">ROI &uarr; (lowest)</button></li>
-          <li><button class="dropdown-item" type="button" data-sort="week_desc">This week &darr; (highest)</button></li>
-          <li><button class="dropdown-item" type="button" data-sort="week_asc">This week &uarr; (lowest)</button></li>
-          <li><button class="dropdown-item" type="button" data-sort="lb_desc">Letterboxd &darr; (highest)</button></li>
-          <li><button class="dropdown-item" type="button" data-sort="lb_asc">Letterboxd &uarr; (lowest)</button></li>
+          ${sortMenuMarkup(BOX_OFFICE_SORTS)}
         </ul>
       </div>
       <button id="clear-movie-selection" class="btn btn-sm btn-outline-secondary" type="button" aria-label="Clear chart selection" disabled>

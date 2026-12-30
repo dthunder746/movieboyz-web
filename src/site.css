@@ -9,6 +9,9 @@
 
 body { font-size: 0.9rem; }
 
+:root { --oscar-gold: #d4a017; }
+[data-bs-theme="light"] { --oscar-gold: #a67c00; }
+
 /* A touch more breathing room on desktop so content doesn't butt against the
    window scrollbar. px-3 sets 1rem !important, so this needs to outweigh it. */
 @media (min-width: 601px) {
@@ -1260,6 +1263,65 @@ details:not([open]) > .site-directory-summary::after {
   text-overflow: ellipsis;
   white-space: nowrap;
 }
+
+/* The Oscar marker. The link gives up its spare width, so the trophy follows
+   the name. */
+.col-movie-title .movie-title-link:has(+ .oscar-trophy) { flex: 0 1 auto; }
+.oscar-nominated,
+.oscar-won {
+  text-decoration: underline dashed var(--oscar-gold);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 2px;
+}
+.oscar-won { text-decoration-style: solid; }
+.oscar-gold,
+.oscar-trophy { color: var(--oscar-gold); }
+.oscar-trophy {
+  display: inline-flex;
+  flex: 0 0 auto;
+  padding: 3px 4px;
+}
+
+/* Details that open by hover, tap or focus (`shared/details.js`). */
+.detail-trigger {
+  border: 0;
+  background: none;
+  font: inherit;
+  text-align: inherit;
+  cursor: help;
+}
+.detail-trigger:not(.oscar-trophy) {
+  padding: 0;
+  color: inherit;
+}
+/* The dots say there is more to see. The trigger covers its whole cell, so a tap
+   anywhere in it opens the breakdown and does not select the row. */
+.detail-trigger.score-trigger {
+  text-decoration: underline dotted var(--bs-secondary-color);
+  text-underline-offset: 3px;
+}
+.score-trigger::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+.detail-popover {
+  --bs-popover-max-width: min(320px, calc(100vw - 16px));
+  --bs-popover-body-padding-x: 0.75rem;
+  --bs-popover-body-padding-y: 0.5rem;
+  pointer-events: none;
+}
+.detail-title {
+  font-weight: 600;
+  margin-bottom: 2px;
+}
+.detail-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 1.25rem;
+  font-variant-numeric: tabular-nums;
+}
+.detail-total { font-weight: 600; }
 
 .compact-delta {
   font-size: 0.85em;

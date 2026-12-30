@@ -8,7 +8,8 @@
 //
 // Every function takes rows that carry `weeklyGross` and `dailyChange`, both
 // keyed maps: ISO week key to what the Movie took that week, ISO date to what
-// it took that day.
+// it took that day. The two collectors read another pair of maps where `field`
+// names one.
 
 import { dateToIsoWeekKey } from './format.js';
 
@@ -22,12 +23,12 @@ function sortedUnion(rows, pick) {
 
 // Every week any row reported, oldest first. The union rather than one row's
 // own keys, because a column has to exist for every Movie or none.
-export function collectWeekKeys(rows) {
-  return sortedUnion(rows, (row) => row.weeklyGross);
+export function collectWeekKeys(rows, field = 'weeklyGross') {
+  return sortedUnion(rows, (row) => row[field]);
 }
 
-export function collectDailyDates(rows) {
-  return sortedUnion(rows, (row) => row.dailyChange);
+export function collectDailyDates(rows, field = 'dailyChange') {
+  return sortedUnion(rows, (row) => row[field]);
 }
 
 export function groupDatesByWeek(dates) {
