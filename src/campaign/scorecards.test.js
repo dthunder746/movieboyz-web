@@ -1,6 +1,10 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
+import contract4 from '../shared/testing/fixtures/contract-4.json';
+
+import { buildBoard } from './board.js';
 import { buildScorecards } from './scorecards.js';
+import { buildStandings } from './standings.js';
 
 // The strip is faked rather than mounted: the builder rewrites the element's
 // `innerHTML` and hangs one listener off it, so the markup it drew is all a
@@ -62,5 +66,36 @@ describe('the scorecard strip', () => {
 
   it('links the Next footer to the Movie page', () => {
     expect(draw()).toContain('<a class="movie-title-link" href="/movies/?id=tt0222222">The Next One</a>');
+  });
+});
+
+describe('a Campaign scoring the box office alone', () => {
+  const [bomb, hit] = contract4.movies;
+  const campaign = {
+    ...contract4,
+    movies: [...contract4.movies, {
+      ...hit, imdb_id: 'tt4000009', title: 'Not Out', release_date: '2026-09-01',
+      score: {}, score_parts: {}, score_td: null, profit_td: null,
+    }],
+  };
+  const board = buildBoard(campaign, [{
+    release_year: 2026,
+    latest_date: '2026-08-06',
+    movies: [{
+      imdb_id: hit.imdb_id,
+      gross_td: 80_000_000,
+      days_running: 62,
+      ratings: { letterboxd: { score: 72 }, metacritic: { score: 70 } },
+      awards: [{
+        body: 'oscars', category: 'Best Picture', nominee: 'A Hit', tier: 'top',
+        nominated_on: '2026-07-01', won_on: '2026-07-20',
+      }],
+    }, { imdb_id: bomb.imdb_id, gross_td: 113_775_940, days_running: 62 }],
+  }]);
+
+  it('keeps its scorecards', () => {
+    buildScorecards(buildStandings(campaign, board), { chris: '#123456', marcus: '#654321' });
+    expect(board.boxOfficeAlone).toBe(true);
+    expect(strip.innerHTML.replace(/></g, '>\n<')).toMatchSnapshot();
   });
 });

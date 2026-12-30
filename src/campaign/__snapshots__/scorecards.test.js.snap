@@ -1,0 +1,185 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`a Campaign scoring the box office alone > keeps its scorecards 1`] = `
+"<div class="scorecard-strip">
+<div class="scorecard-card is-open" style="border-top:3px solid #123456;--scorecard-hover-bg:color-mix(in srgb,#123456 15%,transparent)">
+<div class="scorecard-header" data-user="chris">
+<div class="scorecard-header-left">
+<span class="scorecard-toggle-icon">
+</span>
+<span class="owner-dot" style="background:#123456">
+</span>
+<div>
+<div class="scorecard-owner-name">Chris</div>
+<div class="scorecard-owner-rank">#1</div>
+</div>
+</div>
+<div class="scorecard-header-right">
+<span class="scorecard-season-total text-neu">$0</span>
+<div class="scorecard-season-label">Season Total</div>
+</div>
+</div>
+<div class="scorecard-body">
+<div class="scorecard-stats">
+<div class="scorecard-stat">
+<div class="scorecard-stat-value text-neu">$0</div>
+<div class="scorecard-stat-label">Picks Total</div>
+</div>
+<div class="scorecard-stat">
+<div class="scorecard-stat-value text-neu">$0</div>
+<div class="scorecard-stat-label">Bomb Impact</div>
+</div>
+<div class="scorecard-stat">
+<div class="scorecard-stat-value text-neu">—</div>
+<div class="scorecard-stat-label">Avg. Rating</div>
+</div>
+<div class="scorecard-stat">
+<div class="scorecard-stat-value text-neu">—</div>
+<div class="scorecard-stat-label">ROI excl. <svg xmlns="http://www.w3.org/2000/svg" width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<circle cx="11" cy="13" r="9"/>
+<path d="m19.5 9.5 1.8-1.8a2.4 2.4 0 0 0 0-3.4l-1.6-1.6a2.4 2.4 0 0 0-3.4 0l-1.8 1.8"/>
+<path d="m22 2-1.5 1.5"/>
+</svg>
+</div>
+</div>
+</div>
+<div class="scorecard-movies">
+<table class="scorecard-movie-table">
+<thead>
+<tr>
+<th>Movie</th>
+<th>B/E</th>
+<th>
+<span class="d-none d-sm-inline">Gross TD</span>
+<span class="d-inline d-sm-none">Gr.</span>
+</th>
+<th>
+<span class="d-none d-sm-inline">Profit TD</span>
+<span class="d-inline d-sm-none">Pr.</span>
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+<span class="scorecard-pick-icon">
+<svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<circle cx="11" cy="13" r="9"/>
+<path d="m19.5 9.5 1.8-1.8a2.4 2.4 0 0 0 0-3.4l-1.6-1.6a2.4 2.4 0 0 0-3.4 0l-1.8 1.8"/>
+<path d="m22 2-1.5 1.5"/>
+</svg>
+</span>
+<a class="movie-title-link" href="/movies/?id=tt0427340">Masters of the Universe</a>
+</td>
+<td>$200.0m</td>
+<td>$113.8m</td>
+<td class="text-neg">-$86.2m</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="scorecard-footer">
+<div class="scorecard-footer-left">
+<div class="scorecard-next-label">Next</div>
+<div class="scorecard-next-title">
+<span class="scorecard-next-title-text">None scheduled</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="scorecard-card" style="border-top:3px solid #654321;--scorecard-hover-bg:color-mix(in srgb,#654321 15%,transparent)">
+<div class="scorecard-header" data-user="marcus">
+<div class="scorecard-header-left">
+<span class="scorecard-toggle-icon">
+</span>
+<span class="owner-dot" style="background:#654321">
+</span>
+<div>
+<div class="scorecard-owner-name">Marcus</div>
+<div class="scorecard-owner-rank">#2</div>
+</div>
+</div>
+<div class="scorecard-header-right">
+<span class="scorecard-season-total text-neg">-$16.2m</span>
+<div class="scorecard-season-label">Season Total</div>
+</div>
+</div>
+<div class="scorecard-body">
+<div class="scorecard-stats">
+<div class="scorecard-stat">
+<div class="scorecard-stat-value text-pos">$70.0m</div>
+<div class="scorecard-stat-label">Picks Total</div>
+</div>
+<div class="scorecard-stat">
+<div class="scorecard-stat-value text-neg">-$86.2m</div>
+<div class="scorecard-stat-label">Bomb Impact</div>
+</div>
+<div class="scorecard-stat">
+<div class="scorecard-stat-value">3.6/5<img src="/letterboxd.svg" width="14" height="14" style="vertical-align:middle;margin-left:2px" alt="Letterboxd">
+</div>
+<div class="scorecard-stat-label">Avg. Rating</div>
+</div>
+<div class="scorecard-stat">
+<div class="scorecard-stat-value text-pos">+700.0%</div>
+<div class="scorecard-stat-label">ROI excl. <svg xmlns="http://www.w3.org/2000/svg" width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<circle cx="11" cy="13" r="9"/>
+<path d="m19.5 9.5 1.8-1.8a2.4 2.4 0 0 0 0-3.4l-1.6-1.6a2.4 2.4 0 0 0-3.4 0l-1.8 1.8"/>
+<path d="m22 2-1.5 1.5"/>
+</svg>
+</div>
+</div>
+</div>
+<div class="scorecard-movies">
+<table class="scorecard-movie-table">
+<thead>
+<tr>
+<th>Movie</th>
+<th>B/E</th>
+<th>
+<span class="d-none d-sm-inline">Gross TD</span>
+<span class="d-inline d-sm-none">Gr.</span>
+</th>
+<th>
+<span class="d-none d-sm-inline">Profit TD</span>
+<span class="d-inline d-sm-none">Pr.</span>
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+<span class="scorecard-pick-icon">
+<svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+</svg>
+</span>
+<a class="movie-title-link" href="/movies/?id=tt4000001">A Hit</a>
+</td>
+<td>$10.0m</td>
+<td>$80.0m</td>
+<td class="text-pos">$70.0m</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="scorecard-footer">
+<div class="scorecard-footer-left">
+<div class="scorecard-next-label">Next</div>
+<div class="scorecard-next-title" title="Not Out">
+<span class="scorecard-next-title-text">
+<span class="scorecard-pick-icon">
+<svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+</svg>
+</span>
+<a class="movie-title-link" href="/movies/?id=tt4000009">Not Out</a>
+</span>
+<span class="scorecard-next-days-badge">26d</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>"
+`;
