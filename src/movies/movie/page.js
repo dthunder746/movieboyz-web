@@ -9,6 +9,7 @@
 // office published yet, which is a sentence where the canvas would be.
 
 import { loadManifest } from '../../shared/artifacts.js';
+import { mountDetails } from '../../shared/details.js';
 import { escapeHtml, fmt, formatFullDate } from '../../shared/format.js';
 import { currentRoot, ratingIconUrl } from '../../shared/location.js';
 import { mountNav, mountNavPlaceholder } from '../../shared/nav.js';
@@ -218,6 +219,7 @@ function init({ manifest, slices, campaigns, missingYears }, imdbId) {
   renderFacts(view);
   renderRatings(view);
   renderPicks(view);
+  mountDetails();
 
   const chart = renderChart(view, newestMeasuredDay(slices));
 

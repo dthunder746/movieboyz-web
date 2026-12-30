@@ -2140,6 +2140,25 @@ details:not([open]) > .site-directory-summary::after {
   margin-top: 4px;
 }
 
+/* A Pick whose Score opens its breakdown. The link covers the card and the
+   Score sits over the link. */
+.movie-pick-scored { position: relative; }
+.movie-pick-link {
+  color: inherit;
+  text-decoration: none;
+}
+.movie-pick-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 8px;
+}
+.movie-pick-scored .score-trigger {
+  position: relative;
+  z-index: 1;
+}
+.movie-pick-scored .score-trigger::after { inset: -8px; }
+
 /* A title that leads somewhere, in both tables. Underlined only on hover, so a
    dense table is not a field of blue rules. */
 .movie-title-link {
