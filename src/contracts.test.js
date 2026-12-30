@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
 import { buildBoard } from './campaign/board.js';
-import { buildProfitSeries } from './campaign/profit-series.js';
+import { buildChartSeries } from './campaign/chart-series.js';
 import { buildStandings, totalSeries } from './campaign/standings.js';
 import { buildDraftBoard } from './draft/board.js';
 import { whatifStandings } from './draft/standings.js';
@@ -29,7 +29,7 @@ describe.each([
   ['contract 4', contract4],
 ])('a box office only Campaign on %s', (_contract, campaign) => {
   it('draws each Movie from its first day, holding a figure until it moves', () => {
-    const { series } = buildProfitSeries(campaign, [], [HIT, BOMB]);
+    const { series } = buildChartSeries(campaign, [], [HIT, BOMB]);
 
     expect(pointsAt(series[0], ['2026-06-04', '2026-06-05', '2026-06-07', '2026-06-08', '2026-08-06']))
       .toEqual([0, 40, 40, 70, 70]);
@@ -38,7 +38,7 @@ describe.each([
   });
 
   it('draws each User from their Slate and what bombs passed them', () => {
-    const { series } = buildProfitSeries(campaign, []);
+    const { series } = buildChartSeries(campaign, []);
     const marcus = series.find((line) => line.id === 'marcus');
 
     expect(pointsAt(marcus, ['2026-06-04', '2026-06-05', '2026-06-08', '2026-08-06']))
@@ -83,17 +83,17 @@ describe('a Campaign on contract 4 scoring every part', () => {
     expect(everyPart.users.map((user) => user.total)).toContain(-126_224_060);
   });
 
-  it('draws a Movie’s box office part, the figure its Profit column carries', () => {
-    const { series: [line] } = buildProfitSeries(everyPart, [], [HIT]);
+  it('draws a Movie’s Score, the figure its Score column carries', () => {
+    const { series: [line] } = buildChartSeries(everyPart, [], [HIT]);
 
-    expect(line.points.at(-1).y).toBe(70);
-    expect(buildBoard(everyPart, []).byId.get(HIT).profitTd).toBe(70 * MILLION);
+    expect(line.points.at(-1).y).toBe(100);
+    expect(buildBoard(everyPart, []).byId.get(HIT).scoreTd).toBe(100 * MILLION);
   });
 
   it('draws a Movie’s Score where the box office is switched off', () => {
     const campaign = structuredClone(everyPart);
     for (const movie of campaign.movies) delete movie.score_parts.box_office;
-    const { series: [line] } = buildProfitSeries(campaign, [], [HIT]);
+    const { series: [line] } = buildChartSeries(campaign, [], [HIT]);
 
     expect(line.points.at(-1).y).toBe(100);
   });

@@ -12,12 +12,12 @@ const DEFAULT = {
   releaseFrom: '',
   releaseTo: '',
   released: 'all', // 'all' | 'released' | 'upcoming'
-  profitability: 'all', // 'all' | 'profitable' | 'red'
+  scoreSign: 'all', // 'all' | 'positive' | 'negative'
   showUnowned: false,
 };
 
 const RELEASED_STATUSES = ['all', 'released', 'upcoming'];
-const PROFITABILITY_MODES = ['all', 'profitable', 'red'];
+const SCORE_SIGNS = ['all', 'positive', 'negative'];
 
 function clone(state) {
   return {
@@ -34,7 +34,7 @@ function isDefault(state) {
     && state.releaseFrom === ''
     && state.releaseTo === ''
     && state.released === 'all'
-    && state.profitability === 'all'
+    && state.scoreSign === 'all'
     && state.showUnowned === false;
 }
 
@@ -47,7 +47,7 @@ function activeDimensionCount(state) {
   if (state.pickTypes !== null) count += 1;
   if (state.releaseFrom || state.releaseTo) count += 1;
   if (state.released !== 'all') count += 1;
-  if (state.profitability !== 'all') count += 1;
+  if (state.scoreSign !== 'all') count += 1;
   if (state.showUnowned) count += 1;
   return count;
 }
@@ -87,11 +87,13 @@ function matchReleasedStatus(row, status, latestDate) {
   return status === 'released' ? date <= latestDate : date > latestDate;
 }
 
-function matchProfitability(row, mode) {
-  if (mode === 'all') return true;
-  // No Profit yet is not the same as breaking even, so neither side claims it.
-  if (row.profitTd === null || row.profitTd === undefined) return false;
-  return mode === 'profitable' ? row.profitTd > 0 : row.profitTd < 0;
+// Where the box office is all that scores, a Movie's Score is its Profit
+// (CONTEXT.md).
+function matchScoreSign(row, sign) {
+  if (sign === 'all') return true;
+  // No Score yet is not the same as a Score of zero, so neither side claims it.
+  if (row.scoreTd === null || row.scoreTd === undefined) return false;
+  return sign === 'positive' ? row.scoreTd > 0 : row.scoreTd < 0;
 }
 
 // The Board is the whole year but the page opens on the League, so Movies
@@ -114,7 +116,7 @@ export function createFilterState(opts) {
       releaseFrom: state.releaseFrom,
       releaseTo: state.releaseTo,
       released: state.released,
-      profitability: state.profitability,
+      scoreSign: state.scoreSign,
       showUnowned: state.showUnowned,
       activeCount: activeDimensionCount(state),
       isDefault: isDefault(state),
@@ -185,9 +187,9 @@ export function createFilterState(opts) {
       notify();
     },
 
-    setProfitability(mode) {
-      if (!PROFITABILITY_MODES.includes(mode)) return;
-      state.profitability = mode;
+    setScoreSign(sign) {
+      if (!SCORE_SIGNS.includes(sign)) return;
+      state.scoreSign = sign;
       notify();
     },
 
@@ -208,7 +210,7 @@ export function createFilterState(opts) {
         case 'pickTypes': state.pickTypes = null; break;
         case 'releaseRange': state.releaseFrom = ''; state.releaseTo = ''; break;
         case 'released': state.released = 'all'; break;
-        case 'profitability': state.profitability = 'all'; break;
+        case 'scoreSign': state.scoreSign = 'all'; break;
         case 'unowned': state.showUnowned = false; break;
         default: return;
       }
@@ -223,7 +225,7 @@ export function createFilterState(opts) {
           && matchPickType(row, state.pickTypes)
           && matchReleaseRange(row, state.releaseFrom, state.releaseTo)
           && matchReleasedStatus(row, state.released, latestDate)
-          && matchProfitability(row, state.profitability)
+          && matchScoreSign(row, state.scoreSign)
           && matchUnowned(row, state.showUnowned, hasUserFilter))
         .map((row) => row.imdbId);
     },

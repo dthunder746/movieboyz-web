@@ -42,9 +42,9 @@ describe('chartHeadingHtml', () => {
   ]);
   const usernames = new Map([['u1', 'Marcus']]);
 
-  function heading(activeUsers, activeMovieIds) {
+  function heading(activeUsers, activeMovieIds, boxOfficeAlone = true) {
     return chartHeadingHtml({
-      activeUsers, activeMovieIds, byId, usernames,
+      activeUsers, activeMovieIds, board: { byId, boxOfficeAlone }, usernames,
     });
   }
 
@@ -69,6 +69,11 @@ describe('chartHeadingHtml', () => {
 
   it('falls back to what the chart is when nothing is selected', () => {
     expect(heading([], [])).toBe('Profit Over Time');
+  });
+
+  it('is about Score where more than the box office scores', () => {
+    expect(heading([], [], false)).toBe('Score Over Time');
+    expect(heading(['u1'], [], false)).toBe('Marcus: Movie Scores');
   });
 
   it('falls back to the id for a film the Board does not carry', () => {

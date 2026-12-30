@@ -9,23 +9,23 @@ function rows() {
   return [
     {
       imdbId: 'tt1', title: 'Winter Hit', releaseDate: '2026-02-01',
-      userId: 'marcus', pickType: 'hit', profitTd: 500,
+      userId: 'marcus', pickType: 'hit', scoreTd: 500, profitTd: 500,
     },
     {
       imdbId: 'tt2', title: 'Summer Bomb', releaseDate: '2026-06-01',
-      userId: 'connie', pickType: 'bomb', profitTd: -200,
+      userId: 'connie', pickType: 'bomb', scoreTd: -200, profitTd: -200,
     },
     {
       imdbId: 'tt3', title: 'Unreleased Pick', releaseDate: '2026-12-01',
-      userId: 'marcus', pickType: 'seasonal', profitTd: null,
+      userId: 'marcus', pickType: 'seasonal', scoreTd: null, profitTd: null,
     },
     {
       imdbId: 'tt4', title: 'Nobody Holds This', releaseDate: '2026-03-01',
-      userId: null, pickType: null, profitTd: null,
+      userId: null, pickType: null, scoreTd: null, profitTd: null,
     },
     {
       imdbId: 'tt5', title: 'Also Unheld', releaseDate: '2026-09-01',
-      userId: null, pickType: null, profitTd: null,
+      userId: null, pickType: null, scoreTd: null, profitTd: null,
     },
   ];
 }
@@ -177,26 +177,31 @@ describe('the released status filter', () => {
   });
 });
 
-describe('the profitability filter', () => {
-  it('shows the Picks in the black', () => {
+describe('the Score filter', () => {
+  it('shows the Picks above zero', () => {
     const filters = createFilterState({});
-    filters.setProfitability('profitable');
+    filters.setScoreSign('positive');
     expect(visible(filters)).toEqual(['tt1']);
   });
 
-  it('shows the Picks in the red', () => {
+  it('shows the Picks below zero', () => {
     const filters = createFilterState({});
-    filters.setProfitability('red');
+    filters.setScoreSign('negative');
     expect(visible(filters)).toEqual(['tt2']);
   });
 
-  // A Pick that has not opened has no Profit yet, which is not the same as
-  // breaking even. Neither side of the filter should claim it.
-  it('drops a Pick with no Profit either way', () => {
+  it('reads Score where a Movie made money and lost points', () => {
+    const [hit] = rows();
     const filters = createFilterState({});
-    filters.setProfitability('profitable');
+    filters.setScoreSign('negative');
+    expect(filters.filter([{ ...hit, profitTd: 500, scoreTd: -100 }], LATEST)).toEqual(['tt1']);
+  });
+
+  it('drops a Pick with no Score yet either way', () => {
+    const filters = createFilterState({});
+    filters.setScoreSign('positive');
     expect(visible(filters)).not.toContain('tt3');
-    filters.setProfitability('red');
+    filters.setScoreSign('negative');
     expect(visible(filters)).not.toContain('tt3');
   });
 });

@@ -2,10 +2,14 @@
 // live in `highlights.js`; this module is the markup, the tab state and the
 // height sync.
 
-import { fmt, fmtPct, colorClass, escapeHtml, formatShortDate } from '../shared/format.js';
+import {
+  fmt, fmtPct, fmtPoints, colorClass, escapeHtml, formatShortDate,
+} from '../shared/format.js';
 
 import { movieTitleLink } from '../shared/cards.js';
+import { mountDetails } from '../shared/details.js';
 import { pickOrSeasonIcon, userBadge } from '../shared/icons.js';
+import { scoreTrigger } from '../shared/score-breakdown.js';
 
 const TAB_COOKIE = 'info_active_tab';
 
@@ -56,6 +60,18 @@ function profitPane(rows, colorMap) {
     + `<td class="text-end ${colorClass(row.profitTd)}">${fmt(row.profitTd)}</td>`
     + `<td class="text-end text-neu">${row.roi !== null ? fmtPct(row.roi) : '—'}</td>`
     + '</tr>').join('');
+  return tableWrap(table(head, body));
+}
+
+function scorePane(rows, colorMap) {
+  const head = '<tr><th>Movie</th><th class="text-end">Score</th></tr>';
+  const body = rows.map((row) => {
+    const score = `<span class="${colorClass(row.scoreTd)}">${fmtPoints(row.scoreTd)}</span>`;
+    return '<tr>'
+      + `<td>${movieCell(row, colorMap)}</td>`
+      + `<td class="text-end scorecard-score">${scoreTrigger(score, row)}</td>`
+      + '</tr>';
+  }).join('');
   return tableWrap(table(head, body));
 }
 
@@ -140,9 +156,12 @@ function syncHeightTo(element, strip) {
   window.addEventListener('resize', sync);
 }
 
-export function buildInfoCards(highlights, colorMap) {
+export function buildInfoCards(highlights, colorMap, { boxOfficeAlone }) {
   const element = document.getElementById('info-cards');
   if (!element) return;
+
+  mountDetails();
+  const resultPane = boxOfficeAlone ? profitPane : scorePane;
 
   const tabs = [
     {
@@ -154,17 +173,17 @@ export function buildInfoCards(highlights, colorMap) {
     },
     {
       id: 'profitable',
-      label: 'Most Profitable',
+      label: boxOfficeAlone ? 'Most Profitable' : 'Highest Scores',
       row: 1,
-      empty: highlights.profitable.length === 0,
-      pane: () => profitPane(highlights.profitable, colorMap),
+      empty: highlights.highest.length === 0,
+      pane: () => resultPane(highlights.highest, colorMap),
     },
     {
       id: 'worst',
-      label: 'Least Profitable',
+      label: boxOfficeAlone ? 'Least Profitable' : 'Lowest Scores',
       row: 1,
-      empty: highlights.worst.length === 0,
-      pane: () => profitPane(highlights.worst, colorMap),
+      empty: highlights.lowest.length === 0,
+      pane: () => resultPane(highlights.lowest, colorMap),
     },
     {
       id: 'streaming',

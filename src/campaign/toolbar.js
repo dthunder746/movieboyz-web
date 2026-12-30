@@ -29,17 +29,35 @@ const PICK_TYPES = [
   { key: 'bomb', label: 'Bomb' },
 ];
 
-const PROFITABILITY_OPTIONS = [
-  { key: 'all', label: 'All' },
-  { key: 'profitable', label: 'Profitable' },
-  { key: 'red', label: 'In the red' },
-];
+// The Score filter's wording, by whether the box office is all that scores.
+const PROFIT_WORDING = {
+  label: 'Profitability',
+  options: [
+    { key: 'all', label: 'All' },
+    { key: 'positive', label: 'Profitable' },
+    { key: 'negative', label: 'In the red' },
+  ],
+  chips: { positive: 'Profitable', negative: 'In the red' },
+};
+const SCORE_WORDING = {
+  label: 'Score',
+  options: [
+    { key: 'all', label: 'All' },
+    { key: 'positive', label: 'Positive' },
+    { key: 'negative', label: 'Negative' },
+  ],
+  chips: { positive: 'Positive Score', negative: 'Negative Score' },
+};
 
 function capitalise(value) {
   return (value || '').charAt(0).toUpperCase() + (value || '').slice(1);
 }
 
-export function createToolbar({ filters, users, colorMap }) {
+export function createToolbar({
+  filters, users, colorMap, board,
+}) {
+  const scoreWording = board.boxOfficeAlone ? PROFIT_WORDING : SCORE_WORDING;
+
   // ── Panel sections ──────────────────────────────────────────────────────
 
   // Keyed on user id, so the colour a chip carries is the colour that User's
@@ -71,8 +89,8 @@ export function createToolbar({ filters, users, colorMap }) {
       + `<div class="filter-chips-toggle">${chips}</div></div>`;
   }
 
-  function profitabilitySection(snapshot) {
-    return segmentedSection('Profitability', PROFITABILITY_OPTIONS, 'profitability', snapshot.profitability);
+  function scoreSection(snapshot) {
+    return segmentedSection(scoreWording.label, scoreWording.options, 'score-sign', snapshot.scoreSign);
   }
 
   function otherSection(snapshot) {
@@ -99,7 +117,7 @@ export function createToolbar({ filters, users, colorMap }) {
       button.classList.toggle('on', !!activeTypes && activeTypes.has(button.dataset.pickType));
     }
     syncSegmented(panel, 'released-status', snapshot.released);
-    syncSegmented(panel, 'profitability', snapshot.profitability);
+    syncSegmented(panel, 'score-sign', snapshot.scoreSign);
     syncDateRange(panel, snapshot);
     syncSearch(panel, snapshot);
 
@@ -115,8 +133,8 @@ export function createToolbar({ filters, users, colorMap }) {
       const typeButton = event.target.closest('[data-pick-type]');
       if (typeButton) return filters.togglePickType(typeButton.dataset.pickType);
 
-      const profitButton = event.target.closest('[data-profitability]');
-      if (profitButton) return filters.setProfitability(profitButton.dataset.profitability);
+      const scoreButton = event.target.closest('[data-score-sign]');
+      if (scoreButton) return filters.setScoreSign(scoreButton.dataset.scoreSign);
 
       if (event.target.id === 'filter-clear-all') filters.clearAll();
       return undefined;
@@ -171,11 +189,8 @@ export function createToolbar({ filters, users, colorMap }) {
       });
     }
 
-    if (snapshot.profitability !== 'all') {
-      chips.push({
-        key: 'profitability',
-        label: snapshot.profitability === 'profitable' ? 'Profitable' : 'In the red',
-      });
+    if (snapshot.scoreSign !== 'all') {
+      chips.push({ key: 'scoreSign', label: scoreWording.chips[snapshot.scoreSign] });
     }
 
     if (snapshot.showUnowned) chips.push({ key: 'unowned', label: 'Unowned included' });
@@ -191,7 +206,7 @@ export function createToolbar({ filters, users, colorMap }) {
       pickTypeSection,
       dateSection,
       releasedSection,
-      profitabilitySection,
+      scoreSection,
       otherSection,
     ],
     chipsFor: chipsForSnapshot,

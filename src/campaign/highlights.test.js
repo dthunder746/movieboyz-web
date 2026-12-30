@@ -162,27 +162,27 @@ describe('buildHighlights', () => {
     });
   });
 
-  describe('profitable and worst', () => {
-    it('ranks the Movies in profit, biggest first', () => {
-      expect(titles(highlights().profitable)).toEqual(['In Profit', 'Held From Last Year']);
+  describe('highest and lowest Scores', () => {
+    it('ranks the Movies above zero, highest first', () => {
+      expect(titles(highlights().highest)).toEqual(['In Profit', 'Held From Last Year']);
     });
 
-    it('ranks the Movies in the red, deepest first', () => {
-      expect(titles(highlights().worst)).toEqual(['In The Red']);
+    it('ranks the Movies below zero, lowest first', () => {
+      expect(titles(highlights().lowest)).toEqual(['In The Red']);
     });
 
-    it('leaves a Movie with no published profit out of both', () => {
+    it('leaves a Movie with no Score yet out of both', () => {
       const all = highlights();
-      expect(titles(all.profitable)).not.toContain('Still To Come');
-      expect(titles(all.worst)).not.toContain('Still To Come');
+      expect(titles(all.highest)).not.toContain('Still To Come');
+      expect(titles(all.lowest)).not.toContain('Still To Come');
     });
 
-    it('leaves a Movie sitting exactly on break-even out of both', () => {
+    it('leaves a Movie on a Score of zero out of both', () => {
       const artifact = campaign();
       artifact.movies[0].profit_td = 0;
       const all = highlights(artifact);
-      expect(titles(all.profitable)).not.toContain('In Profit');
-      expect(titles(all.worst)).not.toContain('In Profit');
+      expect(titles(all.highest)).not.toContain('In Profit');
+      expect(titles(all.lowest)).not.toContain('In Profit');
     });
   });
 
@@ -353,8 +353,8 @@ describe('buildHighlights', () => {
   it('renders empty rather than throwing when nothing has been captured', () => {
     const empty = buildHighlights(buildBoard({ year: 2026, movies: [] }, []));
     expect(empty.upcoming).toEqual([]);
-    expect(empty.profitable).toEqual([]);
-    expect(empty.worst).toEqual([]);
+    expect(empty.highest).toEqual([]);
+    expect(empty.lowest).toEqual([]);
     expect(empty.streaming.availableNow).toEqual([]);
     expect(empty.daily.rows).toEqual([]);
     expect(empty.weekly.rows).toEqual([]);

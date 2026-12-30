@@ -37,19 +37,19 @@ function upcomingReleases(rows, today) {
     .sort((a, b) => (a.releaseDate < b.releaseDate ? -1 : 1));
 }
 
-// A Movie sitting exactly on break-even belongs in neither list. It has made
-// nothing and lost nothing, and putting it at the tail of either would read as
-// a result it has not produced.
-function inProfit(rows) {
+// A Movie on a Score of exactly zero belongs in neither list: putting it at the
+// tail of either would read as a result it has not produced. Where the box
+// office is all that scores, a Movie's Score is its Profit (CONTEXT.md).
+function highestScores(rows) {
   return rows
-    .filter((row) => row.profitTd !== null && row.profitTd > 0)
-    .sort((a, b) => b.profitTd - a.profitTd);
+    .filter((row) => row.scoreTd !== null && row.scoreTd > 0)
+    .sort((a, b) => b.scoreTd - a.scoreTd);
 }
 
-function inTheRed(rows) {
+function lowestScores(rows) {
   return rows
-    .filter((row) => row.profitTd !== null && row.profitTd < 0)
-    .sort((a, b) => a.profitTd - b.profitTd);
+    .filter((row) => row.scoreTd !== null && row.scoreTd < 0)
+    .sort((a, b) => a.scoreTd - b.scoreTd);
 }
 
 // Which digital releases are worth announcing. A held Pick always is: somebody
@@ -177,8 +177,8 @@ export function buildHighlights(board) {
 
   return {
     upcoming: today ? upcomingReleases(rows, today) : [],
-    profitable: inProfit(rows),
-    worst: inTheRed(rows),
+    highest: highestScores(rows),
+    lowest: lowestScores(rows),
     streaming: today
       ? streaming(rows, board.year, today)
       : { all: [], upcomingDigital: [], availableNow: [] },
