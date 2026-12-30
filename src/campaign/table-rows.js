@@ -46,7 +46,17 @@ function commonFields(row) {
     breakeven: row.breakeven,
     profitTd: row.profitTd,
     roi: row.roi,
+    scoreTd: row.scoreTd,
+    breakdown: row.breakdown,
+    oscars: row.oscars,
+    ...ratingFields(row),
   };
+}
+
+function ratingFields(row) {
+  return Object.fromEntries(
+    RATING_KEYS.map((key) => [`rating_${key}`, row.ratings?.[key]?.score ?? null]),
+  );
 }
 
 function withWeeks(flat, row, weekKeys) {
@@ -68,9 +78,7 @@ export function detailedRows(board) {
       ratings: row.ratings,
     };
 
-    for (const key of RATING_KEYS) {
-      flat[`rating_${key}`] = row.ratings?.[key]?.score ?? null;
-    }
+    for (const part of board.parts) flat[`part_${part.key}`] = row.scoreParts[part.key];
     for (const date of dates) {
       flat[`daily_${date}`] = valueOrNull(row.dailyChange, date);
     }

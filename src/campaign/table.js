@@ -8,14 +8,18 @@
 // glyph, and the financials.
 // Tabulator itself is a CDN global.
 
-import { escapeHtml } from '../shared/format.js';
+import { detailTrigger, mountDetails } from '../shared/details.js';
+import { escapeHtml, fmtPoints } from '../shared/format.js';
 import { MOVIE_LINK_CLASS, guardMovieLinks, movieUrl } from '../shared/location.js';
 import {
   BASE_TABLE_OPTIONS,
   buildSortMap,
   compactWeekColumn,
   defaultSort,
+  makeExpandableGroup,
   moneyCell,
+  pointsCell,
+  ratingColumns,
   ratingsGroup,
   releaseDateCell,
   roiCell,
@@ -25,6 +29,8 @@ import {
 } from '../shared/table-columns.js';
 
 import { pickOrSeasonIcon, userBadge } from '../shared/icons.js';
+import { oscarNameClass, oscarTrophy } from '../shared/oscar-marker.js';
+import { breakdownMarkup } from '../shared/score-breakdown.js';
 import {
   collectDailyDates,
   collectWeekKeys,
@@ -50,7 +56,8 @@ const TABLE_OPTIONS = {
 // anchor rather than a row-click handler, so the address can be copied, opened
 // in a tab and read by a screen reader as the link it is. The badge and the
 // Pick glyph stay outside it: they are the League's reading of the Movie, and
-// the link is to the Movie itself.
+// the link is to the Movie itself. The Oscar trophy sits outside it as well, so
+// a long title is cut short before the trophy is.
 function titleColumn(colorMap, widths) {
   return {
     title: 'Movie',
@@ -64,9 +71,14 @@ function titleColumn(colorMap, widths) {
       return userBadge(row.userId, row.username, colorMap)
         + pickOrSeasonIcon(row.pickType, row.season)
         + `<a class="${MOVIE_LINK_CLASS}" href="${href}">`
-        + `<span class="movie-title-text">${escapeHtml(cell.getValue())}</span></a>`;
+        + `<span class="${`movie-title-text ${oscarNameClass(row.oscars)}`.trim()}">`
+        + `${escapeHtml(cell.getValue())}</span></a>`
+        + oscarTrophy(row.title, row.oscars);
     },
-    tooltip: (event, cell) => cell.getValue(),
+    // The trophy opens details of its own.
+    tooltip: (event, cell) => (
+      event.target?.closest?.('.oscar-trophy') ? false : cell.getValue()
+    ),
   };
 }
 
@@ -84,7 +96,11 @@ function releasedColumn(widths) {
 
 // ── Detailed table ────────────────────────────────────────────────────────
 
-function financialColumns() {
+function breakevenTooltip(board) {
+  return `Breakeven (${board.breakevenMultiplier} × production budget)`;
+}
+
+function financialColumns(board) {
   return [
     {
       title: 'B/E',
@@ -92,7 +108,7 @@ function financialColumns() {
       cssClass: 'week-sep',
       hozAlign: 'right',
       minWidth: 80,
-      headerTooltip: 'Breakeven (2 × production budget)',
+      headerTooltip: breakevenTooltip(board),
       formatter: moneyCell,
       sorter: 'number',
     },
@@ -124,6 +140,56 @@ function financialColumns() {
   ];
 }
 
+const hide = (column) => ({ ...column, visible: false });
+
+function scoreGroup(board, tableRef) {
+  const points = (title, field) => ({
+    title, field, hozAlign: 'right', minWidth: 95, formatter: pointsCell, sorter: 'number',
+  });
+
+  const behind = board.parts.map((part) => points(part.label, `part_${part.key}`));
+  if (board.boxOfficeScored) {
+    behind.unshift({ ...points('Profit', 'profitTd'), formatter: signedMoneyCell });
+  }
+
+  return makeExpandableGroup(
+    'Score',
+    [{ ...points('Score', 'scoreTd'), cssClass: 'week-sep' }, ...behind.map(hide)],
+    behind.map((column) => column.field),
+    tableRef,
+    false,
+  );
+}
+
+function financialsGroup(board, tableRef) {
+  const { breakeven, grossTd, roi } = Object.fromEntries(
+    financialColumns(board).map(({ cssClass, ...column }) => [column.field, column]),
+  );
+  // Wide enough for the group's title and its expander.
+  const gross = { ...grossTd, cssClass: 'week-sep', minWidth: 120 };
+  if (!board.boxOfficeScored) return { title: 'Financials', columns: [gross] };
+
+  return makeExpandableGroup(
+    'Financials', [gross, hide(breakeven), hide(roi)], ['breakeven', 'roi'], tableRef, false,
+  );
+}
+
+function scoredRatings(board) {
+  return board.parts.filter((part) => part.source).map((part) => part.source);
+}
+
+function detailedGroups(board, tableRef) {
+  if (board.boxOfficeAlone) {
+    return [ratingsGroup(tableRef), { title: 'Financials', columns: financialColumns(board) }];
+  }
+  const rated = scoredRatings(board);
+  return [
+    scoreGroup(board, tableRef),
+    financialsGroup(board, tableRef),
+    ratingsGroup(tableRef, rated.length ? rated : undefined),
+  ];
+}
+
 export function buildDetailedTable(board, colorMap) {
   const rows = detailedRows(board);
   const weekKeys = collectWeekKeys(board.rows || []);
@@ -135,8 +201,7 @@ export function buildDetailedTable(board, colorMap) {
   const columns = [
     titleColumn(colorMap, { minWidth: 230 }),
     releasedColumn({ minWidth: 110 }),
-    ratingsGroup(tableRef),
-    { title: 'Financials', columns: financialColumns() },
+    ...detailedGroups(board, tableRef),
   ];
 
   // Newest week leftmost, so the columns a reader wants are the ones they land
@@ -168,6 +233,7 @@ export function buildDetailedTable(board, colorMap) {
   });
 
   guardMovieLinks('movie-table');
+  mountDetails();
 
   tableRef.current = table;
 
@@ -176,16 +242,8 @@ export function buildDetailedTable(board, colorMap) {
 
 // ── Compact table ─────────────────────────────────────────────────────────
 
-export function buildCompactTable(board, colorMap) {
-  const rows = compactRows(board);
-  const weekKeys = collectWeekKeys(board.rows || []);
-  const newestFirst = weekKeys.slice().reverse();
-
-  const weekColumns = newestFirst.map(compactWeekColumn);
-
-  const columns = [
-    titleColumn(colorMap, { width: 224, minWidth: 184 }),
-    releasedColumn({ width: 112, minWidth: 104 }),
+function compactFinancialColumns() {
+  return [
     {
       title: 'B/E',
       field: 'breakeven',
@@ -213,6 +271,45 @@ export function buildCompactTable(board, colorMap) {
       formatter: roundedRoiCell,
       sorter: 'number',
     },
+  ];
+}
+
+function scoreCell(cell) {
+  const { title, breakdown, scoreTd } = cell.getRow().getData();
+  const figure = pointsCell(cell);
+  if (!breakdown) return figure;
+  return detailTrigger(figure, breakdownMarkup(title, breakdown), {
+    label: `Score ${fmtPoints(scoreTd)}, show the breakdown`,
+  });
+}
+
+// The Ratings are hidden, there only for the sort menu to order by.
+function compactScoreColumns(board) {
+  return [
+    {
+      title: 'Score',
+      field: 'scoreTd',
+      hozAlign: 'right',
+      width: 110,
+      minWidth: 96,
+      formatter: scoreCell,
+      sorter: 'number',
+    },
+    ...ratingColumns(scoredRatings(board)).filter((column) => column.visible).map(hide),
+  ];
+}
+
+export function buildCompactTable(board, colorMap) {
+  const rows = compactRows(board);
+  const weekKeys = collectWeekKeys(board.rows || []);
+  const newestFirst = weekKeys.slice().reverse();
+
+  const weekColumns = newestFirst.map(compactWeekColumn);
+
+  const columns = [
+    titleColumn(colorMap, { width: 224, minWidth: 184 }),
+    releasedColumn({ width: 112, minWidth: 104 }),
+    ...(board.boxOfficeAlone ? compactFinancialColumns() : compactScoreColumns(board)),
     ...weekColumns,
   ];
 
@@ -228,6 +325,7 @@ export function buildCompactTable(board, colorMap) {
   });
 
   guardMovieLinks('movie-table');
+  mountDetails();
 
   return { table, initialSort, sortMap: buildSortMap(weekKeys, initialSort) };
 }

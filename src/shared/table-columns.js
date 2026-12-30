@@ -23,6 +23,7 @@ import {
   colorClass,
   fmt,
   fmtPct,
+  fmtPoints,
   formatDayMonth,
   formatFullDate,
   getWeekdayAbbr,
@@ -102,6 +103,12 @@ export function signedMoneyCell(cell) {
   const value = cell.getValue();
   if (value === null || value === undefined) return DASH;
   return `<span class="${colorClass(value)}">${fmt(value)}</span>`;
+}
+
+export function pointsCell(cell) {
+  const value = cell.getValue();
+  if (value === null || value === undefined) return DASH;
+  return `<span class="${colorClass(value)}">${fmtPoints(value)}</span>`;
 }
 
 export function roiCell(cell) {
@@ -224,9 +231,9 @@ export function makeExpandableGroup(title, childColumns, hiddenFields, tableRef,
 
 // ── Ratings ───────────────────────────────────────────────────────────────
 
-// Six of the seven sources the platform publishes, on one axis. Only
-// Letterboxd is shown by default, because it is the one the league watches;
-// the rest come in behind the group's expander. What each source is called and
+// Six of the seven sources the platform publishes, on one axis. A Campaign that
+// scores a Rating shows that one; every other table shows Letterboxd. The rest
+// come in behind the group's expander. What each source is called and
 // how its score is read are the shared catalogue's answer (`shared/ratings.js`);
 // what this adds is the column over them.
 //
@@ -238,15 +245,20 @@ export function makeExpandableGroup(title, childColumns, hiddenFields, tableRef,
 // The rows are expected to carry `rating_<key>` per source, which is what both
 // pages' row builders write.
 const RATING_COLUMN_SOURCES = RATING_SOURCES
-  .filter((source) => TABLE_RATING_KEYS.includes(source.key))
-  .map((source) => ({
-    ...source,
-    field: `rating_${source.key}`,
-    visible: source.key === 'letterboxd',
-  }));
+  .filter((source) => TABLE_RATING_KEYS.includes(source.key));
 
-export function ratingColumns() {
-  return RATING_COLUMN_SOURCES.map((source, index) => ({
+// The keys in `shownKeys` lead and stay visible; the rest follow, hidden.
+function arrangedSources(shownKeys) {
+  const sources = RATING_COLUMN_SOURCES.map((source) => ({
+    ...source, field: `rating_${source.key}`, visible: shownKeys.includes(source.key),
+  }));
+  return [...sources.filter((s) => s.visible), ...sources.filter((s) => !s.visible)];
+}
+
+const RATINGS_SHOWN = ['letterboxd'];
+
+export function ratingColumns(shownKeys = RATINGS_SHOWN) {
+  return arrangedSources(shownKeys).map((source, index) => ({
     title: source.label,
     field: source.field,
     cssClass: index === 0 ? 'week-sep' : undefined,
@@ -259,7 +271,7 @@ export function ratingColumns() {
     },
     headerTooltip: source.label,
     hozAlign: 'center',
-    minWidth: source.visible ? 120 : 50,
+    minWidth: source.visible ? Math.max(50, 120 / shownKeys.length) : 50,
     visible: source.visible,
     sorter: 'number',
     formatter(cell) {
@@ -277,14 +289,12 @@ export function ratingColumns() {
   }));
 }
 
-// The Ratings group as both tables carry it: Letterboxd in the open and the
-// other five behind the [+] on the group header.
-export function ratingsGroup(tableRef) {
-  const hidden = RATING_COLUMN_SOURCES
-    .filter((source) => !source.visible)
-    .map((source) => source.field);
-
-  return makeExpandableGroup('Ratings', ratingColumns(), hidden, tableRef, false);
+// The Ratings group: the sources in `shownKeys` in the open and the others
+// behind the [+] on the group header.
+export function ratingsGroup(tableRef, shownKeys = RATINGS_SHOWN) {
+  const columns = ratingColumns(shownKeys);
+  const hidden = columns.filter((column) => !column.visible).map((column) => column.field);
+  return makeExpandableGroup('Ratings', columns, hidden, tableRef, false);
 }
 
 // ── Sort orders ───────────────────────────────────────────────────────────
