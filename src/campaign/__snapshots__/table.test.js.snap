@@ -1,0 +1,665 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`a Campaign scoring the box office alone > keeps its compact table 1`] = `
+{
+  "columns": [
+    {
+      "cells": [
+        "<span class="owner-badge" style="background:#654321">CM</span><span class="scorecard-pick-icon"><svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="13" r="9"/><path d="m19.5 9.5 1.8-1.8a2.4 2.4 0 0 0 0-3.4l-1.6-1.6a2.4 2.4 0 0 0-3.4 0l-1.8 1.8"/><path d="m22 2-1.5 1.5"/></svg></span><a class="movie-title-link" href="/movies/?id=tt0427340"><span class="movie-title-text">Masters of the Universe</span></a>",
+        "<span class="owner-badge" style="background:#123456">MH</span><span class="scorecard-pick-icon"><svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></span><a class="movie-title-link" href="/movies/?id=tt4000001"><span class="movie-title-text">A Hit</span></a>",
+      ],
+      "cssClass": "col-movie-title",
+      "field": "title",
+      "frozen": true,
+      "header": "Movie",
+      "minWidth": 184,
+      "title": "Movie",
+      "tooltips": [
+        "Masters of the Universe",
+        "A Hit",
+      ],
+      "width": 224,
+    },
+    {
+      "cells": [
+        "Jun 05 2026",
+        "Jun 05 2026",
+      ],
+      "field": "releaseDate",
+      "header": "Released",
+      "minWidth": 104,
+      "sorter": "string",
+      "title": "Released",
+      "width": 112,
+    },
+    {
+      "cells": [
+        "$200.0m",
+        "$10.0m",
+      ],
+      "field": "breakeven",
+      "header": "B/E",
+      "hozAlign": "right",
+      "minWidth": 76,
+      "sorter": "number",
+      "title": "B/E",
+      "width": 88,
+    },
+    {
+      "cells": [
+        "<span class="text-neg">-$86.2m</span>",
+        "<span class="text-pos">$70.0m</span>",
+      ],
+      "field": "profitTd",
+      "header": "Total Profit",
+      "hozAlign": "right",
+      "minWidth": 96,
+      "sorter": "number",
+      "title": "Total Profit",
+      "width": 110,
+    },
+    {
+      "cells": [
+        "<span class="text-neg">-43%</span>",
+        "<span class="text-pos">+700%</span>",
+      ],
+      "field": "roi",
+      "header": "ROI",
+      "hozAlign": "right",
+      "minWidth": 72,
+      "sorter": "number",
+      "title": "ROI",
+      "width": 84,
+    },
+    {
+      "cells": [
+        "<span class="text-neu">—</span>",
+        "<span class="text-pos">$30.0m</span>",
+      ],
+      "field": "week_2026-W24",
+      "header": [
+        "Gross<br>Week&nbsp;#24",
+      ],
+      "hozAlign": "right",
+      "minWidth": 88,
+      "sorter": "number",
+      "title": "Gross Week #24",
+      "width": 96,
+    },
+    {
+      "cells": [
+        "<span class="text-pos">$22.5m</span>",
+        "<span class="text-pos">$50.0m</span>",
+      ],
+      "field": "week_2026-W23",
+      "header": [
+        "Gross<br>Week&nbsp;#23",
+      ],
+      "hozAlign": "right",
+      "minWidth": 88,
+      "sorter": "number",
+      "title": "Gross Week #23",
+      "width": 96,
+    },
+  ],
+  "initialSort": [
+    {
+      "column": "releaseDate",
+      "dir": "asc",
+    },
+    {
+      "column": "week_2026-W23",
+      "dir": "desc",
+    },
+    {
+      "column": "week_2026-W24",
+      "dir": "desc",
+    },
+  ],
+  "settings": {
+    "autoResize": false,
+    "columnHeaderVertAlign": "bottom",
+    "index": "imdbId",
+    "initialSort": [
+      {
+        "column": "releaseDate",
+        "dir": "asc",
+      },
+      {
+        "column": "week_2026-W23",
+        "dir": "desc",
+      },
+      {
+        "column": "week_2026-W24",
+        "dir": "desc",
+      },
+    ],
+    "layout": "fitDataFill",
+    "pagination": true,
+    "paginationSize": 50,
+    "paginationSizeSelector": [
+      10,
+      25,
+      50,
+      100,
+      true,
+    ],
+    "renderHorizontal": "virtual",
+    "resizableColumns": false,
+    "responsiveLayout": false,
+    "selectableRows": true,
+  },
+  "sortMap": {
+    "default": [
+      {
+        "column": "releaseDate",
+        "dir": "asc",
+      },
+      {
+        "column": "week_2026-W23",
+        "dir": "desc",
+      },
+      {
+        "column": "week_2026-W24",
+        "dir": "desc",
+      },
+    ],
+    "profitTd": [
+      {
+        "column": "profitTd",
+        "dir": "desc",
+      },
+    ],
+    "roi": [
+      {
+        "column": "roi",
+        "dir": "desc",
+      },
+    ],
+    "thisWeek": [
+      {
+        "column": "week_2026-W24",
+        "dir": "desc",
+      },
+    ],
+  },
+}
+`;
+
+exports[`a Campaign scoring the box office alone > keeps its detailed table 1`] = `
+{
+  "columns": [
+    {
+      "cells": [
+        "<span class="owner-badge" style="background:#654321">CM</span><span class="scorecard-pick-icon"><svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="13" r="9"/><path d="m19.5 9.5 1.8-1.8a2.4 2.4 0 0 0 0-3.4l-1.6-1.6a2.4 2.4 0 0 0-3.4 0l-1.8 1.8"/><path d="m22 2-1.5 1.5"/></svg></span><a class="movie-title-link" href="/movies/?id=tt0427340"><span class="movie-title-text">Masters of the Universe</span></a>",
+        "<span class="owner-badge" style="background:#123456">MH</span><span class="scorecard-pick-icon"><svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></span><a class="movie-title-link" href="/movies/?id=tt4000001"><span class="movie-title-text">A Hit</span></a>",
+      ],
+      "cssClass": "col-movie-title",
+      "field": "title",
+      "frozen": true,
+      "header": "Movie",
+      "minWidth": 230,
+      "title": "Movie",
+      "tooltips": [
+        "Masters of the Universe",
+        "A Hit",
+      ],
+    },
+    {
+      "cells": [
+        "Jun 05 2026",
+        "Jun 05 2026",
+      ],
+      "field": "releaseDate",
+      "header": "Released",
+      "minWidth": 110,
+      "sorter": "string",
+      "title": "Released",
+    },
+    {
+      "columns": [
+        {
+          "cells": [
+            "<span class="text-neu">—</span>",
+            "<span class="text-pos">3.6</span>",
+          ],
+          "cssClass": "week-sep",
+          "field": "rating_letterboxd",
+          "header": "<img src="/letterboxd.svg" width="16" height="16" style="vertical-align:middle" alt="Letterboxd">",
+          "headerTooltip": "Letterboxd",
+          "hozAlign": "center",
+          "minWidth": 120,
+          "sorter": "number",
+          "title": "Letterboxd",
+          "tooltips": [
+            false,
+            "1,200 votes",
+          ],
+          "visible": true,
+        },
+        {
+          "cells": [
+            "<span class="text-neu">—</span>",
+            "<span class="text-neu">—</span>",
+          ],
+          "cssClass": undefined,
+          "field": "rating_imdb",
+          "header": "<img src="/imdb.svg" width="16" height="16" style="vertical-align:middle" alt="IMDb">",
+          "headerTooltip": "IMDb",
+          "hozAlign": "center",
+          "minWidth": 50,
+          "sorter": "number",
+          "title": "IMDb",
+          "tooltips": [
+            false,
+            false,
+          ],
+          "visible": false,
+        },
+        {
+          "cells": [
+            "<span class="text-neu">—</span>",
+            "<span class="text-neu">—</span>",
+          ],
+          "cssClass": undefined,
+          "field": "rating_rt_audience",
+          "header": "<span style="font-size:14px;line-height:1">🍿</span>",
+          "headerTooltip": "RT Audience Score",
+          "hozAlign": "center",
+          "minWidth": 50,
+          "sorter": "number",
+          "title": "RT Audience Score",
+          "tooltips": [
+            false,
+            false,
+          ],
+          "visible": false,
+        },
+        {
+          "cells": [
+            "<span class="text-neu">—</span>",
+            "<span class="text-neu">—</span>",
+          ],
+          "cssClass": undefined,
+          "field": "rating_rt_critic",
+          "header": "<img src="/rottentomatoes.svg" width="16" height="16" style="vertical-align:middle" alt="RT Tomatometer">",
+          "headerTooltip": "RT Tomatometer",
+          "hozAlign": "center",
+          "minWidth": 50,
+          "sorter": "number",
+          "title": "RT Tomatometer",
+          "tooltips": [
+            false,
+            false,
+          ],
+          "visible": false,
+        },
+        {
+          "cells": [
+            "<span class="text-neu">—</span>",
+            "<span class="text-neu">—</span>",
+          ],
+          "cssClass": undefined,
+          "field": "rating_tmdb",
+          "header": "<img src="/tmdb.svg" width="16" height="16" style="vertical-align:middle" alt="TMDB">",
+          "headerTooltip": "TMDB",
+          "hozAlign": "center",
+          "minWidth": 50,
+          "sorter": "number",
+          "title": "TMDB",
+          "tooltips": [
+            false,
+            false,
+          ],
+          "visible": false,
+        },
+        {
+          "cells": [
+            "<span class="text-neu">—</span>",
+            "<span class="text-pos">70</span>",
+          ],
+          "cssClass": undefined,
+          "field": "rating_metacritic",
+          "header": "<img src="/metacritic.svg" width="16" height="16" style="vertical-align:middle" alt="Metacritic">",
+          "headerTooltip": "Metacritic",
+          "hozAlign": "center",
+          "minWidth": 50,
+          "sorter": "number",
+          "title": "Metacritic",
+          "tooltips": [
+            false,
+            "40 votes",
+          ],
+          "visible": false,
+        },
+      ],
+      "header": [
+        "Ratings",
+        "+",
+      ],
+      "title": "Ratings",
+    },
+    {
+      "columns": [
+        {
+          "cells": [
+            "$200.0m",
+            "$10.0m",
+          ],
+          "cssClass": "week-sep",
+          "field": "breakeven",
+          "header": "B/E",
+          "headerTooltip": "Breakeven (2 × production budget)",
+          "hozAlign": "right",
+          "minWidth": 80,
+          "sorter": "number",
+          "title": "B/E",
+        },
+        {
+          "cells": [
+            "$113.8m",
+            "$80.0m",
+          ],
+          "field": "grossTd",
+          "header": "Gross TD",
+          "hozAlign": "right",
+          "minWidth": 95,
+          "sorter": "number",
+          "title": "Gross TD",
+        },
+        {
+          "cells": [
+            "<span class="text-neg">-$86.2m</span>",
+            "<span class="text-pos">$70.0m</span>",
+          ],
+          "field": "profitTd",
+          "header": "Profit TD",
+          "hozAlign": "right",
+          "minWidth": 95,
+          "sorter": "number",
+          "title": "Profit TD",
+        },
+        {
+          "cells": [
+            "<span class="text-neg">-43.1%</span>",
+            "<span class="text-pos">+700.0%</span>",
+          ],
+          "field": "roi",
+          "header": "ROI",
+          "headerTooltip": "Return on Investment: (gross − breakeven) / breakeven",
+          "hozAlign": "right",
+          "minWidth": 80,
+          "sorter": "number",
+          "title": "ROI",
+        },
+      ],
+      "header": "Financials",
+      "title": "Financials",
+    },
+    {
+      "columns": [
+        {
+          "columns": [
+            {
+              "columns": [
+                {
+                  "cells": [
+                    "<span class="text-neu">—</span>",
+                    "<span class="text-pos">$30.0m</span>",
+                  ],
+                  "cssClass": "week-sep week-current-total",
+                  "field": "week_2026-W24",
+                  "header": "Total",
+                  "hozAlign": "right",
+                  "minWidth": 102,
+                  "sorter": "number",
+                  "title": "Total",
+                },
+                {
+                  "cells": [
+                    "<span class="text-neu">—</span>",
+                    "<span class="text-pos">$30.0m</span>",
+                  ],
+                  "cssClass": "col-day-column",
+                  "field": "daily_2026-06-08",
+                  "header": "<span class="col-day-label">MON</span><br>08/06",
+                  "hozAlign": "right",
+                  "minWidth": 78,
+                  "sorter": "number",
+                  "title": "08/06",
+                  "visible": true,
+                },
+              ],
+              "header": [
+                "week #24",
+              ],
+              "title": "week #24",
+            },
+          ],
+          "header": [
+            "Jun 8–14",
+            "−",
+          ],
+          "title": "Jun 8–14",
+        },
+        {
+          "columns": [
+            {
+              "columns": [
+                {
+                  "cells": [
+                    "<span class="text-pos">$22.5m</span>",
+                    "<span class="text-pos">$50.0m</span>",
+                  ],
+                  "cssClass": "week-sep",
+                  "field": "week_2026-W23",
+                  "header": "Total",
+                  "hozAlign": "right",
+                  "minWidth": 95,
+                  "sorter": "number",
+                  "title": "Total",
+                },
+                {
+                  "cells": [
+                    "<span class="text-neu">—</span>",
+                    "<span class="text-neu">—</span>",
+                  ],
+                  "cssClass": "col-day-column col-weekend",
+                  "field": "daily_2026-06-07",
+                  "header": "<span class="col-day-label col-weekend-label">SUN</span><br>07/06",
+                  "hozAlign": "right",
+                  "minWidth": 78,
+                  "sorter": "number",
+                  "title": "07/06",
+                  "visible": false,
+                },
+                {
+                  "cells": [
+                    "<span class="text-neu">—</span>",
+                    "<span class="text-neu">—</span>",
+                  ],
+                  "cssClass": "col-day-column col-weekend",
+                  "field": "daily_2026-06-06",
+                  "header": "<span class="col-day-label col-weekend-label">SAT</span><br>06/06",
+                  "hozAlign": "right",
+                  "minWidth": 78,
+                  "sorter": "number",
+                  "title": "06/06",
+                  "visible": false,
+                },
+                {
+                  "cells": [
+                    "<span class="text-pos">$22.5m</span>",
+                    "<span class="text-pos">$50.0m</span>",
+                  ],
+                  "cssClass": "col-day-column",
+                  "field": "daily_2026-06-05",
+                  "header": "<span class="col-day-label">FRI</span><br>05/06",
+                  "hozAlign": "right",
+                  "minWidth": 78,
+                  "sorter": "number",
+                  "title": "05/06",
+                  "visible": false,
+                },
+                {
+                  "cells": [
+                    "<span class="text-neu">—</span>",
+                    "<span class="text-neu">—</span>",
+                  ],
+                  "cssClass": "col-day-column",
+                  "field": "daily_2026-06-04",
+                  "header": "<span class="col-day-label">THU</span><br>04/06",
+                  "hozAlign": "right",
+                  "minWidth": 78,
+                  "sorter": "number",
+                  "title": "04/06",
+                  "visible": false,
+                },
+                {
+                  "cells": [
+                    "<span class="text-neu">—</span>",
+                    "<span class="text-neu">—</span>",
+                  ],
+                  "cssClass": "col-day-column",
+                  "field": "daily_2026-06-03",
+                  "header": "<span class="col-day-label">WED</span><br>03/06",
+                  "hozAlign": "right",
+                  "minWidth": 78,
+                  "sorter": "number",
+                  "title": "03/06",
+                  "visible": false,
+                },
+                {
+                  "cells": [
+                    "<span class="text-neu">—</span>",
+                    "<span class="text-neu">—</span>",
+                  ],
+                  "cssClass": "col-day-column",
+                  "field": "daily_2026-06-02",
+                  "header": "<span class="col-day-label">TUE</span><br>02/06",
+                  "hozAlign": "right",
+                  "minWidth": 78,
+                  "sorter": "number",
+                  "title": "02/06",
+                  "visible": false,
+                },
+                {
+                  "cells": [
+                    "<span class="text-neu">—</span>",
+                    "<span class="text-neu">—</span>",
+                  ],
+                  "cssClass": "col-day-column",
+                  "field": "daily_2026-06-01",
+                  "header": "<span class="col-day-label">MON</span><br>01/06",
+                  "hozAlign": "right",
+                  "minWidth": 78,
+                  "sorter": "number",
+                  "title": "01/06",
+                  "visible": false,
+                },
+              ],
+              "header": [
+                "week #23",
+              ],
+              "title": "week #23",
+            },
+          ],
+          "header": [
+            "Jun 1–7",
+            "+",
+          ],
+          "title": "Jun 1–7",
+        },
+      ],
+      "header": "Weekly Gross",
+      "title": "Weekly Gross",
+    },
+  ],
+  "initialSort": [
+    {
+      "column": "releaseDate",
+      "dir": "asc",
+    },
+    {
+      "column": "week_2026-W23",
+      "dir": "desc",
+    },
+    {
+      "column": "week_2026-W24",
+      "dir": "desc",
+    },
+  ],
+  "settings": {
+    "autoResize": false,
+    "columnHeaderVertAlign": "bottom",
+    "index": "imdbId",
+    "initialSort": [
+      {
+        "column": "releaseDate",
+        "dir": "asc",
+      },
+      {
+        "column": "week_2026-W23",
+        "dir": "desc",
+      },
+      {
+        "column": "week_2026-W24",
+        "dir": "desc",
+      },
+    ],
+    "layout": "fitDataFill",
+    "pagination": true,
+    "paginationSize": 50,
+    "paginationSizeSelector": [
+      10,
+      25,
+      50,
+      100,
+      true,
+    ],
+    "renderHorizontal": "virtual",
+    "resizableColumns": false,
+    "responsiveLayout": false,
+    "selectableRows": true,
+  },
+  "sortMap": {
+    "default": [
+      {
+        "column": "releaseDate",
+        "dir": "asc",
+      },
+      {
+        "column": "week_2026-W23",
+        "dir": "desc",
+      },
+      {
+        "column": "week_2026-W24",
+        "dir": "desc",
+      },
+    ],
+    "profitTd": [
+      {
+        "column": "profitTd",
+        "dir": "desc",
+      },
+    ],
+    "roi": [
+      {
+        "column": "roi",
+        "dir": "desc",
+      },
+    ],
+    "thisWeek": [
+      {
+        "column": "week_2026-W24",
+        "dir": "desc",
+      },
+    ],
+  },
+}
+`;
+
+exports[`a Campaign scoring the box office alone > keeps its sort menu 1`] = `
+"<ul class="dropdown-menu" id="sort-menu"><li><button class="dropdown-item" type="button" data-sort="default">Default (wkly gross)</button></li><li><hr class="dropdown-divider"></li><li><button class="dropdown-item" type="button" data-sort="release_asc">Released &uarr; (oldest)</button></li><li><button class="dropdown-item" type="button" data-sort="release_desc">Released &darr; (newest)</button></li><li><button class="dropdown-item" type="button" data-sort="profit_desc">Profit &darr; (highest)</button></li><li><button class="dropdown-item" type="button" data-sort="profit_asc">Profit &uarr; (lowest)</button></li><li><button class="dropdown-item" type="button" data-sort="roi_desc">ROI &darr; (highest)</button></li><li><button class="dropdown-item" type="button" data-sort="roi_asc">ROI &uarr; (lowest)</button></li><li><button class="dropdown-item" type="button" data-sort="week_desc">This week &darr; (highest)</button></li><li><button class="dropdown-item" type="button" data-sort="week_asc">This week &uarr; (lowest)</button></li><li><button class="dropdown-item" type="button" data-sort="lb_desc">Letterboxd &darr; (highest)</button></li><li><button class="dropdown-item" type="button" data-sort="lb_asc">Letterboxd &uarr; (lowest)</button></li>
+        "
+`;
