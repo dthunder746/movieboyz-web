@@ -54,12 +54,24 @@ export function valueOrNull(series, key) {
   return value === undefined ? null : value;
 }
 
+const weekNumber = (key) => parseInt(key.split('-W')[1], 10);
+
 // The sparkline's bars: the weeks this Movie itself reported, oldest first,
 // each labelled by its ISO week number.
 export function weeksFromWeekly(weeklyGross) {
   const series = weeklyGross || {};
   return Object.keys(series).sort().map((key) => ({
-    num: parseInt(key.split('-W')[1], 10),
+    num: weekNumber(key),
     gross: series[key] ?? 0,
   }));
+}
+
+// The weeks a Movie's Score moved in, oldest first, each with the Score it had
+// reached by the end of the week.
+export function weeksFromScore(weeklyScore) {
+  let total = 0;
+  return Object.keys(weeklyScore).sort().map((key) => {
+    total += weeklyScore[key];
+    return { num: weekNumber(key), score: weeklyScore[key], total };
+  });
 }

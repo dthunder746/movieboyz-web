@@ -5,7 +5,7 @@
 
 import { escapeHtml } from './format.js';
 
-const TRIGGER = '[data-detail]';
+export const DETAIL_TRIGGER = '[data-detail]';
 
 // `inner` and `content` are markup, already escaped where they need it.
 export function detailTrigger(inner, content, { label, className = '' }) {
@@ -39,7 +39,7 @@ function open(trigger) {
   current = { trigger, popover };
 }
 
-const triggerOf = (event) => event.target.closest?.(TRIGGER) ?? null;
+const triggerOf = (event) => event.target.closest?.(DETAIL_TRIGGER) ?? null;
 
 // Safe to call again: a page mounts once.
 export function mountDetails() {

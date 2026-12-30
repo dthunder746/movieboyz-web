@@ -1,5 +1,9 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
+import contract4 from '../shared/testing/fixtures/contract-4.json';
+import everyPart from '../shared/testing/fixtures/contract-4-every-part.json';
+
+import { buildBoard } from './board.js';
 import { buildCards } from './cards.js';
 
 // The grid is faked the way the shared card view's own test fakes it: the
@@ -67,10 +71,106 @@ describe('the Campaign card', () => {
   it('draws the ROI bar where the box office is all that scores', () => {
     expect(draw()).toContain('class="roi-meter"');
   });
+});
 
-  it('draws no bar where the Campaign scores more than the box office', () => {
-    const html = draw({ ...BOARD, boxOfficeAlone: false });
-    expect(html).not.toContain('roi-meter');
-    expect(html).toContain('roi-chip');
+describe('a Campaign scoring the box office alone', () => {
+  const [bomb, hit] = contract4.movies;
+  const measured = {
+    [hit.imdb_id]: {
+      gross_td: 80_000_000,
+      weekly_gross: { '2026-W23': 50_000_000, '2026-W24': 30_000_000, '2026-W25': -1_000_000 },
+      ratings: { letterboxd: { score: 72, votes: 1200 }, metacritic: { score: 70, votes: 40 } },
+      awards: [{
+        body: 'oscars', category: 'Best Picture', nominee: 'A Hit', tier: 'top',
+        nominated_on: '2026-07-01', won_on: '2026-07-20',
+      }],
+    },
+    [bomb.imdb_id]: { gross_td: 22_500_000, weekly_gross: { '2026-W25': 22_500_000 } },
+  };
+  const campaign = {
+    ...contract4,
+    movies: [...contract4.movies, {
+      ...hit, imdb_id: 'tt4000009', title: 'Not Out', user_id: null, pick_type: null,
+      score: {}, score_parts: {}, score_td: null, profit_td: null,
+    }],
+  };
+  const board = buildBoard(campaign, [{
+    release_year: 2026,
+    latest_date: '2026-08-06',
+    movies: Object.entries(measured).map(([imdb_id, facts]) => ({ imdb_id, ...facts })),
+  }]);
+
+  it('keeps its cards', () => {
+    expect(board.boxOfficeAlone).toBe(true);
+    expect(draw(board).replace(/></g, '>\n<')).toMatchSnapshot();
+  });
+});
+
+describe('a Campaign scoring more than the box office', () => {
+  const [, hit] = everyPart.movies;
+  const facts = {
+    imdb_id: hit.imdb_id,
+    gross_td: 80_000_000,
+    weekly_gross: { '2026-W23': 50_000_000, '2026-W24': 30_000_000 },
+    ratings: {
+      letterboxd: { score: 72 }, metacritic: { score: 70 }, rt_critic: { score: 91 },
+    },
+    awards: [{
+      body: 'oscars', category: 'Best Picture', nominee: 'A Hit', tier: 'top',
+      nominated_on: '2026-07-01', won_on: '2026-07-20',
+    }],
+  };
+  function card(rules = {}, movie = {}) {
+    const campaign = {
+      ...everyPart,
+      ruleset: { ...everyPart.ruleset, ...rules },
+      movies: [{ ...hit, ...movie }],
+    };
+    return draw(buildBoard(campaign, [{ latest_date: '2026-08-06', movies: [facts] }]));
+  }
+
+  it('leads with Score, which opens its breakdown', () => {
+    const [, trigger] = /<button([^>]*score-trigger[^>]*>.*?)<\/button>/.exec(card());
+    expect(trigger).toContain('100.0m');
+    expect(trigger).not.toContain('>$');
+    expect(trigger).toContain('data-detail=');
+    expect(trigger).toContain('Diminishing returns');
+  });
+
+  it('has no bar, ROI, B/E or Letterboxd', () => {
+    const html = card();
+    for (const gone of ['roi-', 'B/E', 'Letterboxd']) expect(html).not.toContain(gone);
+    expect(html).toContain('Marcus  ·  Opened Jun 05 2026</div>');
+  });
+
+  it('shows the Ratings that are scored, and none where none are', () => {
+    const chips = (html) => [...html.matchAll(/rating-chip[^>]*><img[^>]*alt="([^"]*)"[^>]*>([^<]*)/g)]
+      .map(([, name, score]) => [name, score]);
+    expect(chips(card())).toEqual([['Metacritic', '70']]);
+    expect(chips(card({ rotten_tomatoes: { on: true, baseline: 60 } })))
+      .toEqual([['Rotten Tomatoes', '91%'], ['Metacritic', '70']]);
+    expect(chips(card({ metacritic: { on: false } }))).toEqual([]);
+  });
+
+  it('marks its Oscars on the name, with the trophy outside the link', () => {
+    expect(card()).toMatch(
+      /<span class="movie-title-text oscar-won">A Hit<\/span><\/a><button[^>]*oscar-trophy/,
+    );
+    expect(card({ oscars: { on: false } })).not.toContain('oscar');
+  });
+
+  it('counts its weeks in Score and gives its Score rank', () => {
+    const html = card();
+    expect(html).toContain('Weekly score');
+    expect(html).toContain('Score rank <strong>#1</strong> of 1');
+    expect(html).toContain('<th>Total</th>');
+    expect(html).not.toContain('gross');
+  });
+
+  it('dashes a Movie that has not opened, with nothing to open', () => {
+    const html = card({}, { score: {}, score_parts: {}, score_td: null, profit_td: null });
+    expect(html).toContain('<span class="hero-profit text-neu">—</span>');
+    expect(html).not.toContain('score-trigger');
+    expect(html).toContain('No weekly data yet');
   });
 });

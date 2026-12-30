@@ -10,8 +10,10 @@
 //
 //   imdbId    — the Movie's id, and the card's `data-imdb-id`
 //   weeks     — oldest first, each `{ num, gross }`: `num` is the ISO week
-//               number the axis labels, `gross` what the Movie took that week
-//   thisWeek  — what it has taken in the current week, or null
+//               number the axis labels, `gross` what the Movie took that week.
+//               The Score chart and table read `{ num, score, total }`
+//   thisWeek  — what it has taken in the current week, or its Score that week
+//               on the Score cards, or null
 //
 // Ticket 41 (#162) makes the Movies page's rows carry the same names.
 //
@@ -28,7 +30,10 @@
 // `.movie-card-plot-btn` (render it with `plotButton()`). A `cardMarkup` that
 // leaves any of those out loses the gesture that depends on it.
 
-import { colorClass, escapeHtml, fmt } from './format.js';
+import { DETAIL_TRIGGER } from './details.js';
+import {
+  colorClass, escapeHtml, fmt, fmtPoints, signed,
+} from './format.js';
 import { MOVIE_LINK_CLASS, movieUrl } from './location.js';
 
 const PLOT_ICON = '<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 17 9 11 13 15 21 7"/><polyline points="14 7 21 7 21 14"/></svg>';
@@ -80,51 +85,33 @@ export function weekDeltas(weeks) {
   });
 }
 
-// Bars for gross by week, oldest to newest, with the latest one at full
-// opacity. Below them an axis labelling a few of the weeks by number.
+// The caption, the chart and its week axis. `shapes(barWidth, gap)` draws inside
+// the chart, and null leaves the caption alone. `solo` names the figure then.
 //
 // The caption reports the *current* week specifically rather than the last bar,
 // which are different things for most Movies: a Movie that finished its run
 // months ago still has bars, but nothing this week.
-export function weeklyModule(weeks, color, thisWeek) {
-  if (!weeks || weeks.length < 1) return '';
-
-  const values = weeks.map((week) => week.gross || 0);
-  const max = Math.max(...values);
-  const thisWeekText = thisWeek !== null && thisWeek !== undefined ? fmt(thisWeek) : null;
-
-  // One week is not a shape, and a run of empty weeks has nothing to draw. In
-  // that case the caption stands alone, and only when there is a figure to put
-  // in it.
-  if (values.length < 2 || max <= 0) {
+function sparkModule(weeks, { label, solo, thisWeekText, shapes }) {
+  if (!shapes) {
     if (thisWeekText === null) return '';
     return '<div class="spark-caption spark-caption-solo">'
-      + '<span class="spark-cap-val"><span class="spark-cap-wk">Gross this week</span>'
+      + `<span class="spark-cap-val"><span class="spark-cap-wk">${solo}</span>`
       + `${thisWeekText}</span></div>`;
   }
 
-  const gap = values.length > 24 ? 1 : 2;
-  const barWidth = (SPARK_WIDTH - gap * (values.length - 1)) / values.length;
-
-  const bars = values.map((value, index) => {
-    const height = Math.max(MIN_BAR_HEIGHT, (value / max) * SPARK_HEIGHT);
-    const x = index * (barWidth + gap);
-    const isLatest = index === values.length - 1;
-    return `<rect x="${x.toFixed(1)}" y="${(SPARK_HEIGHT - height).toFixed(1)}"`
-      + ` width="${barWidth.toFixed(1)}" height="${height.toFixed(1)}"`
-      + ` rx="0.6" fill="${color}" opacity="${isLatest ? 1 : 0.5}"/>`;
-  }).join('');
+  const gap = weeks.length > 24 ? 1 : 2;
+  const barWidth = (SPARK_WIDTH - gap * (weeks.length - 1)) / weeks.length;
 
   const svg = `<svg class="spark" viewBox="0 0 ${SPARK_WIDTH} ${SPARK_HEIGHT}"`
-    + ` preserveAspectRatio="none" aria-hidden="true">${bars}</svg>`;
+    + ` preserveAspectRatio="none" aria-hidden="true">${shapes(barWidth, gap)}</svg>`;
 
   const captionValue = thisWeekText !== null
     ? `<span class="spark-cap-val"><span class="spark-cap-wk">This week</span>${thisWeekText}</span>`
     : '';
-  const caption = '<div class="spark-caption"><span class="spark-cap-label">Weekly gross</span>'
+  const caption = `<div class="spark-caption"><span class="spark-cap-label">${label}</span>`
     + `${captionValue}</div>`;
 
-  const axis = weekAxisIndexes(values.length).map((index) => {
+  const axis = weekAxisIndexes(weeks.length).map((index) => {
     const centre = ((index * (barWidth + gap) + barWidth / 2) / SPARK_WIDTH) * 100;
     return `<span style="left:${centre.toFixed(1)}%">W${weeks[index].num}</span>`;
   }).join('');
@@ -132,13 +119,87 @@ export function weeklyModule(weeks, color, thisWeek) {
   return `${caption}${svg}<div class="spark-weeks">${axis}</div>`;
 }
 
+function sparkBar({ x, y, width, height, color, isLatest }) {
+  return `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}"`
+    + ` width="${width.toFixed(1)}" height="${height.toFixed(1)}"`
+    + ` rx="0.6" fill="${color}" opacity="${isLatest ? 1 : 0.5}"/>`;
+}
+
+// Bars for gross by week, oldest to newest, with the latest one at full
+// opacity. Below them an axis labelling a few of the weeks by number.
+export function weeklyModule(weeks, color, thisWeek) {
+  if (!weeks || weeks.length < 1) return '';
+
+  const values = weeks.map((week) => week.gross || 0);
+  const max = Math.max(...values);
+
+  const bars = (barWidth, gap) => values.map((value, index) => {
+    const height = Math.max(MIN_BAR_HEIGHT, (value / max) * SPARK_HEIGHT);
+    return sparkBar({
+      x: index * (barWidth + gap),
+      y: SPARK_HEIGHT - height,
+      width: barWidth,
+      height,
+      color,
+      isLatest: index === values.length - 1,
+    });
+  }).join('');
+
+  return sparkModule(weeks, {
+    label: 'Weekly gross',
+    solo: 'Gross this week',
+    thisWeekText: thisWeek !== null && thisWeek !== undefined ? fmt(thisWeek) : null,
+    // One week is not a shape, and a run of empty weeks has nothing to draw.
+    shapes: values.length < 2 || max <= 0 ? null : bars,
+  });
+}
+
+// Bars for Score by week, up from a zero line for a gain and down for a loss.
+export function weeklyScoreModule(weeks, color, thisWeek) {
+  const top = Math.max(0, ...weeks.map((week) => week.score));
+  const bottom = Math.min(0, ...weeks.map((week) => week.score));
+  const span = top - bottom;
+
+  const bars = (barWidth, gap) => {
+    // Each side in use has room for the smallest bar.
+    const zero = Math.min(
+      Math.max((top / span) * SPARK_HEIGHT, top > 0 ? MIN_BAR_HEIGHT : 0),
+      bottom < 0 ? SPARK_HEIGHT - MIN_BAR_HEIGHT : SPARK_HEIGHT,
+    );
+    const drawn = weeks.map(({ score }, index) => {
+      const room = score > 0 ? zero : SPARK_HEIGHT - zero;
+      const size = Math.min((Math.abs(score) / span) * SPARK_HEIGHT, room);
+      const height = score === 0 ? 0 : Math.max(MIN_BAR_HEIGHT, size);
+      return sparkBar({
+        x: index * (barWidth + gap),
+        y: score > 0 ? zero - height : zero,
+        width: barWidth,
+        height,
+        color,
+        isLatest: index === weeks.length - 1,
+      });
+    });
+    return `${drawn.join('')}<line class="spark-zero" x1="0" x2="${SPARK_WIDTH}"`
+      + ` y1="${zero.toFixed(1)}" y2="${zero.toFixed(1)}"/>`;
+  };
+
+  return sparkModule(weeks, {
+    label: 'Weekly score',
+    solo: 'Score this week',
+    thisWeekText: thisWeek === null ? null : signed(thisWeek, fmtPoints(thisWeek)),
+    shapes: span === 0 ? null : bars,
+  });
+}
+
 // ── The expanded area ─────────────────────────────────────────────────────
+
+const NO_WEEKS = '<div class="extra-empty">No weekly data yet</div>';
 
 // Week by week, newest first, each against the week before it. Read the other
 // way round the deltas would compare a week to its successor, which is not a
 // change anybody experienced.
 export function weekTable(weeks) {
-  if (!weeks.length) return '<div class="extra-empty">No weekly data yet</div>';
+  if (!weeks.length) return NO_WEEKS;
 
   const body = weekDeltas(weeks).map((week) => {
     const delta = week.deltaPct === null
@@ -150,6 +211,22 @@ export function weekTable(weeks) {
 
   return '<table class="week-table">'
     + '<thead><tr><th>Week</th><th>Gross</th><th>Δ%</th></tr></thead>'
+    + `<tbody>${body}</tbody>`
+    + '</table>';
+}
+
+// Each week's Score and the total it brought the Movie to, newest first.
+export function scoreWeekTable(weeks) {
+  if (!weeks.length) return NO_WEEKS;
+
+  const body = weeks.map(({ num, score, total }) => (
+    `<tr><td>#${num}</td>`
+    + `<td class="${colorClass(score)}">${signed(score, fmtPoints(score))}</td>`
+    + `<td>${fmtPoints(total)}</td></tr>`
+  )).reverse().join('');
+
+  return '<table class="week-table">'
+    + '<thead><tr><th>Week</th><th>Score</th><th>Total</th></tr></thead>'
     + `<tbody>${body}</tbody>`
     + '</table>';
 }
@@ -289,10 +366,12 @@ export function buildCards({
   // otherwise swallow the tap entirely. A stationary press held past
   // LONG_PRESS_MS plots the Movie instead.
   container.addEventListener('pointerdown', (event) => {
-    // The plot button and the Movie link are their own controls. Neither one
-    // starts a press, so neither expands the card or plots it by being used.
+    // The plot button, the Movie link and anything with details of its own are
+    // their own controls. None starts a press, so none expands the card or plots
+    // it by being used.
     if (!event.isPrimary
       || event.target.closest('.movie-card-plot-btn')
+      || event.target.closest(DETAIL_TRIGGER)
       || event.target.closest(`.${MOVIE_LINK_CLASS}`)) {
       press = null;
       return;
@@ -361,6 +440,8 @@ export function buildCards({
     // A right-click on the link is the reader asking for the browser's own
     // menu, which is where "open in new tab" lives.
     if (event.target.closest(`.${MOVIE_LINK_CLASS}`)) return;
+    // Holding a finger on a figure with details sends this too.
+    if (event.target.closest(DETAIL_TRIGGER)) return;
     const card = event.target.closest('.movie-card');
     if (!card) return;
     event.preventDefault();

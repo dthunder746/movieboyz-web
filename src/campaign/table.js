@@ -8,8 +8,8 @@
 // glyph, and the financials.
 // Tabulator itself is a CDN global.
 
-import { detailTrigger, mountDetails } from '../shared/details.js';
-import { escapeHtml, fmtPoints } from '../shared/format.js';
+import { mountDetails } from '../shared/details.js';
+import { escapeHtml } from '../shared/format.js';
 import { MOVIE_LINK_CLASS, guardMovieLinks, movieUrl } from '../shared/location.js';
 import {
   BASE_TABLE_OPTIONS,
@@ -35,7 +35,7 @@ import {
 import { pickOrSeasonIcon, userBadge } from '../shared/icons.js';
 import { oscarNameClass, oscarTrophy } from '../shared/oscar-marker.js';
 import { RATING_SOURCES } from '../shared/ratings.js';
-import { breakdownMarkup } from '../shared/score-breakdown.js';
+import { scoreTrigger } from '../shared/score-breakdown.js';
 import {
   collectDailyDates,
   collectWeekKeys,
@@ -301,15 +301,7 @@ function compactFinancialColumns() {
   ];
 }
 
-function scoreCell(cell) {
-  const { title, breakdown, scoreTd } = cell.getRow().getData();
-  const figure = pointsCell(cell);
-  if (!breakdown) return figure;
-  return detailTrigger(figure, breakdownMarkup(title, breakdown), {
-    label: `Score ${fmtPoints(scoreTd)}, show the breakdown`,
-    className: 'score-trigger',
-  });
-}
+const scoreCell = (cell) => scoreTrigger(pointsCell(cell), cell.getRow().getData());
 
 // The Ratings are hidden, there only for the sort menu to order by.
 function compactScoreColumns(board) {

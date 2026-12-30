@@ -1,7 +1,8 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import {
-  buildCards, movieTitleLink, weekAxisIndexes, weekDeltas, weekTable, weeklyModule,
+  buildCards, movieTitleLink, scoreWeekTable, weekAxisIndexes, weekDeltas, weekTable,
+  weeklyModule, weeklyScoreModule,
 } from './cards.js';
 
 afterEach(() => {
@@ -89,6 +90,87 @@ describe('weeklyModule', () => {
     expect(solo).not.toContain('<svg');
 
     expect(weeklyModule([{ num: 10, gross: 0 }], '#ff0000', null)).toBe('');
+  });
+});
+
+describe('weeklyScoreModule', () => {
+  const weeks = [
+    { num: 23, score: -200e6, total: -200e6 },
+    { num: 24, score: 100e6, total: -100e6 },
+    { num: 25, score: 0, total: -100e6 },
+  ];
+  const number = (tag, name) => Number(new RegExp(` ${name}="([^"]+)"`).exec(tag)[1]);
+  const read = (given) => {
+    const html = weeklyScoreModule(given, '#ff0000', -200e6);
+    return {
+      html,
+      zero: number(html.match(/<line [^>]*>/)[0], 'y1'),
+      bars: html.match(/<rect [^>]*>/g).map((bar) => ({
+        top: number(bar, 'y'), bottom: number(bar, 'y') + number(bar, 'height'),
+      })),
+    };
+  };
+
+  it('draws a gain up from the zero line and a loss down from it', () => {
+    const { zero, bars: [loss, gain] } = read(weeks);
+    expect(zero).toBeCloseTo(10);
+    expect(loss.top).toBeCloseTo(zero);
+    expect(loss.bottom).toBeCloseTo(30);
+    expect(gain.bottom).toBeCloseTo(zero);
+    expect(gain.top).toBeCloseTo(0);
+  });
+
+  it('keeps every bar inside the chart, whichever side of zero the weeks fall', () => {
+    const signs = [weeks, weeks.map((week) => ({ ...week, score: Math.abs(week.score) })),
+      weeks.map((week) => ({ ...week, score: -Math.abs(week.score) })),
+      [{ num: 23, score: -900e6 }, { num: 24, score: 1e6 }],
+      [{ num: 23, score: 900e6 }, { num: 24, score: -1e6 }]];
+    for (const given of signs) {
+      const { zero, bars } = read(given);
+      expect(zero).toBeGreaterThanOrEqual(0);
+      expect(zero).toBeLessThanOrEqual(30);
+      for (const { top, bottom } of bars) {
+        expect(top).toBeGreaterThanOrEqual(0);
+        expect(bottom).toBeLessThanOrEqual(30);
+      }
+    }
+  });
+
+  it('gives this week’s Score in points', () => {
+    const { html } = read(weeks);
+    expect(html).toContain('Weekly score');
+    expect(html).toContain('This week</span>-200.0m');
+    expect(html).not.toContain('$');
+  });
+
+  it('draws a single week, whether or not it is this week', () => {
+    const { zero, bars } = read(weeks.slice(0, 1));
+    expect(bars).toHaveLength(1);
+    expect(bars[0].top).toBeCloseTo(zero);
+    expect(bars[0].bottom).toBeCloseTo(30);
+
+    const past = weeklyScoreModule(weeks.slice(0, 1), '#ff0000', null);
+    expect(past).toContain('<rect');
+    expect(past).not.toContain('This week');
+  });
+
+  it('is nothing for a Movie with no weeks', () => {
+    expect(weeklyScoreModule([], '#ff0000', null)).toBe('');
+  });
+});
+
+describe('scoreWeekTable', () => {
+  it('lists each week’s Score and the running total, newest first', () => {
+    const html = scoreWeekTable([
+      { num: 23, score: -200e6, total: -200e6 }, { num: 24, score: 250e6, total: 50e6 },
+    ]);
+    const rows = [...html.matchAll(/<tr>(<td.*?)<\/tr>/g)]
+      .map((row) => [...row[1].matchAll(/<td[^>]*>([^<]*)/g)].map((cell) => cell[1]));
+    expect(rows).toEqual([['#24', '+250.0m', '50.0m'], ['#23', '-200.0m', '-200.0m']]);
+  });
+
+  it('says so when a Movie has no Score yet', () => {
+    expect(scoreWeekTable([])).toContain('No weekly data yet');
   });
 });
 
@@ -191,7 +273,11 @@ describe('buildCards', () => {
       rows,
       compare: () => (a, b) => a.imdbId.localeCompare(b.imdbId),
       cardMarkup,
-      selection: { has: (id) => selected.has(id), toArray: () => [...selected] },
+      selection: {
+        has: (id) => selected.has(id),
+        toArray: () => [...selected],
+        toggle: (id) => (selected.has(id) ? selected.delete(id) : selected.add(id)),
+      },
       visibleIds,
       pageSize,
     });
@@ -348,6 +434,49 @@ describe('buildCards', () => {
 
       expect(grid.repainted.map(([id]) => id)).toEqual(['tt000', 'tt001', 'tt002']);
       expect(grid.repainted.every(([, , on]) => on === false)).toBe(true);
+    });
+  });
+
+  describe('a press on a card', () => {
+    // A press on something inside the card, which is `inside` by selector.
+    function press(inside, { holdFor = 0, type = 'pointerup' } = {}) {
+      vi.useFakeTimers();
+      const { grid, selected } = harness(ROWS);
+      const toggled = vi.fn();
+      const card = {
+        dataset: { imdbId: 'tt1' },
+        querySelector: () => ({ classList: { toggle: toggled } }),
+      };
+      const event = {
+        isPrimary: true,
+        clientX: 0,
+        clientY: 0,
+        preventDefault: vi.fn(),
+        target: {
+          closest: (selector) => {
+            if (selector === '.movie-card') return card;
+            return selector === inside ? {} : null;
+          },
+        },
+      };
+      if (type === 'pointerup') grid.listeners.get('pointerdown')(event);
+      vi.advanceTimersByTime(holdFor);
+      grid.listeners.get(type)(event);
+      vi.useRealTimers();
+      return { opened: toggled.mock.calls.length > 0, plotted: selected.has('tt1') };
+    }
+
+    it('opens it on a tap and plots it on a hold or a right-click', () => {
+      expect(press(null)).toEqual({ opened: true, plotted: false });
+      expect(press(null, { holdFor: 600 })).toEqual({ opened: false, plotted: true });
+      expect(press(null, { type: 'contextmenu' })).toEqual({ opened: false, plotted: true });
+    });
+
+    it('does neither on something with details of its own', () => {
+      const none = { opened: false, plotted: false };
+      expect(press('[data-detail]')).toEqual(none);
+      expect(press('[data-detail]', { holdFor: 600 })).toEqual(none);
+      expect(press('[data-detail]', { type: 'contextmenu' })).toEqual(none);
     });
   });
 });
