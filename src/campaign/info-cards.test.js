@@ -1,6 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import contract4 from '../shared/testing/fixtures/contract-4.json';
+import everyPart from '../shared/testing/fixtures/contract-4-every-part.json';
 
 import { buildBoard } from './board.js';
 import { buildHighlights } from './highlights.js';
@@ -41,14 +42,15 @@ function movie(imdbId, title) {
     releasedDigital: '2026-03-01',
     digitalWindowDays: 50,
     profitTd: 200,
+    scoreTd: 200,
     roi: 50,
   };
 }
 
 const HIGHLIGHTS = {
   upcoming: [movie('tt1', 'Upcoming One')],
-  profitable: [movie('tt2', 'Profitable One')],
-  worst: [movie('tt3', 'Worst One')],
+  highest: [movie('tt2', 'Profitable One')],
+  lowest: [movie('tt3', 'Worst One')],
   streaming: {
     all: [movie('tt4', 'Streaming One')],
     upcomingDigital: [movie('tt4', 'Streaming One')],
@@ -62,7 +64,7 @@ describe('the info tabs', () => {
   // Every tab writes its Movie cell through the one helper, so linking there
   // links all six at once (#188).
   it('links the film name in every tab', () => {
-    buildInfoCards(HIGHLIGHTS, { u1: '#123456' });
+    buildInfoCards(HIGHLIGHTS, { u1: '#123456' }, { boxOfficeAlone: true });
     for (const [id, title] of [
       ['tt1', 'Upcoming One'], ['tt2', 'Profitable One'], ['tt3', 'Worst One'],
       ['tt4', 'Streaming One'], ['tt5', 'Daily One'], ['tt6', 'Weekly One'],
@@ -89,5 +91,52 @@ describe('a Campaign scoring the box office alone', () => {
     buildInfoCards(buildHighlights(board), { chris: '#123456', marcus: '#654321' }, board);
     expect(board.boxOfficeAlone).toBe(true);
     expect(card.innerHTML.replace(/></g, '>\n<')).toMatchSnapshot();
+  });
+});
+
+describe('a Campaign scoring more than the box office', () => {
+  const [, hit] = everyPart.movies;
+
+  // The hit made money and has a negative Score.
+  function tabs() {
+    const panned = {
+      ...hit,
+      score: { '2026-06-05': -30_000_000 },
+      score_parts: {
+        box_office: { '2026-06-05': 70_000_000 },
+        metacritic: { '2026-06-05': -100_000_000 },
+      },
+      score_td: -30_000_000,
+    };
+    const loved = { ...hit, imdb_id: 'tt4000002', title: 'Loved' };
+    const level = { ...hit, imdb_id: 'tt4000003', title: 'Level', score: { '2026-06-05': 0 }, score_td: 0 };
+    const board = buildBoard({ ...everyPart, movies: [panned, loved, level] }, []);
+    buildInfoCards(buildHighlights(board), { marcus: '#654321' }, board);
+    const pane = (id) => card.innerHTML.split('<div class="info-tab-pane').slice(1)
+      .find((html) => html.includes(`data-tab="${id}"`));
+    return { highest: pane('profitable'), lowest: pane('worst') };
+  }
+
+  const headings = (html) => [...html.matchAll(/<th(?: [^>]*)?>([^<]*)</g)].map(([, text]) => text);
+  const titles = (html) => [...html.matchAll(/movie-title-link[^>]*>([^<]*)</g)].map(([, text]) => text);
+
+  it('names the tabs for Score', () => {
+    tabs();
+    expect(card.innerHTML).toContain('>Highest Scores</button>');
+    expect(card.innerHTML).toContain('>Lowest Scores</button>');
+    expect(card.innerHTML).not.toContain('Profitable');
+  });
+
+  it('splits the Movies by Score, whatever they made', () => {
+    const { highest, lowest } = tabs();
+    expect(titles(highest)).toEqual(['Loved']);
+    expect(titles(lowest)).toEqual(['A Hit']);
+  });
+
+  it('shows Movie and Score, with the breakdown on the Score', () => {
+    const { highest, lowest } = tabs();
+    expect(headings(highest)).toEqual(['Movie', 'Score']);
+    expect(highest).toMatch(/<button[^>]*score-trigger[^>]*data-detail=[^>]*><span class="text-pos">100\.0m</);
+    expect(lowest).toMatch(/<button[^>]*score-trigger[^>]*data-detail=[^>]*><span class="text-neg">-30\.0m</);
   });
 });

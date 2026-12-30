@@ -83,11 +83,11 @@ describe('a Campaign on contract 4 scoring every part', () => {
     expect(everyPart.users.map((user) => user.total)).toContain(-126_224_060);
   });
 
-  it('draws a Movie’s box office part, the figure its Profit column carries', () => {
+  it('draws a Movie’s Score, the figure its Score column carries', () => {
     const { series: [line] } = buildProfitSeries(everyPart, [], [HIT]);
 
-    expect(line.points.at(-1).y).toBe(70);
-    expect(buildBoard(everyPart, []).byId.get(HIT).profitTd).toBe(70 * MILLION);
+    expect(line.points.at(-1).y).toBe(100);
+    expect(buildBoard(everyPart, []).byId.get(HIT).scoreTd).toBe(100 * MILLION);
   });
 
   it('draws a Movie’s Score where the box office is switched off', () => {

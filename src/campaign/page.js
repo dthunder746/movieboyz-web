@@ -89,7 +89,9 @@ function init({ campaign, slices }) {
   });
 
   const filters = createFilterState({ onChange: (snapshot) => rerenderForFilters(snapshot) });
-  const toolbar = createToolbar({ filters, users, colorMap });
+  const toolbar = createToolbar({
+    filters, users, colorMap, boxOfficeAlone: board.boxOfficeAlone,
+  });
 
   // ── Chart ───────────────────────────────────────────────────────────────
 
@@ -328,7 +330,7 @@ function init({ campaign, slices }) {
   // ── First render ────────────────────────────────────────────────────────
 
   buildScorecards(standings, colorMap, board);
-  buildInfoCards(highlights, colorMap);
+  buildInfoCards(highlights, colorMap, board);
   rebuildChart([], []);
   renderTable(renderedMode);
   toolbar.refresh();

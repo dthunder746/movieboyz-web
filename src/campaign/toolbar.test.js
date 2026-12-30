@@ -35,10 +35,11 @@ function resultFilter(boxOfficeAlone) {
     const buttons = [...row.matchAll(/<button[^>]*data-([\w-]+)="(\w+)"[^>]*>([^<]*)</g)];
     if (press !== undefined) {
       const [, attribute, value] = buttons[press];
+      const key = attribute.replace(/-(\w)/g, (_, letter) => letter.toUpperCase());
       panel.fire('click', {
         target: {
           closest: (selector) => (
-            selector === `[data-${attribute}]` ? { dataset: { [attribute]: value } } : null
+            selector === `[data-${attribute}]` ? { dataset: { [key]: value } } : null
           ),
         },
       });
@@ -59,6 +60,14 @@ describe('the filter on what a Movie has made', () => {
       label: 'Profitability',
       buttons: ['All', 'Profitable', 'In the red'],
       chips: ['Profitable', 'In the red'],
+    });
+  });
+
+  it('is Score where more than the box office scores', () => {
+    expect(resultFilter(false)).toEqual({
+      label: 'Score',
+      buttons: ['All', 'Positive', 'Negative'],
+      chips: ['Positive Score', 'Negative Score'],
     });
   });
 });
