@@ -2,14 +2,14 @@
 
 import { detailTrigger } from './details.js';
 import { colorClass, escapeHtml, fmt, fmtPoints, signed } from './format.js';
-import { RATING_SOURCES } from './ratings.js';
+import { ratingSource } from './ratings.js';
 import { awardCounts, awardsToDate, partsScored, partsToDate } from './score-parts.js';
 
 function ratingLabel(part, ruleset, ratings) {
   const score = ratings?.[part.source]?.score ?? null;
   if (score === null) return part.label;
 
-  const { display } = RATING_SOURCES.find((source) => source.key === part.source);
+  const { display } = ratingSource(part.source);
   const distance = score / part.perUnit - ruleset[part.key].baseline;
   const shown = String(Number(distance.toFixed(1)));
   return `${part.label} ${display(score)} (${signed(distance, shown)})`;

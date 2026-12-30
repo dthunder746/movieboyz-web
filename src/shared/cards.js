@@ -35,6 +35,7 @@ import {
   colorClass, escapeHtml, fmt, fmtPoints, signed,
 } from './format.js';
 import { MOVIE_LINK_CLASS, movieUrl } from './location.js';
+import { oscarNameClass, oscarTrophy } from './oscar-marker.js';
 
 const PLOT_ICON = '<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 17 9 11 13 15 21 7"/><polyline points="14 7 21 7 21 14"/></svg>';
 
@@ -250,6 +251,13 @@ export function movieLink(row) {
 // plot. `inner` is the page's own title markup, already escaped.
 export function movieTitleLink(imdbId, inner) {
   return `<a class="${MOVIE_LINK_CLASS}" href="${escapeHtml(movieUrl(imdbId))}">${inner}</a>`;
+}
+
+// A Movie's linked title with its Oscar marker.
+export function markedTitle({ imdbId, title, oscars }) {
+  const nameClass = `movie-title-text ${oscarNameClass(oscars)}`.trim();
+  return movieTitleLink(imdbId, `<span class="${nameClass}">${escapeHtml(title)}</span>`)
+    + oscarTrophy(title, oscars);
 }
 
 // ── Paging ────────────────────────────────────────────────────────────────

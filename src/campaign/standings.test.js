@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
 import { CAMPAIGN_CONTRACTS } from '../shared/testing/contracts.js';
+import everyPart from '../shared/testing/fixtures/contract-4-every-part.json';
 
 import { buildBoard } from './board.js';
 import { buildStandings, totalSeries } from './standings.js';
@@ -352,5 +353,97 @@ describe.each(CAMPAIGN_CONTRACTS)('buildStandings on $contract', ({ publish }) =
     const row = rowFor(standings(artifact), 'marcus');
     expect(row.releasedCount).toBe(1);
     expect(row.nextPick.title).toBe('Still To Come');
+  });
+});
+
+describe('the total parts of a Campaign scoring more than the box office', () => {
+  const M = 1_000_000;
+  const DAY = '2026-08-06';
+
+  function movie(id, userId, pickType, { box_office: profit, ...parts }, score) {
+    const series = Object.fromEntries(
+      Object.entries({ box_office: profit, ...parts }).map(([key, value]) => [key, { '2026-06-05': value * M }]),
+    );
+    return {
+      imdb_id: id, title: id, user_id: userId, pick_type: pickType, season: 'SUMMER',
+      release_date: '2026-06-05', breakeven: 10 * M, score: { '2026-06-05': score * M },
+      score_parts: series, score_td: score * M, profit_td: profit * M,
+    };
+  }
+
+  const user = (id, slate, bomb, watch) => ({
+    user_id: id,
+    slate_score: { [DAY]: slate * M },
+    bomb_impact: { [DAY]: bomb * M },
+    watch_bonus: { [DAY]: watch * M },
+    total: (slate + bomb + watch) * M,
+    slate_roi: null,
+  });
+
+  // Marcus holds a reduced hit, a loss, a bomb and an alt. Chris holds the bomb
+  // that lands on him.
+  function scored(rules = {}, overrides = {}) {
+    return {
+      ...everyPart,
+      ruleset: { ...everyPart.ruleset, ...rules },
+      latest_profit_date: '2026-08-05',
+      movies: [
+        movie('reduced', 'marcus', 'hit', {
+          box_office: 300, metacritic: 100, oscars: 50, diminishing_returns: -30,
+        }, 420),
+        movie('loss', 'marcus', 'seasonal', { box_office: -50, metacritic: -120 }, -170),
+        movie('own bomb', 'marcus', 'bomb', { box_office: -200, metacritic: -90 }, -290),
+        movie('bench', 'marcus', 'alt', { box_office: 15, metacritic: 40 }, 55),
+        movie('their bomb', 'chris', 'bomb', { box_office: -60, metacritic: -20 }, -80),
+      ],
+      users: [user('marcus', 250, -80, 10), user('chris', 0, -290, 0)],
+      ...overrides,
+    };
+  }
+
+  const partsOf = (artifact, userId) => rowFor(standings(artifact, []), userId).totalParts
+    .map(({ label, value }) => [label, value / M]);
+
+  it('add up to the Season Total, with a bomb and a reduced Movie', () => {
+    const marcus = rowFor(standings(scored(), []), 'marcus');
+    expect(partsOf(scored(), 'marcus')).toEqual([
+      ['Profit', 250],
+      ['Metacritic', -20],
+      ['Oscars', 50],
+      ['Diminishing returns', -30],
+      ['Bomb impact', -80],
+      ['Watch bonus', 10],
+    ]);
+    expect(marcus.totalParts.reduce((sum, part) => sum + part.value, 0)).toBe(marcus.total);
+  });
+
+  it('leave Diminishing returns out for a User it took nothing from', () => {
+    expect(partsOf(scored(), 'chris').map(([label]) => label))
+      .toEqual(['Profit', 'Metacritic', 'Oscars', 'Bomb impact', 'Watch bonus']);
+  });
+
+  it('have no Oscars until a Movie in the Campaign is nominated', () => {
+    const artifact = scored();
+    delete artifact.movies[0].score_parts.oscars;
+    expect(partsOf(artifact, 'marcus').map(([label]) => label)).not.toContain('Oscars');
+  });
+
+  it('leave out what the Ruleset has switched off', () => {
+    const artifact = scored({
+      box_office: { on: false }, metacritic: { on: false }, watch_bonus: { on: false },
+    });
+    expect(partsOf(artifact, 'marcus').map(([label]) => label))
+      .toEqual(['Oscars', 'Diminishing returns', 'Bomb impact']);
+  });
+
+  it('are absent where the box office is all that scores', () => {
+    expect(rowFor(standings(campaign()), 'marcus').totalParts).toBeNull();
+  });
+
+  it('count a Movie released since the latest profit date, as the total does', () => {
+    const artifact = scored();
+    artifact.movies[1].release_date = DAY;
+    expect(rowFor(standings(artifact, []), 'marcus').released.map((pick) => pick.title))
+      .toContain('loss');
   });
 });

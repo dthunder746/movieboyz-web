@@ -76,6 +76,10 @@ export const RATING_SOURCES = [
   },
 ];
 
+export function ratingSource(key) {
+  return RATING_SOURCES.find((source) => source.key === key);
+}
+
 // The sources a lookup table carries a column for, in the catalogue's order.
 // Trakt is left out: it is the one source whose figure is a popularity score
 // rather than a review, and both tables have always stopped at six.

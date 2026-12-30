@@ -8,9 +8,9 @@
 // glyph, and the financials.
 // Tabulator itself is a CDN global.
 
+import { markedTitle } from '../shared/cards.js';
 import { mountDetails } from '../shared/details.js';
-import { escapeHtml } from '../shared/format.js';
-import { MOVIE_LINK_CLASS, guardMovieLinks, movieUrl } from '../shared/location.js';
+import { guardMovieLinks } from '../shared/location.js';
 import {
   BASE_TABLE_OPTIONS,
   GROSS_WEEKS,
@@ -33,8 +33,7 @@ import {
 } from '../shared/table-columns.js';
 
 import { pickOrSeasonIcon, userBadge } from '../shared/icons.js';
-import { oscarNameClass, oscarTrophy } from '../shared/oscar-marker.js';
-import { RATING_SOURCES } from '../shared/ratings.js';
+import { ratingSource } from '../shared/ratings.js';
 import { scoreTrigger } from '../shared/score-breakdown.js';
 import {
   collectDailyDates,
@@ -72,13 +71,9 @@ function titleColumn(colorMap, widths) {
     cssClass: 'col-movie-title',
     formatter(cell) {
       const row = cell.getRow().getData();
-      const href = escapeHtml(movieUrl(row.imdbId));
       return userBadge(row.userId, row.username, colorMap)
         + pickOrSeasonIcon(row.pickType, row.season)
-        + `<a class="${MOVIE_LINK_CLASS}" href="${href}">`
-        + `<span class="${`movie-title-text ${oscarNameClass(row.oscars)}`.trim()}">`
-        + `${escapeHtml(cell.getValue())}</span></a>`
-        + oscarTrophy(row.title, row.oscars);
+        + markedTitle(row);
     },
     // The trophy opens details of its own. Tabulator skips an empty tooltip but
     // draws a box for `false`.
@@ -172,7 +167,7 @@ function scoreGroup(board, tableRef) {
       headerTooltip: part.label,
     };
     if (!part.source) return column;
-    const source = RATING_SOURCES.find((candidate) => candidate.key === part.source);
+    const source = ratingSource(part.source);
     return { ...column, headerTooltip: `${part.label} points`, titleFormatter: () => ratingIcon(source) };
   };
 

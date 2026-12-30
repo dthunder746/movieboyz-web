@@ -7,6 +7,7 @@ import {
   escapeHtml,
   fmt,
   fmtPct,
+  fmtPointsAdded,
   fmtRelativeAgo,
   fmtTimestamp,
   formatDayMonth,
@@ -49,6 +50,18 @@ describe('fmt', () => {
 
   it('renders zero as a dollar amount, not a dash', () => {
     expect(fmt(0)).toBe('$0');
+  });
+});
+
+describe('fmtPointsAdded', () => {
+  it('signs a gain and drops a trailing .0', () => {
+    expect(fmtPointsAdded(100e6)).toBe('+100m');
+    expect(fmtPointsAdded(12.5e6)).toBe('+12.5m');
+    expect(fmtPointsAdded(-20e6)).toBe('-20m');
+  });
+
+  it('keeps the decimals of a billion', () => {
+    expect(fmtPointsAdded(1e9)).toBe('+1.000b');
   });
 });
 

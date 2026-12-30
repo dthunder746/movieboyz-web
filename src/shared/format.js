@@ -35,6 +35,11 @@ export function signed(value, text) {
   return value > 0 ? `+${text}` : text;
 }
 
+// Points added to a Score, such as `+100m`. A whole number drops its `.0`.
+export function fmtPointsAdded(value) {
+  return signed(value, fmtPoints(value)).replace(/\.0(?=m$)/, '');
+}
+
 // Percentages carry an explicit plus so a gain reads as one at a glance.
 export function fmtPct(value) {
   const sign = value >= 0 ? '+' : '';

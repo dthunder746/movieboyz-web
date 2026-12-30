@@ -8,12 +8,16 @@
 // needed the `html-to-image` package, and dropping it keeps this repo free of
 // the dependency.
 
-import { fmt, fmtPct, colorClass, escapeHtml } from '../shared/format.js';
+import {
+  colorClass, escapeHtml, fmt, fmtPct, fmtPoints, fmtPointsAdded, signed,
+} from '../shared/format.js';
 
-import { movieTitleLink } from '../shared/cards.js';
+import { markedTitle, movieTitleLink } from '../shared/cards.js';
+import { mountDetails } from '../shared/details.js';
 import { pickIcon } from '../shared/icons.js';
 import { ratingIconUrl } from '../shared/location.js';
-import { LETTERBOXD_ICON } from '../shared/ratings.js';
+import { LETTERBOXD_ICON, ratingSource } from '../shared/ratings.js';
+import { scoreTrigger } from '../shared/score-breakdown.js';
 
 const BOMB_ICON_SM = '<svg xmlns="http://www.w3.org/2000/svg" width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="13" r="9"/><path d="m19.5 9.5 1.8-1.8a2.4 2.4 0 0 0 0-3.4l-1.6-1.6a2.4 2.4 0 0 0-3.4 0l-1.8 1.8"/><path d="m22 2-1.5 1.5"/></svg>';
 
@@ -71,10 +75,10 @@ function ratingCell(avgLetterboxd) {
   return `<div class="scorecard-stat">${value}<div class="scorecard-stat-label">Avg. Rating</div></div>`;
 }
 
+const NO_MOVIES = '<div class="scorecard-movies"><div class="scorecard-no-movies">No movies released yet</div></div>';
+
 function movieTable(released) {
-  if (!released.length) {
-    return '<div class="scorecard-movies"><div class="scorecard-no-movies">No movies released yet</div></div>';
-  }
+  if (!released.length) return NO_MOVIES;
 
   const rows = released.map((pick) => '<tr>'
     + `<td>${pickIcon(pick.pickType, pick.season)}${movieTitleLink(pick.imdbId, escapeHtml(pick.title))}</td>`
@@ -92,6 +96,75 @@ function movieTable(released) {
     + '<th><span class="d-none d-sm-inline">Profit TD</span><span class="d-inline d-sm-none">Pr.</span></th>'
     + '</tr></thead>'
     + `<tbody>${rows}</tbody>`
+    + '</table>'
+    + '</div>';
+}
+
+function boxOfficeStats(row) {
+  return '<div class="scorecard-stats">'
+    + statCell(row.slateProfit, 'Picks Total', 'plain')
+    + statCell(row.bombImpact, 'Bomb Impact', 'plain')
+    + ratingCell(row.avgLetterboxd)
+    + statCell(row.roi, `ROI excl. ${BOMB_ICON_SM}`, 'pct')
+    + '</div>';
+}
+
+// ── A Campaign scoring more than the box office ───────────────────────────
+
+function totalPartsMarkup(parts) {
+  const cells = parts.map(({ label, heading, money, value }) => {
+    const figure = money ? fmt(value) : signed(value, fmtPoints(value));
+    const full = heading ? ` title="${label}"` : '';
+    return '<div class="scorecard-stat">'
+      + `<div class="scorecard-stat-value ${colorClass(value)}">${figure}</div>`
+      + `<div class="scorecard-stat-label"${full}>${heading ?? label}</div>`
+      + '</div>';
+  });
+  return `<div class="scorecard-stats scorecard-total-parts">${cells.join('')}</div>`;
+}
+
+// A rating and what it adds, such as `70 (+100m)`. The points keep their space
+// when there are none, so the ratings above and below stay in line.
+function ratingPointsCell(pick, part) {
+  const score = pick.ratings?.[part.source]?.score ?? null;
+  const points = pick.scoreParts[part.key] ?? null;
+  const { display } = ratingSource(part.source);
+
+  const rating = score === null ? '<span class="text-neu">—</span>' : display(score);
+  const added = points === null ? '' : `(${fmtPointsAdded(points)})`;
+  return `<td>${rating}<span class="rating-points ${colorClass(points)}">${added}</span></td>`;
+}
+
+function scoreTable(released, board) {
+  if (!released.length) return NO_MOVIES;
+
+  const ratings = board.parts.filter((part) => part.source);
+  const headings = [
+    'Movie',
+    ...ratings.map((part) => part.label),
+    ...(board.boxOfficeScored ? ['Profit'] : []),
+    'Score',
+  ];
+
+  const rows = released.map((pick) => {
+    const score = `<span class="${colorClass(pick.scoreTd)}">${fmtPoints(pick.scoreTd)}</span>`;
+    return '<tr>'
+      + '<td><div class="scorecard-movie-name">'
+      + pickIcon(pick.pickType, pick.season)
+      + markedTitle(pick)
+      + '</div></td>'
+      + ratings.map((part) => ratingPointsCell(pick, part)).join('')
+      + (board.boxOfficeScored
+        ? `<td class="${colorClass(pick.profitTd)}">${fmt(pick.profitTd)}</td>`
+        : '')
+      + `<td class="scorecard-score">${scoreTrigger(score, pick)}</td>`
+      + '</tr>';
+  });
+
+  return '<div class="scorecard-movies">'
+    + '<table class="scorecard-movie-table scorecard-score-table">'
+    + `<thead><tr>${headings.map((heading) => `<th>${heading}</th>`).join('')}</tr></thead>`
+    + `<tbody>${rows.join('')}</tbody>`
     + '</table>'
     + '</div>';
 }
@@ -115,7 +188,7 @@ function footer(nextPick) {
     + '</div>';
 }
 
-export function buildScorecards(standings, colorMap) {
+export function buildScorecards(standings, colorMap, board) {
   const element = document.getElementById('weekend-strip');
   if (!element) return;
 
@@ -135,11 +208,14 @@ export function buildScorecards(standings, colorMap) {
     return row.rank === 1;
   }
 
+  mountDetails();
+
   const cards = standings.rows.map((row) => {
     const color = colorMap[row.userId] || '#888';
+    const total = row.totalParts ? fmtPoints(row.total) : fmt(row.total);
 
     const seasonTotal = row.total !== null
-      ? `<span class="scorecard-season-total ${colorClass(row.total)}">${fmt(row.total)}</span>`
+      ? `<span class="scorecard-season-total ${colorClass(row.total)}">${total}</span>`
       : '<span class="scorecard-season-total text-neu">—</span>';
 
     const header = `<div class="scorecard-header" data-user="${escapeHtml(row.userId)}">`
@@ -157,19 +233,15 @@ export function buildScorecards(standings, colorMap) {
       + '</div>'
       + '</div>';
 
-    const stats = '<div class="scorecard-stats">'
-      + statCell(row.slateProfit, 'Picks Total', 'plain')
-      + statCell(row.bombImpact, 'Bomb Impact', 'plain')
-      + ratingCell(row.avgLetterboxd)
-      + statCell(row.roi, `ROI excl. ${BOMB_ICON_SM}`, 'pct')
-      + '</div>';
+    const figures = row.totalParts
+      ? totalPartsMarkup(row.totalParts) + scoreTable(row.released, board)
+      : boxOfficeStats(row) + movieTable(row.released);
 
     return `<div class="scorecard-card${isOpen(row) ? ' is-open' : ''}"`
       + ` style="border-top:3px solid ${color};--scorecard-hover-bg:color-mix(in srgb,${color} 15%,transparent)">`
       + header
       + '<div class="scorecard-body">'
-      + stats
-      + movieTable(row.released)
+      + figures
       + footer(row.nextPick)
       + '</div>'
       + '</div>';
