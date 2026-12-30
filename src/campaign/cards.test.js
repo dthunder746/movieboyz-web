@@ -1,5 +1,8 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
+import contract4 from '../shared/testing/fixtures/contract-4.json';
+
+import { buildBoard } from './board.js';
 import { buildCards } from './cards.js';
 
 // The grid is faked the way the shared card view's own test fakes it: the
@@ -72,5 +75,38 @@ describe('the Campaign card', () => {
     const html = draw({ ...BOARD, boxOfficeAlone: false });
     expect(html).not.toContain('roi-meter');
     expect(html).toContain('roi-chip');
+  });
+});
+
+describe('a Campaign scoring the box office alone', () => {
+  const [bomb, hit] = contract4.movies;
+  const measured = {
+    [hit.imdb_id]: {
+      gross_td: 80_000_000,
+      weekly_gross: { '2026-W23': 50_000_000, '2026-W24': 30_000_000, '2026-W25': -1_000_000 },
+      ratings: { letterboxd: { score: 72, votes: 1200 }, metacritic: { score: 70, votes: 40 } },
+      awards: [{
+        body: 'oscars', category: 'Best Picture', nominee: 'A Hit', tier: 'top',
+        nominated_on: '2026-07-01', won_on: '2026-07-20',
+      }],
+    },
+    [bomb.imdb_id]: { gross_td: 22_500_000, weekly_gross: { '2026-W25': 22_500_000 } },
+  };
+  const campaign = {
+    ...contract4,
+    movies: [...contract4.movies, {
+      ...hit, imdb_id: 'tt4000009', title: 'Not Out', user_id: null, pick_type: null,
+      score: {}, score_parts: {}, score_td: null, profit_td: null,
+    }],
+  };
+  const board = buildBoard(campaign, [{
+    release_year: 2026,
+    latest_date: '2026-08-06',
+    movies: Object.entries(measured).map(([imdb_id, facts]) => ({ imdb_id, ...facts })),
+  }]);
+
+  it('keeps its cards', () => {
+    expect(board.boxOfficeAlone).toBe(true);
+    expect(draw(board).replace(/></g, '>\n<')).toMatchSnapshot();
   });
 });

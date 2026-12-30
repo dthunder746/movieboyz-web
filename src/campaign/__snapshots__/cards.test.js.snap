@@ -1,0 +1,199 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`a Campaign scoring the box office alone > keeps its cards 1`] = `
+"<div class="movie-card" data-imdb-id="tt0427340" style="--owner:#888">
+<div class="movie-card-header">
+<div class="movie-card-title">
+<span class="scorecard-pick-icon">
+<svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<circle cx="11" cy="13" r="9"/>
+<path d="m19.5 9.5 1.8-1.8a2.4 2.4 0 0 0 0-3.4l-1.6-1.6a2.4 2.4 0 0 0-3.4 0l-1.8 1.8"/>
+<path d="m22 2-1.5 1.5"/>
+</svg>
+</span>
+<a class="movie-title-link" href="/movies/?id=tt0427340">
+<span class="movie-title-text">Masters of the Universe</span>
+</a>
+</div>
+<span class="owner-badge" style="background:#888">CM</span>
+<button class="movie-card-plot-btn" type="button" aria-label="Plot on chart" title="Plot on chart">
+<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<polyline points="3 17 9 11 13 15 21 7"/>
+<polyline points="14 7 21 7 21 14"/>
+</svg>
+</button>
+</div>
+<div class="movie-card-meta">Chris  ·  Opened Jun 05 2026  ·  B/E $200.0m</div>
+<div class="movie-card-hero">
+<span class="hero-profit text-neg">-$86.2m</span>
+<span class="roi-chip text-neg">-43%</span>
+</div>
+<div class="roi-meter">
+<div class="roi-bar">
+<span class="roi-bar-fill neg" style="width:21.6%">
+</span>
+</div>
+<span class="roi-tick">
+</span>
+<span class="roi-cap">
+</span>
+<div class="roi-scale">
+<span class="s-min">-100%</span>
+<span class="s-be">break-even</span>
+<span class="s-max">+100%</span>
+</div>
+</div>
+<div class="movie-card-spark">
+<div class="spark-caption spark-caption-solo">
+<span class="spark-cap-val">
+<span class="spark-cap-wk">Gross this week</span>$22.5m</span>
+</div>
+</div>
+<div class="movie-card-extra d-none">
+<div class="extra-rank">Profit rank <strong>#2</strong> of 2</div>
+<table class="week-table">
+<thead>
+<tr>
+<th>Week</th>
+<th>Gross</th>
+<th>Δ%</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>#25</td>
+<td>$22.5m</td>
+<td class="wk-delta text-neu">—</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="movie-card" data-imdb-id="tt4000001" style="--owner:#888">
+<div class="movie-card-header">
+<div class="movie-card-title">
+<span class="scorecard-pick-icon">
+<svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+</svg>
+</span>
+<a class="movie-title-link" href="/movies/?id=tt4000001">
+<span class="movie-title-text">A Hit</span>
+</a>
+</div>
+<span class="owner-badge" style="background:#888">MH</span>
+<button class="movie-card-plot-btn" type="button" aria-label="Plot on chart" title="Plot on chart">
+<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<polyline points="3 17 9 11 13 15 21 7"/>
+<polyline points="14 7 21 7 21 14"/>
+</svg>
+</button>
+</div>
+<div class="movie-card-meta">Marcus  ·  Opened Jun 05 2026  ·  B/E $10.0m</div>
+<div class="movie-card-hero">
+<span class="hero-profit text-pos">$70.0m</span>
+<span class="roi-chip text-pos">+700%</span>
+<span class="rating-chip text-pos">
+<img class="rating-icon" src="/letterboxd.svg" alt="Letterboxd" width="14" height="14">3.6</span>
+</div>
+<div class="roi-meter">
+<div class="roi-bar">
+<span class="roi-bar-fill pos" style="width:35.0%">
+</span>
+</div>
+<span class="roi-tick">
+</span>
+<span class="roi-cap">
+</span>
+<span class="roi-over" style="width:6.0%">
+</span>
+<div class="roi-scale">
+<span class="s-min">-100%</span>
+<span class="s-be">break-even</span>
+<span class="s-max">+100%</span>
+</div>
+</div>
+<div class="movie-card-spark">
+<div class="spark-caption">
+<span class="spark-cap-label">Weekly gross</span>
+<span class="spark-cap-val">
+<span class="spark-cap-wk">This week</span>-$1.0m</span>
+</div>
+<svg class="spark" viewBox="0 0 140 30" preserveAspectRatio="none" aria-hidden="true">
+<rect x="0.0" y="0.0" width="45.3" height="30.0" rx="0.6" fill="#888" opacity="0.5"/>
+<rect x="47.3" y="12.0" width="45.3" height="18.0" rx="0.6" fill="#888" opacity="0.5"/>
+<rect x="94.7" y="28.5" width="45.3" height="1.5" rx="0.6" fill="#888" opacity="1"/>
+</svg>
+<div class="spark-weeks">
+<span style="left:16.2%">W23</span>
+<span style="left:50.0%">W24</span>
+<span style="left:83.8%">W25</span>
+</div>
+</div>
+<div class="movie-card-extra d-none">
+<div class="extra-rank">Profit rank <strong>#1</strong> of 2</div>
+<table class="week-table">
+<thead>
+<tr>
+<th>Week</th>
+<th>Gross</th>
+<th>Δ%</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>#25</td>
+<td>-$1.0m</td>
+<td class="wk-delta text-neg">-103%</td>
+</tr>
+<tr>
+<td>#24</td>
+<td>$30.0m</td>
+<td class="wk-delta text-neg">-40%</td>
+</tr>
+<tr>
+<td>#23</td>
+<td>$50.0m</td>
+<td class="wk-delta text-neu">—</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="movie-card is-unowned" data-imdb-id="tt4000009" style="--owner:#6c757d">
+<div class="movie-card-header">
+<div class="movie-card-title">
+<span class="scorecard-pick-icon">
+<svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<circle cx="12" cy="12" r="4"/>
+<path d="M12 2v2"/>
+<path d="M12 20v2"/>
+<path d="m4.93 4.93 1.41 1.41"/>
+<path d="m17.66 17.66 1.41 1.41"/>
+<path d="M2 12h2"/>
+<path d="M20 12h2"/>
+<path d="m6.34 17.66-1.41 1.41"/>
+<path d="m19.07 4.93-1.41 1.41"/>
+</svg>
+</span>
+<a class="movie-title-link" href="/movies/?id=tt4000009">
+<span class="movie-title-text">Not Out</span>
+</a>
+</div>
+<span class="owner-badge" style="background:#6c757d">–</span>
+<button class="movie-card-plot-btn" type="button" aria-label="Plot on chart" title="Plot on chart">
+<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<polyline points="3 17 9 11 13 15 21 7"/>
+<polyline points="14 7 21 7 21 14"/>
+</svg>
+</button>
+</div>
+<div class="movie-card-meta">Unowned  ·  Opened Jun 05 2026  ·  B/E $10.0m</div>
+<div class="movie-card-hero">
+<span class="hero-profit text-neu">—</span>
+</div>
+<div class="movie-card-extra d-none">
+<div class="extra-empty">No weekly data yet</div>
+</div>
+</div>"
+`;
