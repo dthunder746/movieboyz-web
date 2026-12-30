@@ -20,6 +20,22 @@ export function partsScored(ruleset) {
   return SCORE_PARTS.filter((part) => ruleset?.[part.key]?.on === true);
 }
 
+// Whether the Ruleset scores the box office and nothing else. A contract 3 file
+// lists no Scoring categories, because the box office was the only one.
+export function scoresBoxOfficeAlone(ruleset) {
+  return Object.entries(ruleset ?? {}).every(([name, setting]) => (
+    typeof setting?.on !== 'boolean' || setting.on === (name === 'box_office')
+  ));
+}
+
+// The scored parts to show, an awards body's only once it has nominated a Movie
+// on the Board. `rows` are Board rows, each with its `scoreParts`.
+export function partsShown(ruleset, rows) {
+  return partsScored(ruleset).filter((part) => (
+    !part.award || rows.some((row) => row.scoreParts[part.key] !== null)
+  ));
+}
+
 function valueOn(series, date) {
   const days = Object.keys(series ?? {}).filter((day) => day <= date).sort();
   return days.length ? series[days.at(-1)] : null;

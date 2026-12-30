@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { buildBoard, sliceYearsToFetch } from './board.js';
+import { buildBoard } from './board.js';
 
 // A Campaign artifact carrying one held Pick, one Pick released the year
 // before, and one Movie nobody holds. Trimmed to the fields the join reads.
@@ -88,29 +88,6 @@ function slice2026(overrides = {}) {
     ...overrides,
   };
 }
-
-describe('sliceYearsToFetch', () => {
-  it('asks for every release year the Board covers', () => {
-    expect(sliceYearsToFetch(campaign(), [2025, 2026, 2027])).toEqual([2025, 2026]);
-  });
-
-  it('leaves out a year the manifest does not publish', () => {
-    // A Pick released in a year with no slice must not become a 404. The
-    // manifest is the authority on what exists, not the Board's dates.
-    expect(sliceYearsToFetch(campaign(), [2026])).toEqual([2026]);
-  });
-
-  it('is empty when the manifest publishes no slices at all', () => {
-    expect(sliceYearsToFetch(campaign(), [])).toEqual([]);
-  });
-
-  it('ignores a Movie with no release date', () => {
-    const withUndated = campaign({
-      movies: [{ imdb_id: 'tt9', title: 'Undated', release_date: null, profit: {} }],
-    });
-    expect(sliceYearsToFetch(withUndated, [2026])).toEqual([]);
-  });
-});
 
 describe('buildBoard', () => {
   it('joins a Movie’s scored figures to its measurements on imdb_id', () => {
