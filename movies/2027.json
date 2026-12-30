@@ -4554,6 +4554,55 @@
       "awards": []
     },
     {
+      "imdb_id": "tt42833482",
+      "title": "The Chosen Crucifixion",
+      "release_date": "2027-03-10",
+      "budget": null,
+      "estimated_budget": false,
+      "season": null,
+      "gross_td": null,
+      "days_running": null,
+      "daily_change": {},
+      "weekly_gross": {},
+      "gross": {},
+      "ratings": {
+        "fetched_at": "2026-12-30",
+        "imdb": {
+          "score": null,
+          "votes": null
+        },
+        "rt_critic": {
+          "score": null,
+          "votes": null
+        },
+        "rt_audience": {
+          "score": null,
+          "votes": null
+        },
+        "metacritic": {
+          "score": null,
+          "votes": null
+        },
+        "tmdb": {
+          "score": null,
+          "votes": null
+        },
+        "letterboxd": {
+          "score": null,
+          "votes": null
+        },
+        "trakt": {
+          "score": null,
+          "votes": 0
+        }
+      },
+      "released_digital": null,
+      "status": "SCHEDULED",
+      "hype_score": null,
+      "bomb_hype_score": null,
+      "awards": []
+    },
+    {
       "imdb_id": "tt43438831",
       "title": "Treasure Island",
       "release_date": "2027-11-11",
