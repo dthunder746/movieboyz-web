@@ -3,10 +3,8 @@
 //
 // The site renders Standings and never computes them (CONTEXT.md: Standings).
 // Everything here is a read, a sort, or a join of figures the processor already
-// published; no scoring rule is applied. `totalSeries` is the one thing left
-// that does arithmetic, and it is a presentational derivation rather than a
-// rule: the Slate ROI used to live here too and moved upstream in #55, because
-// its bomb exclusion was a scoring rule and ADR 0003 keeps those in one place.
+// published. `totalSeries` and `totalParts` add published figures up, and
+// `avgLetterboxd` averages them. Scoring rules belong in the processor (ADR 0003).
 
 import { daysBetween } from '../shared/format.js';
 import { movieScoreToDate, slateSeries } from '../shared/score-fields.js';
@@ -55,8 +53,8 @@ function pickView(movie, boardRow) {
 }
 
 // What a User's Season Total is made of, in the order it is shown, or null
-// where the box office is all that scores. A bomb is left out because its Score
-// goes to its Bomb targets, and an alt because it scores nothing.
+// where the box office is all that scores. Bombs and alts are not part of the
+// Slate Score (CONTEXT.md).
 function totalParts(campaign, board, user, slate, date) {
   if (!board || board.boxOfficeAlone) return null;
 
@@ -128,14 +126,10 @@ function valueAt(series, date) {
 // Movie slice, and only the Board has both.
 export function buildStandings(campaign, board) {
   const byId = board?.byId ?? new Map();
-  // The Standings are anchored on the latest scored day, not the latest gross
-  // day. The two diverge when a capture lands gross that has not been scored
-  // yet, and anchoring on the gross day would show a Pick as released while its
-  // Profit still read as nothing.
-  //
-  // A Campaign scoring more than the box office is anchored on the latest date
-  // instead, the day its published totals and Scores stand on, so that the parts
-  // of a total add up to it.
+  // The box office alone is read on the latest day with a Profit, so that no Pick
+  // shows as released before it has one. A Campaign scoring more is read on the
+  // latest date, where its published totals stand, so that a total's parts add up
+  // to it.
   const latestDate = !board || board.boxOfficeAlone
     ? campaign.latest_profit_date
     : campaign.latest_date;

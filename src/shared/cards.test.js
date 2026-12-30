@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import {
-  buildCards, movieTitleLink, scoreWeekTable, weekAxisIndexes, weekDeltas, weekTable,
+  buildCards, markedTitle, movieTitleLink, scoreWeekTable, weekAxisIndexes, weekDeltas, weekTable,
   weeklyModule, weeklyScoreModule,
 } from './cards.js';
 
@@ -211,6 +211,27 @@ describe('movieTitleLink', () => {
     vi.stubGlobal('document', { querySelector: () => null });
 
     expect(movieTitleLink('tt0111161', 'Heat')).toContain('href="/movies/?id=tt0111161"');
+  });
+});
+
+describe('markedTitle', () => {
+  const movie = { imdbId: 'tt0111161', title: 'Heat & Dust', oscars: null };
+
+  it('links a plain escaped title when there are no Oscars', () => {
+    vi.stubGlobal('window', { location: { pathname: '/movies/' } });
+    vi.stubGlobal('document', { querySelector: () => null });
+    expect(markedTitle(movie)).toBe(movieTitleLink(
+      'tt0111161', '<span class="movie-title-text">Heat &amp; Dust</span>',
+    ));
+  });
+
+  it('marks the name and puts the trophy after the link', () => {
+    vi.stubGlobal('window', { location: { pathname: '/movies/' } });
+    vi.stubGlobal('document', { querySelector: () => null });
+    const oscars = { awards: [{ category: 'Best Picture', nominee: 'Heat', won: true }], won: true, points: 1 };
+    const html = markedTitle({ ...movie, oscars });
+    expect(html).toContain('class="movie-title-text oscar-won"');
+    expect(html.indexOf('oscar-trophy')).toBeGreaterThan(html.indexOf('</a>'));
   });
 });
 

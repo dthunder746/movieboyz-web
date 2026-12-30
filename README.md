@@ -11,7 +11,7 @@ Vanilla JS, built with Vite, served by GitHub Pages.
 
 Six figures are worked out in the browser. Five are presentational rather than
 rules ([platform#55](https://github.com/dthunder746/movieboyz-platform/issues/55)).
-The sixth applies a league rule, and it is the exception above
+The sixth is a score of its own, and it is the exception above
 ([platform#88](https://github.com/dthunder746/movieboyz-platform/issues/88)).
 
 | Figure | Where | What it does |
@@ -21,7 +21,7 @@ The sixth applies a league rule, and it is the exception above
 | `totalParts` | `src/campaign/standings.js` | What a User's Season Total is made of: each published part added up over their scored Picks, beside the published Bomb impact and Watch bonus. Used only where the Campaign scores more than the box office. |
 | `ratingLabel` | `src/shared/score-breakdown.js` | How far a Movie's published Rating sits from the Ruleset's baseline, shown beside the points it earned. |
 | `leaderboardForDraft` | `src/draft/season-helpers.js` | A User's published Profit to date added up over the Picks they hold on one Season's draft board, so the board can be ordered. |
-| `whatifStandings` | `src/draft/standings.js` | Every roster User's whole year total under the swaps a reader has made on the draft board, bomb split and all. The only league rule the site applies itself. |
+| `whatifStandings` | `src/draft/standings.js` | Every roster User's whole year total under the swaps a reader has made on the draft board, bomb split and all. The only figure the site scores for itself. |
 
 The line between the two kinds is whether changing the figure would change who
 wins. None of the first five would: each is a published number restated for a
@@ -35,7 +35,7 @@ Campaign's winner and not a board's, so there is no figure to read instead. If a
 Season ever becomes something the league settles, this is the first thing that
 should move.
 
-`totalParts` carries a piece too: a bomb and an alt are left out of the sums. The
+`totalParts` carries a piece too: it leaves bombs and alts out of the sums. The
 published total stays the figure shown, and a test holds the parts to it.
 
 The Slate ROI used to sit beside them and does not any more, because excluding a

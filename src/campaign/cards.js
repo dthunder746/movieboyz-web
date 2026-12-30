@@ -20,7 +20,7 @@ import {
 } from '../shared/format.js';
 import {
   buildCards as buildSharedCards,
-  movieTitleLink,
+  markedTitle,
   plotButton,
   scoreWeekTable,
   weekTable,
@@ -31,8 +31,7 @@ import {
 import { mountDetails } from '../shared/details.js';
 import { pickOrSeasonIcon, userBadge } from '../shared/icons.js';
 import { ratingIconUrl } from '../shared/location.js';
-import { oscarNameClass, oscarTrophy } from '../shared/oscar-marker.js';
-import { LETTERBOXD_ICON, RATING_SOURCES } from '../shared/ratings.js';
+import { LETTERBOXD_ICON, ratingSource } from '../shared/ratings.js';
 import { scoreTrigger } from '../shared/score-breakdown.js';
 import {
   cardRows,
@@ -115,7 +114,7 @@ function scoreFace(row, color, parts) {
   const ratings = parts.filter((part) => part.source).map((part) => {
     const score = row[`rating_${part.source}`];
     if (score === null) return '';
-    const { icon, display } = RATING_SOURCES.find((source) => source.key === part.source);
+    const { icon, display } = ratingSource(part.source);
     return ratingChip(score, icon, part.label, display(score));
   });
 
@@ -149,11 +148,7 @@ function cardMarkup(row, colorMap, isSelected, board) {
     + '<div class="movie-card-header">'
     + '<div class="movie-card-title">'
     + pickOrSeasonIcon(row.pickType, row.season)
-    + movieTitleLink(
-      row.imdbId,
-      `<span class="${`movie-title-text ${oscarNameClass(row.oscars)}`.trim()}">${escapeHtml(row.title)}</span>`,
-    )
-    + oscarTrophy(row.title, row.oscars)
+    + markedTitle(row)
     + '</div>'
     + userBadge(row.userId, row.username, colorMap)
     + plotButton()

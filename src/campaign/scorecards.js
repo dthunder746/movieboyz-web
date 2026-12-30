@@ -9,15 +9,14 @@
 // the dependency.
 
 import {
-  colorClass, escapeHtml, fmt, fmtPct, fmtPoints, signed,
+  colorClass, escapeHtml, fmt, fmtPct, fmtPoints, fmtPointsAdded, signed,
 } from '../shared/format.js';
 
-import { movieTitleLink } from '../shared/cards.js';
+import { markedTitle, movieTitleLink } from '../shared/cards.js';
 import { mountDetails } from '../shared/details.js';
 import { pickIcon } from '../shared/icons.js';
 import { ratingIconUrl } from '../shared/location.js';
-import { oscarNameClass, oscarTrophy } from '../shared/oscar-marker.js';
-import { LETTERBOXD_ICON, RATING_SOURCES } from '../shared/ratings.js';
+import { LETTERBOXD_ICON, ratingSource } from '../shared/ratings.js';
 import { scoreTrigger } from '../shared/score-breakdown.js';
 
 const BOMB_ICON_SM = '<svg xmlns="http://www.w3.org/2000/svg" width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="13" r="9"/><path d="m19.5 9.5 1.8-1.8a2.4 2.4 0 0 0 0-3.4l-1.6-1.6a2.4 2.4 0 0 0-3.4 0l-1.8 1.8"/><path d="m22 2-1.5 1.5"/></svg>';
@@ -129,12 +128,10 @@ function totalPartsMarkup(parts) {
 function ratingPointsCell(pick, part) {
   const score = pick.ratings?.[part.source]?.score ?? null;
   const points = pick.scoreParts[part.key] ?? null;
-  const { display } = RATING_SOURCES.find((source) => source.key === part.source);
+  const { display } = ratingSource(part.source);
 
   const rating = score === null ? '<span class="text-neu">—</span>' : display(score);
-  const added = points === null
-    ? ''
-    : `(${signed(points, fmtPoints(points)).replace(/\.0(?=m$)/, '')})`;
+  const added = points === null ? '' : `(${fmtPointsAdded(points)})`;
   return `<td>${rating}<span class="rating-points ${colorClass(points)}">${added}</span></td>`;
 }
 
@@ -154,11 +151,7 @@ function scoreTable(released, board) {
     return '<tr>'
       + '<td><div class="scorecard-movie-name">'
       + pickIcon(pick.pickType, pick.season)
-      + movieTitleLink(
-        pick.imdbId,
-        `<span class="${`movie-title-text ${oscarNameClass(pick.oscars)}`.trim()}">${escapeHtml(pick.title)}</span>`,
-      )
-      + oscarTrophy(pick.title, pick.oscars)
+      + markedTitle(pick)
       + '</div></td>'
       + ratings.map((part) => ratingPointsCell(pick, part)).join('')
       + (board.boxOfficeScored
