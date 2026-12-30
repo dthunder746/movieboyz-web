@@ -11,26 +11,57 @@
 // pure and testable. What the two decide is the same, because the page passes
 // the same day the old helper would have computed.
 
-import { colorClass, escapeHtml, fmt, fmtPct, formatShortDate } from '../shared/format.js';
+import {
+  colorClass, escapeHtml, fmt, fmtPct, fmtPoints, formatShortDate,
+} from '../shared/format.js';
 import { movieTitleLink } from '../shared/cards.js';
 import { pickOrSeasonIcon, userBadge } from '../shared/icons.js';
+import { scoreTrigger } from '../shared/score-breakdown.js';
 
 import { SEASON_LABEL } from './board.js';
+import { rankTip } from './score-text.js';
 import {
-  profitRanksForSeason,
+  scoreRanksForSeason,
   unpickedReleasedForDraft,
   unpickedUnreleasedForDraft,
 } from './season-helpers.js';
 import { getDraftDate } from './whatif-store.js';
 import {
   draftDateSeasonFor,
-  profitRanksEverySeason,
+  scoreRanksEverySeason,
   yearReleasedCandidates,
   yearUnreleasedCandidates,
   YEAR_TAB,
 } from './year-picks.js';
 
-const RANK_TIP = "Profit rank within the movie's release season";
+// How the released card shows a Movie's figure, and what it calls it.
+function figureLayout(view) {
+  if (view.boxOfficeAlone) {
+    return {
+      heading: 'Profit (ROI)',
+      className: 'cell-profit text-end',
+      cell: profitAndRoi,
+      rankTip: rankTip(view),
+      empty: 'No unpicked releases with profit data.',
+    };
+  }
+  return {
+    heading: 'Score',
+    className: 'cell-profit text-end scorecard-score',
+    cell: (movie) => scoreTrigger(
+      `<span class="${colorClass(movie.scoreTd)}">${fmtPoints(movie.scoreTd)}</span>`,
+      movie,
+    ),
+    rankTip: rankTip(view),
+    empty: 'No unpicked releases with a score.',
+  };
+}
+
+function profitAndRoi(movie) {
+  const roi = movie.breakeven ? (movie.profitTd / movie.breakeven) * 100 : null;
+  return `<span class="${colorClass(movie.profitTd)}">${fmt(movie.profitTd)}</span>`
+    + ` <span class="text-neu" style="font-size:0.9em">(${roi !== null ? fmtPct(roi) : '—'})</span>`;
+}
 
 // Who holds the film, drawn the way the picks tables draw it: the same
 // `userBadge`, in the same place at the head of the title cell, so a held row
@@ -45,11 +76,7 @@ function ownerBadge(movie, colorMap) {
 
 // A film that opened before draft day cannot be drafted, so what-if marks it
 // and refuses it as a swap target.
-function releasedRow(movie, ranks, draftDate, colorMap) {
-  const roi = movie.breakeven ? (movie.profitTd / movie.breakeven) * 100 : null;
-  const profitHtml = `<span class="${colorClass(movie.profitTd)}">${fmt(movie.profitTd)}</span>`
-    + ` <span class="text-neu" style="font-size:0.9em">(${roi !== null ? fmtPct(roi) : '—'})</span>`;
-
+function releasedRow(movie, layout, ranks, draftDate, colorMap) {
   const rank = ranks[movie.imdbId];
   const rankHtml = rank != null
     ? `<span class="text-neu">#${rank}</span>`
@@ -61,8 +88,8 @@ function releasedRow(movie, ranks, draftDate, colorMap) {
 
   return `<tr data-imdb="${escapeHtml(movie.imdbId)}" data-kind="candidate"${preDraftAttr}>`
     + `<td class="cell-title" title="${escapeHtml(movie.title)}">${ownerBadge(movie, colorMap)}${pickOrSeasonIcon(movie.pickType, movie.season)}${movieTitleLink(movie.imdbId, escapeHtml(movie.title))}</td>`
-    + `<td class="cell-profit text-end">${profitHtml}</td>`
-    + `<td class="text-end" title="${RANK_TIP}${preDraftTitle}">${rankHtml}</td>`
+    + `<td class="${layout.className}">${layout.cell(movie)}</td>`
+    + `<td class="text-end" title="${layout.rankTip}${preDraftTitle}">${rankHtml}</td>`
     + '</tr>';
 }
 
@@ -77,15 +104,15 @@ function unreleasedRow(movie, colorMap) {
     + '</tr>';
 }
 
-function releasedCard(rows, heading, ranks, draftDate, colorMap) {
+function releasedCard(rows, layout, heading, ranks, draftDate, colorMap) {
   if (!rows.length) {
     return '<div class="info-tab-card draft-unpicked-card draft-unpicked-released">'
       + `<div class="draft-unpicked-header">${heading}</div>`
-      + '<p class="draft-empty draft-unpicked-empty">No unpicked releases with profit data.</p>'
+      + `<p class="draft-empty draft-unpicked-empty">${layout.empty}</p>`
       + '</div>';
   }
 
-  const body = rows.map((movie) => releasedRow(movie, ranks, draftDate, colorMap)).join('');
+  const body = rows.map((movie) => releasedRow(movie, layout, ranks, draftDate, colorMap)).join('');
 
   return '<div class="info-tab-card draft-unpicked-card draft-unpicked-released">'
     + `<div class="draft-unpicked-header">${heading}</div>`
@@ -94,8 +121,8 @@ function releasedCard(rows, heading, ranks, draftDate, colorMap) {
     + '<colgroup><col class="col-title"><col class="col-profit"><col class="col-rank"></colgroup>'
     + '<thead><tr>'
     + '<th>Movie</th>'
-    + '<th class="text-end">Profit (ROI)</th>'
-    + `<th class="text-end" title="${RANK_TIP}">Rank</th>`
+    + `<th class="text-end">${layout.heading}</th>`
+    + `<th class="text-end" title="${layout.rankTip}">Rank</th>`
     + '</tr></thead>'
     + `<tbody>${body}</tbody>`
     + '</table>'
@@ -124,10 +151,10 @@ export function buildUnpickedCards(view, season, today, mountEl) {
   const label = SEASON_LABEL[season] || season;
   const released = unpickedReleasedForDraft(view, season, today);
   const unreleased = unpickedUnreleasedForDraft(view, season, today);
-  const ranks = profitRanksForSeason(view, season);
+  const ranks = scoreRanksForSeason(view, season);
   const draftDate = getDraftDate(season);
 
-  mountEl.innerHTML = releasedCard(released, `Released - Unpicked - ${label}`, ranks, draftDate, null)
+  mountEl.innerHTML = releasedCard(released, figureLayout(view), `Released - Unpicked - ${label}`, ranks, draftDate, null)
     + unreleasedCard(unreleased, `Unreleased - Unpicked - ${label}`, null);
   reapplyCaps = () => balanceUnpickedCards(mountEl);
   reapplyCaps();
@@ -152,11 +179,11 @@ export function buildYearUnpickedCards(view, today, colorMap, mountEl, mainEl) {
   const draftDate = getDraftDate(draftDateSeasonFor(YEAR_TAB));
   const released = yearReleasedCandidates(view, draftDate, today);
   const unreleased = yearUnreleasedCandidates(view, draftDate, today);
-  const ranks = profitRanksEverySeason(view);
+  const ranks = scoreRanksEverySeason(view);
 
   // No draft date is passed down to the rows: there is nothing left in them for
   // it to mark.
-  mountEl.innerHTML = releasedCard(released, 'Released - All Year', ranks, null, colorMap)
+  mountEl.innerHTML = releasedCard(released, figureLayout(view), 'Released - All Year', ranks, null, colorMap)
     + unreleasedCard(unreleased, 'Unreleased - All Year', colorMap);
   reapplyCaps = () => fitUnpickedCardsTo(mountEl, mainEl);
   reapplyCaps();

@@ -13,11 +13,31 @@ export const SCORE_PARTS = [
   { key: 'golden_globes', label: 'Golden Globes', award: true },
   { key: 'sag', label: 'SAG', award: true },
   { key: 'bafta', label: 'BAFTA', award: true },
-  { key: 'diminishing_returns', label: 'Diminishing returns', heading: 'Reduction' },
+  { key: 'diminishing_returns', label: 'Diminishing returns', heading: 'Diminishing' },
 ];
 
 export function partsScored(ruleset) {
   return SCORE_PARTS.filter((part) => ruleset?.[part.key]?.on === true);
+}
+
+// Whether the Ruleset scores the box office and nothing else. A contract 3 file
+// lists no Scoring categories, because the box office was the only one.
+export function scoresBoxOfficeAlone(ruleset) {
+  return Object.entries(ruleset ?? {}).every(([name, setting]) => (
+    typeof setting?.on !== 'boolean' || setting.on === (name === 'box_office')
+  ));
+}
+
+export function scoresBoxOffice(ruleset) {
+  return scoresBoxOfficeAlone(ruleset) || ruleset.box_office.on;
+}
+
+// The scored parts to show, an awards body's only once it has nominated a Movie
+// on the Board. `rows` are Board rows, each with its `scoreParts`.
+export function partsShown(ruleset, rows) {
+  return partsScored(ruleset).filter((part) => (
+    !part.award || rows.some((row) => row.scoreParts[part.key] !== null)
+  ));
 }
 
 function valueOn(series, date) {

@@ -1,5 +1,5 @@
 // One card per roster member for the Season on screen: their total, their rank,
-// and the three Picks it is made of.
+// and the Picks they hold.
 //
 // Ported from the old site's `js/draft/leaderboard.js`. What changed is who the
 // cards are for: the old page listed the five names it had in its source, and
@@ -7,22 +7,31 @@
 // the front (#52).
 
 import { movieTitleLink } from '../shared/cards.js';
-import { colorClass, escapeHtml, fmt } from '../shared/format.js';
+import { colorClass, escapeHtml, signed } from '../shared/format.js';
+import { scoreTrigger } from '../shared/score-breakdown.js';
 
-import { isSeasonalOrAlt, leaderboardForDraft, picksForDraft } from './season-helpers.js';
+import { scoreFormat } from './score-text.js';
+import {
+  isAlt, isSeasonalOrAlt, leaderboardForDraft, picksForDraft,
+} from './season-helpers.js';
 import { getAffectedImdbIds } from './whatif-store.js';
 
-// The signed form the picks list uses. The card's own total is unsigned, so the
-// two read as a figure and its parts rather than as two figures.
-function fmtSigned(value) {
-  if (value == null) return '—';
-  if (value === 0) return fmt(0);
-  return (value > 0 ? '+' : '-') + fmt(Math.abs(value));
+// The fewest rows a card draws, so an empty slot is a gap rather than a shorter
+// card.
+const MIN_PICK_ROWS = 3;
+
+// A Pick's own figure, signed where the card's total is not.
+function pickFigure(pick, view) {
+  if (pick.scoreTd == null) return '<span class="text-neu">—</span>';
+  const format = scoreFormat(view);
+  const text = signed(pick.scoreTd, format(pick.scoreTd));
+  const html = isAlt(pick)
+    ? `<span class="text-neu" title="An alt scores nothing">${text}</span>`
+    : `<span class="${colorClass(pick.scoreTd)}">${text}</span>`;
+  return scoreTrigger(html, pick);
 }
 
-// A Slate is three slots wide whatever it holds, so an empty one is a gap in a
-// row of three rather than a shorter card.
-function pickRow(pick, affected) {
+function pickRow(pick, view, affected) {
   if (!pick) {
     return '<div class="draft-lb-pick">'
       + '<span class="draft-lb-pick-name text-neu">—</span>'
@@ -37,14 +46,11 @@ function pickRow(pick, affected) {
       + '</div>';
   }
 
-  const profitHtml = pick.profitTd == null
-    ? '<span class="text-neu">—</span>'
-    : `<span class="${colorClass(pick.profitTd)}">${fmtSigned(pick.profitTd)}</span>`;
   const swappedAttr = affected[pick.imdbId] ? ' data-swapped="1"' : '';
 
   return `<div class="draft-lb-pick"${swappedAttr} title="${escapeHtml(pick.title)}">`
-    + `<span class="draft-lb-pick-name">${movieTitleLink(pick.imdbId, escapeHtml(pick.title))}</span>`
-    + `<span class="draft-lb-pick-profit">${profitHtml}</span>`
+    + `<span class="draft-lb-pick-name">${isAlt(pick) ? 'Alt: ' : ''}${movieTitleLink(pick.imdbId, escapeHtml(pick.title))}</span>`
+    + `<span class="draft-lb-pick-profit">${pickFigure(pick, view)}</span>`
     + '</div>';
 }
 
@@ -63,8 +69,11 @@ export function buildLeaderboard(view, season, colorMap, mountEl) {
   const rows = leaderboardForDraft(view, season);
   const affected = getAffectedImdbIds();
 
+  const format = scoreFormat(view);
+
   const cards = rows.map((row, index) => {
-    const totalHtml = `<span class="${colorClass(row.total)}">${fmt(row.total)}</span>`;
+    const totalHtml = `<span class="${colorClass(row.total)}">${format(row.total)}</span>`;
+    const slots = Array.from({ length: Math.max(MIN_PICK_ROWS, row.picks.length) }, (_, slot) => row.picks[slot]);
     const hasSwap = row.picks.some((pick) => pick && affected[pick.imdbId]);
     const changedAttr = hasSwap ? ' data-changed="1"' : '';
     const color = colorMap[row.userId] || '#ccc';
@@ -79,9 +88,7 @@ export function buildLeaderboard(view, season, colorMap, mountEl) {
       + '</div>'
       + `<div class="draft-lb-total">${totalHtml}</div>`
       + '<div class="draft-lb-picks">'
-      + pickRow(row.picks[0], affected)
-      + pickRow(row.picks[1], affected)
-      + pickRow(row.picks[2], affected)
+      + slots.map((pick) => pickRow(pick, view, affected)).join('')
       + '</div>'
       + '</div>';
   }).join('');

@@ -17,35 +17,9 @@
 // nothing else, since a Board with no slice already renders with the
 // measurement columns empty.
 
-import { fetchArtifact, loadManifest, speculate } from '../shared/artifacts.js';
+import { loadManifest, speculate } from '../shared/artifacts.js';
 import { CampaignUnavailable } from '../shared/campaign-unavailable.js';
-
-import { sliceYearsToFetch } from './board.js';
-
-// The slices a Campaign needs, fetched together. A slice that fails is not
-// fatal: the Board renders from the Campaign artifact alone and simply shows
-// the measurement columns empty, which is the same state as a slice that has
-// not been generated yet.
-//
-// `inFlight` carries any slice already requested speculatively, keyed by year.
-// The manifest still decides what is asked for: a speculative slice for a year
-// the manifest does not publish is dropped rather than rendered, so what the
-// Board joins against does not depend on how the request was ordered.
-async function fetchSlices(campaign, movieYears, inFlight = new Map()) {
-  const years = sliceYearsToFetch(campaign, movieYears);
-  const settled = await Promise.allSettled(
-    years.map(
-      (year) => inFlight.get(year) ?? fetchArtifact(`movies/${year}.json`),
-    ),
-  );
-
-  const slices = [];
-  for (const [index, result] of settled.entries()) {
-    if (result.status === 'fulfilled') slices.push(result.value);
-    else console.warn(`Movie slice ${years[index]} did not load`, result.reason);
-  }
-  return slices;
-}
+import { fetchSlices } from '../shared/movie-slices.js';
 
 // Everything one Campaign page needs. Both arguments are required: every
 // caller reads them off its own path, and the manifest names no Campaign to

@@ -6,15 +6,12 @@
 // the gate.
 
 import { movieTitleLink } from '../shared/cards.js';
-import { escapeHtml, fmt, fmtPct } from '../shared/format.js';
+import {
+  escapeHtml, fmtPct, fmtPointsAdded, signed,
+} from '../shared/format.js';
 
+import { rankLabel, scoreFormat, scoreWord } from './score-text.js';
 import { everyHolderHasScored, highlightsForDraft, highlightsGatePicks } from './season-helpers.js';
-
-function fmtSigned(value) {
-  if (value == null) return '—';
-  if (value === 0) return fmt(0);
-  return (value > 0 ? '+' : '-') + fmt(Math.abs(value));
-}
 
 // The film a tile names, as the way into its page. Every tile but Mr.
 // Consistent names one, and that one names a holder instead (#188).
@@ -53,21 +50,32 @@ export function buildHighlights(view, season, colorMap, mountEl) {
   }
 
   const highlights = highlightsForDraft(view, season);
+  const format = scoreFormat(view);
+  const word = scoreWord(view);
+  const metacriticScored = view.parts.some((part) => part.key === 'metacritic');
   let html = '';
 
   if (highlights.steal) {
     html += tile('pos', 'Steal of the Draft',
       movieName(highlights.steal),
-      `${userChip(highlights.steal.userId, highlights.steal.username, colorMap)} &middot; Pick #${highlights.steal.draftPick} &rarr; Profit rank #${highlights.steal.profitRank}`,
-      'Lowest pick with the highest profit');
+      `${userChip(highlights.steal.userId, highlights.steal.username, colorMap)} &middot; Pick #${highlights.steal.draftPick} &rarr; ${rankLabel(view)} #${highlights.steal.rank}`,
+      `Lowest pick with the highest ${word}`);
   }
   if (highlights.bust) {
     html += tile('neg', 'Bust of the Draft',
       movieName(highlights.bust),
-      `${userChip(highlights.bust.userId, highlights.bust.username, colorMap)} &middot; Pick #${highlights.bust.draftPick} &rarr; Profit rank #${highlights.bust.profitRank}`,
-      'Highest pick with the lowest profit');
+      `${userChip(highlights.bust.userId, highlights.bust.username, colorMap)} &middot; Pick #${highlights.bust.draftPick} &rarr; ${rankLabel(view)} #${highlights.bust.rank}`,
+      `Highest pick with the lowest ${word}`);
   }
-  if (highlights.roi) {
+  if (metacriticScored && highlights.criticsFavourite) {
+    const { userId, username, rating, points } = highlights.criticsFavourite;
+    const added = points === null ? '' : ` (${fmtPointsAdded(points)})`;
+    html += tile('pos', 'Critics’ Favourite',
+      movieName(highlights.criticsFavourite),
+      `${userChip(userId, username, colorMap)} &middot; ${rating}${added}`,
+      'Best Metacritic rating');
+  }
+  if (!metacriticScored && highlights.roi) {
     html += tile('pos', 'Highest ROI',
       movieName(highlights.roi),
       `${userChip(highlights.roi.userId, highlights.roi.username, colorMap)} &middot; ${fmtPct(highlights.roi.ratio * 100)}`,
@@ -76,20 +84,20 @@ export function buildHighlights(view, season, colorMap, mountEl) {
   if (highlights.mostConsistent) {
     html += tile('pos', 'Mr. Consistent',
       userChip(highlights.mostConsistent.userId, highlights.mostConsistent.username, colorMap),
-      `${fmt(highlights.mostConsistent.range)} range across picks`,
+      `${format(highlights.mostConsistent.range)} range across picks`,
       'Smallest gap between best and worst pick');
   }
   if (highlights.biggestWinner) {
     html += tile('pos', 'Biggest Winner',
       movieName(highlights.biggestWinner),
-      `${userChip(highlights.biggestWinner.userId, highlights.biggestWinner.username, colorMap)} &middot; ${fmtSigned(highlights.biggestWinner.profit)}`,
-      'Highest single-pick profit');
+      `${userChip(highlights.biggestWinner.userId, highlights.biggestWinner.username, colorMap)} &middot; ${signed(highlights.biggestWinner.score, format(highlights.biggestWinner.score))}`,
+      `Highest single-pick ${word}`);
   }
   if (highlights.biggestLoser) {
     html += tile('neg', 'Biggest Loser',
       movieName(highlights.biggestLoser),
-      `${userChip(highlights.biggestLoser.userId, highlights.biggestLoser.username, colorMap)} &middot; ${fmtSigned(highlights.biggestLoser.profit)}`,
-      'Lowest single-pick profit');
+      `${userChip(highlights.biggestLoser.userId, highlights.biggestLoser.username, colorMap)} &middot; ${signed(highlights.biggestLoser.score, format(highlights.biggestLoser.score))}`,
+      `Lowest single-pick ${word}`);
   }
 
   mountEl.innerHTML = html ? `<div class="draft-hl-strip">${html}</div>` : '';

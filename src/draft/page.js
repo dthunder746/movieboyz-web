@@ -18,6 +18,7 @@
 
 import { loadManifest } from '../shared/artifacts.js';
 import { CampaignUnavailable } from '../shared/campaign-unavailable.js';
+import { mountDetails } from '../shared/details.js';
 import { colorClass, fmt, fmtPct, fmtTimestamp } from '../shared/format.js';
 import { paintCachedFavicon, paintLeaderFavicon } from '../shared/favicon.js';
 import { currentRoot } from '../shared/location.js';
@@ -33,6 +34,7 @@ import { buildHighlights } from './highlights.js';
 import { DRAFT_LAYOUT } from './layout.js';
 import { buildLeaderboard } from './leaderboard.js';
 import { buildPicksTable, buildYearPicksTable } from './picks-table.js';
+import { scoreFormat } from './score-text.js';
 import { picksForDraft, snapshotForSeason } from './season-helpers.js';
 import { whatifStandings } from './standings.js';
 import { buildStandingsStrip } from './standings-strip.js';
@@ -136,8 +138,8 @@ function tabLabel(tab) {
   return isYearTab(tab) ? YEAR_TAB_LABEL : SEASON_LABEL[tab];
 }
 
-function init({ campaign }) {
-  const board = buildDraftBoard(campaign);
+function init({ campaign, slices }) {
+  const board = buildDraftBoard(campaign, slices);
   const today = todayIso();
 
   // Colours are handed out over the Users the Campaign scored, in sorted order,
@@ -179,6 +181,7 @@ function init({ campaign }) {
   const unpickedEl = document.getElementById('draft-unpicked');
 
   mountWhatifMode();
+  mountDetails();
 
   // The Board as what-if has left it. Rebuilt on every render rather than kept
   // in step, so the four surfaces cannot disagree about what is on the board.
@@ -293,6 +296,7 @@ function init({ campaign }) {
   }
 
   function runNumberTweens(before, after) {
+    const fmtTotal = scoreFormat(board);
     for (const card of document.querySelectorAll('#draft-leaderboard .draft-lb-card')) {
       const userId = card.dataset.user;
       const totalEl = card.querySelector('.draft-lb-total');
@@ -301,7 +305,7 @@ function init({ campaign }) {
       const from = before.totals[userId];
       const to = after.totals[userId];
       if (from == null || to == null) continue;
-      tweenNumber(totalEl.querySelector('span') || totalEl, from, to, TWEEN_MS, fmt, colorClass);
+      tweenNumber(totalEl.querySelector('span') || totalEl, from, to, TWEEN_MS, fmtTotal, colorClass);
     }
 
     for (const row of document.querySelectorAll('#draft-picks tbody tr')) {

@@ -27,6 +27,7 @@ function movie(overrides = {}) {
     profitTd: 100,
     breakeven: 50,
     releaseDate: '2026-02-01',
+    scoreTd: 'profitTd' in overrides ? overrides.profitTd : 100,
     ...overrides,
   };
 }
@@ -34,6 +35,8 @@ function movie(overrides = {}) {
 const VIEW = {
   users: [],
   ghostSlots: [],
+  boxOfficeAlone: true,
+  parts: [],
   rows: [
     movie(),
     movie({ imdbId: 'tt2', title: 'Tenet', releaseDate: '2026-11-01', profitTd: null }),

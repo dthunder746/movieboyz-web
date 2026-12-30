@@ -13,6 +13,8 @@ beforeEach(() => {
 const VIEW = {
   users: [{ userId: 'a', username: 'Ann' }],
   ghostSlots: [],
+  boxOfficeAlone: true,
+  parts: [],
   rows: [{
     imdbId: 'tt1',
     title: 'Heat',
@@ -22,6 +24,7 @@ const VIEW = {
     username: 'Ann',
     draftPick: 1,
     profitTd: 100,
+    scoreTd: 100,
     breakeven: 50,
     releaseDate: '2026-02-01',
   }],

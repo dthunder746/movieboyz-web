@@ -2687,6 +2687,7 @@ button.league-card-header:hover {
 }
 
 .draft-lb-pick-profit {
+  position: relative;
   flex: 0 0 auto;
 }
 
@@ -2711,6 +2712,7 @@ button.league-card-header:hover {
   white-space: nowrap;
   vertical-align: middle;
 }
+.draft-picks-table .draft-pick-title.scorecard-movie-name { display: inline-flex; }
 
 .draft-picks-table th,
 .draft-picks-table td {
@@ -2730,6 +2732,18 @@ button.league-card-header:hover {
 
 .draft-picks-table tbody tr:last-child td {
   border-bottom: none;
+}
+
+/* On a small screen the Score stands for its parts, and the name takes what the
+   other columns leave. 3.25rem is the User badge and the Pick icon before it. */
+@media (max-width: 720px) {
+  .draft-picks-table .draft-part { display: none; }
+  .draft-picks-table:has(.draft-part) { min-width: 0; }
+  .draft-picks-table:has(.draft-part) .cell-title {
+    width: 100%;
+    max-width: 0;
+  }
+  .draft-picks-table:has(.draft-part) .draft-pick-title { max-width: calc(100% - 3.25rem); }
 }
 
 /* Only the Hits & Bombs tab carries this column: those Picks are the ones

@@ -8,7 +8,7 @@ import {
   initialTab,
   isYearTab,
   lockedOnBoard,
-  profitRanksEverySeason,
+  scoreRanksEverySeason,
   yearLongPicks,
   yearReleasedCandidates,
   yearUnreleasedCandidates,
@@ -31,7 +31,7 @@ function row(overrides = {}) {
     season: 'SUMMER',
     breakeven: 100,
     profitTd: null,
-    scoreTd: null,
+    scoreTd: overrides.profitTd ?? null,
     userId: null,
     username: null,
     pickType: null,
@@ -211,14 +211,14 @@ describe('the year tab candidates', () => {
   });
 });
 
-describe('profitRanksEverySeason', () => {
+describe('scoreRanksEverySeason', () => {
   it('ranks each Movie within its own Season, in one lookup', () => {
     const rows = [
       row({ imdbId: 'ttW1', season: 'WINTER', profitTd: 10 }),
       row({ imdbId: 'ttW2', season: 'WINTER', profitTd: 90 }),
       row({ imdbId: 'ttF1', season: 'FALL', profitTd: 5 }),
     ];
-    const ranks = profitRanksEverySeason(view(rows));
+    const ranks = scoreRanksEverySeason(view(rows));
     expect(ranks.ttW2).toBe(1);
     expect(ranks.ttW1).toBe(2);
     expect(ranks.ttF1).toBe(1);

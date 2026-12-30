@@ -11,7 +11,7 @@
 
 import {
   ghostRowFrom,
-  profitRanksForSeason,
+  scoreRanksForSeason,
   releasedOf,
   unreleasedOf,
 } from './season-helpers.js';
@@ -121,10 +121,10 @@ export function yearUnreleasedCandidates(view, draftDate, today) {
 // the Seasons in a single table, and a rank is only meaningful against the
 // Season the film opened in, so the three maps are merged rather than a fourth
 // ranking being invented over the whole year.
-export function profitRanksEverySeason(view) {
+export function scoreRanksEverySeason(view) {
   const ranks = {};
   for (const season of SEASON_ORDER) {
-    Object.assign(ranks, profitRanksForSeason(view, season));
+    Object.assign(ranks, scoreRanksForSeason(view, season));
   }
   return ranks;
 }

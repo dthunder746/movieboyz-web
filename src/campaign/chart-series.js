@@ -15,8 +15,9 @@
 
 import { shiftIsoDate } from '../shared/format.js';
 import { movieSeries, scoreSeries, slateSeries } from '../shared/score-fields.js';
+import { scoresBoxOfficeAlone } from '../shared/score-parts.js';
 
-import { scoresBoxOfficeAlone, usernameMap } from './board.js';
+import { usernameMap } from './board.js';
 import { totalSeries } from './standings.js';
 
 const MILLION = 1e6;
