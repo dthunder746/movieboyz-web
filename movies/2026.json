@@ -1,7 +1,7 @@
 {
   "contract_version": 4,
   "release_year": 2026,
-  "latest_date": "2026-12-28",
+  "latest_date": "2026-12-29",
   "movies": [
     {
       "imdb_id": "tt0427340",
@@ -11,7 +11,7 @@
       "estimated_budget": false,
       "season": "SUMMER",
       "gross_td": 113832251,
-      "days_running": 206,
+      "days_running": 207,
       "daily_change": {
         "2026-06-04": 4441692,
         "2026-06-05": 7354000,
@@ -221,7 +221,7 @@
       "estimated_budget": false,
       "season": "FALL",
       "gross_td": 21381080,
-      "days_running": 52,
+      "days_running": 53,
       "daily_change": {
         "2026-11-06": 3533127,
         "2026-11-07": 5779424,
@@ -377,7 +377,7 @@
       "estimated_budget": true,
       "season": "WINTER",
       "gross_td": 2967647,
-      "days_running": 339,
+      "days_running": 340,
       "daily_change": {
         "2026-01-25": 147473,
         "2026-01-28": 371286,
@@ -575,7 +575,7 @@
       "estimated_budget": true,
       "season": "FALL",
       "gross_td": 961141,
-      "days_running": 87,
+      "days_running": 88,
       "daily_change": {
         "2026-10-03": 550000,
         "2026-10-04": 42984,
@@ -686,7 +686,7 @@
       "estimated_budget": true,
       "season": "FALL",
       "gross_td": 4252339,
-      "days_running": 101,
+      "days_running": 102,
       "daily_change": {
         "2026-09-19": 2315162,
         "2026-09-20": 50937,
@@ -821,7 +821,7 @@
       "estimated_budget": false,
       "season": "WINTER",
       "gross_td": 1021426595,
-      "days_running": 248,
+      "days_running": 249,
       "daily_change": {
         "2026-04-23": 31100000,
         "2026-04-24": 27300000,
@@ -1072,8 +1072,8 @@
       "budget": 30000000,
       "estimated_budget": false,
       "season": "FALL",
-      "gross_td": 45035002,
-      "days_running": 38,
+      "gross_td": 45110392,
+      "days_running": 39,
       "daily_change": {
         "2026-11-07": 344985,
         "2026-11-08": -7520,
@@ -1120,7 +1120,8 @@
         "2026-12-22": 119378,
         "2026-12-23": 690,
         "2026-12-27": 445718,
-        "2026-12-28": 57975
+        "2026-12-28": 57975,
+        "2026-12-29": 75390
       },
       "weekly_gross": {
         "2026-W45": 337465,
@@ -1131,7 +1132,7 @@
         "2026-W50": 4442212,
         "2026-W51": 1552401,
         "2026-W52": 662584,
-        "2026-W53": 57975
+        "2026-W53": 133365
       },
       "gross": {
         "2026-04-13": 0,
@@ -1185,7 +1186,8 @@
         "2026-12-23": 44531309,
         "2026-12-26": 44531309,
         "2026-12-27": 44977027,
-        "2026-12-28": 45035002
+        "2026-12-28": 45035002,
+        "2026-12-29": 45110392
       },
       "ratings": {
         "fetched_at": "2026-12-28",
@@ -1232,7 +1234,7 @@
       "estimated_budget": false,
       "season": "WINTER",
       "gross_td": 688960936,
-      "days_running": 283,
+      "days_running": 284,
       "daily_change": {
         "2026-03-20": 33403110,
         "2026-03-21": 107580636,
@@ -1591,7 +1593,7 @@
       "estimated_budget": true,
       "season": "WINTER",
       "gross_td": 5744057,
-      "days_running": 283,
+      "days_running": 284,
       "daily_change": {
         "2026-03-20": 2335928,
         "2026-03-23": 833845,
@@ -1786,7 +1788,7 @@
       "estimated_budget": false,
       "season": "WINTER",
       "gross_td": 9242034,
-      "days_running": 318,
+      "days_running": 319,
       "daily_change": {
         "2026-02-12": 450000,
         "2026-02-13": 965000,
@@ -1908,7 +1910,7 @@
       "estimated_budget": false,
       "season": "WINTER",
       "gross_td": 721443,
-      "days_running": 248,
+      "days_running": 249,
       "daily_change": {
         "2026-04-25": 472111,
         "2026-04-26": 15737,
@@ -1983,7 +1985,7 @@
       "estimated_budget": true,
       "season": "FALL",
       "gross_td": 860781,
-      "days_running": 59,
+      "days_running": 60,
       "daily_change": {
         "2026-10-31": 480000,
         "2026-11-02": 36992,
@@ -2062,7 +2064,7 @@
       "estimated_budget": true,
       "season": "FALL",
       "gross_td": 1615012,
-      "days_running": 66,
+      "days_running": 67,
       "daily_change": {
         "2026-10-23": 433785,
         "2026-10-24": 284079,
@@ -2175,7 +2177,7 @@
       "estimated_budget": true,
       "season": "SUMMER",
       "gross_td": 60072369,
-      "days_running": 171,
+      "days_running": 172,
       "daily_change": {
         "2026-06-26": 156273,
         "2026-06-27": 222831,
@@ -2431,7 +2433,7 @@
       "estimated_budget": false,
       "season": "FALL",
       "gross_td": 3183566,
-      "days_running": 66,
+      "days_running": 67,
       "daily_change": {
         "2026-10-22": 85000,
         "2026-10-23": 215000,
@@ -2543,7 +2545,7 @@
       "estimated_budget": false,
       "season": "WINTER",
       "gross_td": 2609598,
-      "days_running": 262,
+      "days_running": 263,
       "daily_change": {
         "2026-04-11": 1700000,
         "2026-04-12": -52283,
@@ -2622,7 +2624,7 @@
       "estimated_budget": false,
       "season": "WINTER",
       "gross_td": 44856736,
-      "days_running": 353,
+      "days_running": 354,
       "daily_change": {
         "2026-01-08": 900000,
         "2026-01-09": 2360000,
@@ -2750,7 +2752,7 @@
       "estimated_budget": false,
       "season": "WINTER",
       "gross_td": 5215115,
-      "days_running": 332,
+      "days_running": 333,
       "daily_change": {
         "2026-01-29": 260013,
         "2026-01-31": 411872,
@@ -2896,7 +2898,7 @@
       "estimated_budget": false,
       "season": "SUMMER",
       "gross_td": 248136359,
-      "days_running": 199,
+      "days_running": 200,
       "daily_change": {
         "2026-06-11": 6599496,
         "2026-06-12": 12520000,
@@ -3201,7 +3203,7 @@
       "estimated_budget": true,
       "season": "WINTER",
       "gross_td": 3550879,
-      "days_running": 346,
+      "days_running": 347,
       "daily_change": {
         "2026-01-15": 154100,
         "2026-03-04": 2329084,
@@ -3282,8 +3284,8 @@
       "budget": 15000000,
       "estimated_budget": true,
       "season": "FALL",
-      "gross_td": 56023515,
-      "days_running": 52,
+      "gross_td": 56066080,
+      "days_running": 53,
       "daily_change": {
         "2026-11-03": 5214,
         "2026-11-05": 900000,
@@ -3336,7 +3338,8 @@
         "2026-12-25": 91142,
         "2026-12-26": 100000,
         "2026-12-27": 1134212,
-        "2026-12-28": 47004
+        "2026-12-28": 47004,
+        "2026-12-29": 42565
       },
       "weekly_gross": {
         "2026-W45": 12538739,
@@ -3347,7 +3350,7 @@
         "2026-W50": 3026077,
         "2026-W51": 1854714,
         "2026-W52": 1507669,
-        "2026-W53": 47004
+        "2026-W53": 89569
       },
       "gross": {
         "2026-04-13": 0,
@@ -3407,7 +3410,8 @@
         "2026-12-25": 54742299,
         "2026-12-26": 54842299,
         "2026-12-27": 55976511,
-        "2026-12-28": 56023515
+        "2026-12-28": 56023515,
+        "2026-12-29": 56066080
       },
       "ratings": {
         "fetched_at": "2026-12-31",
@@ -3454,7 +3458,7 @@
       "estimated_budget": false,
       "season": "SUMMER",
       "gross_td": 171842610,
-      "days_running": 129,
+      "days_running": 130,
       "daily_change": {
         "2026-08-20": 3000000,
         "2026-08-21": 7600000,
@@ -3674,7 +3678,7 @@
       "estimated_budget": false,
       "season": "FALL",
       "gross_td": 11749754,
-      "days_running": 33,
+      "days_running": 34,
       "daily_change": {
         "2026-11-26": 2945196,
         "2026-11-27": 1581604,
@@ -3780,7 +3784,7 @@
       "estimated_budget": false,
       "season": "SUMMER",
       "gross_td": 129570110,
-      "days_running": 234,
+      "days_running": 235,
       "daily_change": {
         "2026-05-07": 5200000,
         "2026-05-08": 11800000,
@@ -3973,7 +3977,7 @@
       "estimated_budget": true,
       "season": "SUMMER",
       "gross_td": 123893956,
-      "days_running": 122,
+      "days_running": 123,
       "daily_change": {
         "2026-08-27": 1700000,
         "2026-08-28": 3600000,
@@ -4124,7 +4128,7 @@
       "estimated_budget": false,
       "season": "WINTER",
       "gross_td": 2555070,
-      "days_running": 311,
+      "days_running": 312,
       "daily_change": {
         "2026-02-19": 250000,
         "2026-02-20": 460000,
@@ -4208,7 +4212,7 @@
       "estimated_budget": false,
       "season": "FALL",
       "gross_td": 9555,
-      "days_running": 24,
+      "days_running": 25,
       "daily_change": {
         "2026-12-07": 9555
       },
@@ -4265,7 +4269,7 @@
       "estimated_budget": false,
       "season": "SUMMER",
       "gross_td": 3034026,
-      "days_running": 157,
+      "days_running": 158,
       "daily_change": {
         "2026-07-23": 475000,
         "2026-07-24": 375000,
@@ -4391,7 +4395,7 @@
       "estimated_budget": false,
       "season": "FALL",
       "gross_td": 75550824,
-      "days_running": 66,
+      "days_running": 67,
       "daily_change": {
         "2026-10-23": 4289386,
         "2026-10-24": 6710614,
@@ -4560,7 +4564,7 @@
       "estimated_budget": true,
       "season": "WINTER",
       "gross_td": 2992588,
-      "days_running": 353,
+      "days_running": 354,
       "daily_change": {
         "2026-01-09": 514257,
         "2026-01-10": 700569,
@@ -4730,7 +4734,7 @@
       "estimated_budget": false,
       "season": "SUMMER",
       "gross_td": 39321916,
-      "days_running": 122,
+      "days_running": 123,
       "daily_change": {
         "2026-08-27": 850000,
         "2026-08-28": 2150000,
@@ -4862,8 +4866,8 @@
       "budget": 400000000,
       "estimated_budget": false,
       "season": "FALL",
-      "gross_td": 1591808266,
-      "days_running": 10,
+      "gross_td": 1639945708,
+      "days_running": 11,
       "daily_change": {
         "2026-12-16": 101300000,
         "2026-12-17": 217100000,
@@ -4877,12 +4881,13 @@
         "2026-12-25": 38044364,
         "2026-12-26": 229400000,
         "2026-12-27": -2402152,
-        "2026-12-28": 49027041
+        "2026-12-28": 49027041,
+        "2026-12-29": 48137442
       },
       "weekly_gross": {
         "2026-W51": 977551677,
         "2026-W52": 565229548,
-        "2026-W53": 49027041
+        "2026-W53": 97164483
       },
       "gross": {
         "2026-04-13": 0,
@@ -4899,7 +4904,8 @@
         "2026-12-25": 1315783377,
         "2026-12-26": 1545183377,
         "2026-12-27": 1542781225,
-        "2026-12-28": 1591808266
+        "2026-12-28": 1591808266,
+        "2026-12-29": 1639945708
       },
       "ratings": {
         "fetched_at": "2026-12-31",
@@ -4946,7 +4952,7 @@
       "estimated_budget": true,
       "season": "FALL",
       "gross_td": 2548593,
-      "days_running": 101,
+      "days_running": 102,
       "daily_change": {
         "2026-09-16": 51433,
         "2026-09-21": 1126,
@@ -5059,7 +5065,7 @@
       "estimated_budget": false,
       "season": "SUMMER",
       "gross_td": 2540510942,
-      "days_running": 150,
+      "days_running": 151,
       "daily_change": {
         "2026-07-30": 72667213,
         "2026-07-31": 96000000,
@@ -5372,7 +5378,7 @@
       "estimated_budget": true,
       "season": "WINTER",
       "gross_td": 33571113,
-      "days_running": 339,
+      "days_running": 340,
       "daily_change": {
         "2026-01-23": 1600000,
         "2026-01-24": 1600000,
@@ -5483,7 +5489,7 @@
       "estimated_budget": false,
       "season": "FALL",
       "gross_td": 94950298,
-      "days_running": 52,
+      "days_running": 53,
       "daily_change": {
         "2026-11-01": 177899,
         "2026-11-03": 14797,
@@ -5642,7 +5648,7 @@
       "estimated_budget": false,
       "season": "SUMMER",
       "gross_td": 6919546,
-      "days_running": 241,
+      "days_running": 242,
       "daily_change": {
         "2026-05-01": 1145988,
         "2026-05-02": 2254012,
@@ -5851,7 +5857,7 @@
       "estimated_budget": false,
       "season": "WINTER",
       "gross_td": 389686110,
-      "days_running": 297,
+      "days_running": 298,
       "daily_change": {
         "2026-03-06": 13452178,
         "2026-03-07": 74547822,
@@ -6127,7 +6133,7 @@
       "estimated_budget": true,
       "season": "SUMMER",
       "gross_td": 400093512,
-      "days_running": 213,
+      "days_running": 214,
       "daily_change": {
         "2026-05-28": 10400000,
         "2026-05-29": 28012634,
@@ -6298,18 +6304,19 @@
       "budget": 150000000,
       "estimated_budget": false,
       "season": "FALL",
-      "gross_td": 121769890,
-      "days_running": 3,
+      "gross_td": 132104890,
+      "days_running": 4,
       "daily_change": {
         "2026-12-24": 5600000,
         "2026-12-25": 20250000,
         "2026-12-26": 88150000,
         "2026-12-27": -805110,
-        "2026-12-28": 8575000
+        "2026-12-28": 8575000,
+        "2026-12-29": 10335000
       },
       "weekly_gross": {
         "2026-W52": 113194890,
-        "2026-W53": 8575000
+        "2026-W53": 18910000
       },
       "gross": {
         "2026-04-13": 0,
@@ -6318,7 +6325,8 @@
         "2026-12-25": 25850000,
         "2026-12-26": 114000000,
         "2026-12-27": 113194890,
-        "2026-12-28": 121769890
+        "2026-12-28": 121769890,
+        "2026-12-29": 132104890
       },
       "ratings": {
         "fetched_at": "2026-12-31",
@@ -6365,7 +6373,7 @@
       "estimated_budget": false,
       "season": "WINTER",
       "gross_td": 213835967,
-      "days_running": 304,
+      "days_running": 305,
       "daily_change": {
         "2026-02-26": 7800000,
         "2026-02-27": 21000000,
@@ -6551,7 +6559,7 @@
       "estimated_budget": false,
       "season": "WINTER",
       "gross_td": 3074576,
-      "days_running": 248,
+      "days_running": 249,
       "daily_change": {
         "2026-04-17": 70737,
         "2026-04-18": 97326,
@@ -6684,7 +6692,7 @@
       "estimated_budget": false,
       "season": "FALL",
       "gross_td": 54238172,
-      "days_running": 110,
+      "days_running": 111,
       "daily_change": {
         "2026-07-15": 108161,
         "2026-07-21": 15961686,
@@ -6852,7 +6860,7 @@
       "estimated_budget": false,
       "season": "FALL",
       "gross_td": 102586573,
-      "days_running": 73,
+      "days_running": 74,
       "daily_change": {
         "2026-10-15": 4000000,
         "2026-10-16": 9000000,
@@ -7010,7 +7018,7 @@
       "estimated_budget": false,
       "season": "SUMMER",
       "gross_td": 323932774,
-      "days_running": 171,
+      "days_running": 172,
       "daily_change": {
         "2026-07-09": 4500000,
         "2026-07-10": 13500000,
@@ -7241,7 +7249,7 @@
       "estimated_budget": true,
       "season": "SUMMER",
       "gross_td": 33591173,
-      "days_running": 124,
+      "days_running": 125,
       "daily_change": {
         "2026-08-30": 521022,
         "2026-09-03": 29291,
@@ -7316,7 +7324,7 @@
       "estimated_budget": false,
       "season": "WINTER",
       "gross_td": 51226173,
-      "days_running": 332,
+      "days_running": 333,
       "daily_change": {
         "2026-01-29": 3500000,
         "2026-01-30": 5400000,
@@ -7440,7 +7448,7 @@
       "estimated_budget": false,
       "season": "WINTER",
       "gross_td": 195379669,
-      "days_running": 318,
+      "days_running": 319,
       "daily_change": {
         "2026-02-12": 1000000,
         "2026-02-13": 6100000,
@@ -7724,7 +7732,7 @@
       "estimated_budget": true,
       "season": "SUMMER",
       "gross_td": 13513890,
-      "days_running": 227,
+      "days_running": 228,
       "daily_change": {
         "2026-05-15": 1140000,
         "2026-05-16": 1865000,
@@ -7814,7 +7822,7 @@
       "estimated_budget": true,
       "season": "SUMMER",
       "gross_td": 3003182,
-      "days_running": 136,
+      "days_running": 137,
       "daily_change": {
         "2026-08-14": 1027000,
         "2026-08-16": 67039,
@@ -7971,7 +7979,7 @@
       "estimated_budget": true,
       "season": "FALL",
       "gross_td": 40934,
-      "days_running": 94,
+      "days_running": 95,
       "daily_change": {
         "2026-09-28": 16902,
         "2026-09-30": 3401,
@@ -8049,7 +8057,7 @@
       "estimated_budget": true,
       "season": "FALL",
       "gross_td": 210463955,
-      "days_running": 53,
+      "days_running": 54,
       "daily_change": {
         "2026-11-05": 3505682,
         "2026-11-06": 2400000,
@@ -8197,7 +8205,7 @@
       "estimated_budget": true,
       "season": "WINTER",
       "gross_td": 10081294,
-      "days_running": 353,
+      "days_running": 354,
       "daily_change": {
         "2026-01-08": 1129924,
         "2026-01-09": 810000,
@@ -8361,7 +8369,7 @@
       "estimated_budget": true,
       "season": "WINTER",
       "gross_td": 2679904,
-      "days_running": 339,
+      "days_running": 340,
       "daily_change": {
         "2026-01-23": 565000,
         "2026-01-24": 710000,
@@ -8496,7 +8504,7 @@
       "estimated_budget": false,
       "season": "FALL",
       "gross_td": 39806013,
-      "days_running": 73,
+      "days_running": 74,
       "daily_change": {
         "2026-10-15": 900000,
         "2026-10-16": 2100000,
@@ -8656,7 +8664,7 @@
       "estimated_budget": false,
       "season": "WINTER",
       "gross_td": 1013300835,
-      "days_running": 271,
+      "days_running": 272,
       "daily_change": {
         "2026-04-01": 34502265,
         "2026-04-02": 24611190,
@@ -9069,7 +9077,7 @@
       "estimated_budget": false,
       "season": "WINTER",
       "gross_td": 11031947,
-      "days_running": 325,
+      "days_running": 326,
       "daily_change": {
         "2026-02-05": 450000,
         "2026-02-06": 850000,
@@ -9187,7 +9195,7 @@
       "estimated_budget": false,
       "season": "SUMMER",
       "gross_td": 121626243,
-      "days_running": 136,
+      "days_running": 137,
       "daily_change": {
         "2026-08-13": 6500000,
         "2026-08-14": 11950000,
@@ -9355,7 +9363,7 @@
       "estimated_budget": false,
       "season": "SUMMER",
       "gross_td": 1149682008,
-      "days_running": 192,
+      "days_running": 193,
       "daily_change": {
         "2026-06-18": 43500000,
         "2026-06-19": 53500000,
@@ -9664,7 +9672,7 @@
       "estimated_budget": false,
       "season": "SUMMER",
       "gross_td": 159494307,
-      "days_running": 136,
+      "days_running": 137,
       "daily_change": {
         "2026-08-03": 65601,
         "2026-08-04": 43747,
@@ -9866,7 +9874,7 @@
       "estimated_budget": false,
       "season": "WINTER",
       "gross_td": 600000,
-      "days_running": 262,
+      "days_running": 263,
       "daily_change": {
         "2026-04-12": 600000
       },
@@ -9923,7 +9931,7 @@
       "estimated_budget": true,
       "season": "SUMMER",
       "gross_td": 7949887,
-      "days_running": 241,
+      "days_running": 242,
       "daily_change": {
         "2026-05-01": 703873,
         "2026-05-02": 1448400,
@@ -10190,7 +10198,7 @@
       "estimated_budget": false,
       "season": "WINTER",
       "gross_td": 3634724,
-      "days_running": 325,
+      "days_running": 326,
       "daily_change": {
         "2026-02-07": 720000,
         "2026-02-08": 44456,
@@ -10293,7 +10301,7 @@
       "estimated_budget": false,
       "season": "FALL",
       "gross_td": 42123436,
-      "days_running": 66,
+      "days_running": 67,
       "daily_change": {
         "2026-10-22": 620000,
         "2026-10-23": 1740000,
@@ -10437,7 +10445,7 @@
       "estimated_budget": true,
       "season": "WINTER",
       "gross_td": 4247554,
-      "days_running": 346,
+      "days_running": 347,
       "daily_change": {
         "2026-01-18": 781550,
         "2026-01-25": 787800,
@@ -10571,7 +10579,7 @@
       "estimated_budget": true,
       "season": "FALL",
       "gross_td": 1089066,
-      "days_running": 24,
+      "days_running": 25,
       "daily_change": {
         "2026-12-05": 400000,
         "2026-12-06": 46457,
@@ -10653,7 +10661,7 @@
       "estimated_budget": true,
       "season": "FALL",
       "gross_td": 9500000,
-      "days_running": 3,
+      "days_running": 4,
       "daily_change": {
         "2026-12-24": 1160000,
         "2026-12-25": 3270000,
@@ -10714,7 +10722,7 @@
       "estimated_budget": true,
       "season": "WINTER",
       "gross_td": 2391402,
-      "days_running": 276,
+      "days_running": 277,
       "daily_change": {
         "2026-03-28": 1170000,
         "2026-03-29": 1861,
@@ -10804,7 +10812,7 @@
       "estimated_budget": true,
       "season": "FALL",
       "gross_td": 0,
-      "days_running": 59,
+      "days_running": 60,
       "daily_change": {},
       "weekly_gross": {},
       "gross": {
@@ -10855,7 +10863,7 @@
       "estimated_budget": false,
       "season": "SUMMER",
       "gross_td": 345838416,
-      "days_running": 220,
+      "days_running": 221,
       "daily_change": {
         "2026-05-21": 12000000,
         "2026-05-22": 21000000,
@@ -11083,8 +11091,8 @@
       "budget": 20000000,
       "estimated_budget": false,
       "season": "SUMMER",
-      "gross_td": 10110735,
-      "days_running": 220,
+      "gross_td": 10113221,
+      "days_running": 221,
       "daily_change": {
         "2026-05-21": 430000,
         "2026-05-22": 1070000,
@@ -11148,7 +11156,8 @@
         "2026-12-22": 1479,
         "2026-12-23": 149,
         "2026-12-25": 137,
-        "2026-12-26": 262
+        "2026-12-26": 262,
+        "2026-12-29": 2486
       },
       "weekly_gross": {
         "2026-W21": 3723000,
@@ -11169,7 +11178,8 @@
         "2026-W49": 4146,
         "2026-W50": 4849,
         "2026-W51": 13741,
-        "2026-W52": 2027
+        "2026-W52": 2027,
+        "2026-W53": 2486
       },
       "gross": {
         "2026-04-13": 0,
@@ -11271,7 +11281,9 @@
         "2026-12-23": 10110336,
         "2026-12-24": 10110336,
         "2026-12-25": 10110473,
-        "2026-12-26": 10110735
+        "2026-12-26": 10110735,
+        "2026-12-28": 10110735,
+        "2026-12-29": 10113221
       },
       "ratings": {
         "fetched_at": "2026-12-22",
@@ -11318,7 +11330,7 @@
       "estimated_budget": false,
       "season": "WINTER",
       "gross_td": 23944025,
-      "days_running": 297,
+      "days_running": 298,
       "daily_change": {
         "2026-03-06": 5300000,
         "2026-03-07": 8260000,
@@ -11437,7 +11449,7 @@
       "estimated_budget": true,
       "season": "SUMMER",
       "gross_td": 706723,
-      "days_running": 157,
+      "days_running": 158,
       "daily_change": {
         "2026-07-25": 295731,
         "2026-07-26": 90736,
@@ -11515,7 +11527,7 @@
       "estimated_budget": false,
       "season": "WINTER",
       "gross_td": 53690303,
-      "days_running": 339,
+      "days_running": 340,
       "daily_change": {
         "2026-01-22": 1500000,
         "2026-01-23": 3500000,
@@ -11640,7 +11652,7 @@
       "estimated_budget": false,
       "season": "SUMMER",
       "gross_td": 72409615,
-      "days_running": 171,
+      "days_running": 172,
       "daily_change": {
         "2026-07-09": 2300000,
         "2026-07-10": 4400000,
@@ -11839,7 +11851,7 @@
       "estimated_budget": false,
       "season": "FALL",
       "gross_td": 5212443,
-      "days_running": 52,
+      "days_running": 53,
       "daily_change": {
         "2026-11-06": 832477,
         "2026-11-07": 1167523,
@@ -11938,7 +11950,7 @@
       "estimated_budget": true,
       "season": "FALL",
       "gross_td": 30073017,
-      "days_running": 117,
+      "days_running": 118,
       "daily_change": {
         "2026-09-02": 310927,
         "2026-09-03": 262099,
@@ -12116,7 +12128,7 @@
       "estimated_budget": false,
       "season": "WINTER",
       "gross_td": 5953183,
-      "days_running": 255,
+      "days_running": 256,
       "daily_change": {
         "2026-04-18": 2650000,
         "2026-04-21": 238753,
@@ -12235,7 +12247,7 @@
       "estimated_budget": true,
       "season": "FALL",
       "gross_td": 18421475,
-      "days_running": 108,
+      "days_running": 109,
       "daily_change": {
         "2026-09-11": 2519474,
         "2026-09-12": 3913482,
@@ -12403,8 +12415,8 @@
       "budget": 270000000,
       "estimated_budget": false,
       "season": "FALL",
-      "gross_td": 356673000,
-      "days_running": 10,
+      "gross_td": 365523000,
+      "days_running": 11,
       "daily_change": {
         "2026-12-16": 23026,
         "2026-12-17": 20000000,
@@ -12417,12 +12429,13 @@
         "2026-12-25": 28300000,
         "2026-12-26": 61700124,
         "2026-12-27": -300000,
-        "2026-12-28": 8200000
+        "2026-12-28": 8200000,
+        "2026-12-29": 8850000
       },
       "weekly_gross": {
         "2026-W51": 181000000,
         "2026-W52": 167473000,
-        "2026-W53": 8200000
+        "2026-W53": 17050000
       },
       "gross": {
         "2026-04-13": 0,
@@ -12439,7 +12452,8 @@
         "2026-12-25": 287072876,
         "2026-12-26": 348773000,
         "2026-12-27": 348473000,
-        "2026-12-28": 356673000
+        "2026-12-28": 356673000,
+        "2026-12-29": 365523000
       },
       "ratings": {
         "fetched_at": "2026-12-31",
@@ -12486,7 +12500,7 @@
       "estimated_budget": false,
       "season": "WINTER",
       "gross_td": 42414609,
-      "days_running": 325,
+      "days_running": 326,
       "daily_change": {
         "2026-02-05": 21435099,
         "2026-02-06": 1650000,
@@ -12596,7 +12610,7 @@
       "estimated_budget": true,
       "season": "FALL",
       "gross_td": 51250116,
-      "days_running": 87,
+      "days_running": 88,
       "daily_change": {
         "2026-10-01": 1200000,
         "2026-10-02": 2200000,
@@ -12735,7 +12749,7 @@
       "estimated_budget": true,
       "season": "FALL",
       "gross_td": 1000000,
-      "days_running": 73,
+      "days_running": 74,
       "daily_change": {
         "2026-10-18": 1000000
       },
@@ -12792,7 +12806,7 @@
       "estimated_budget": false,
       "season": "WINTER",
       "gross_td": 19382152,
-      "days_running": 276,
+      "days_running": 277,
       "daily_change": {
         "2026-03-26": 1000000,
         "2026-03-27": 1250000,
@@ -12929,7 +12943,7 @@
       "estimated_budget": false,
       "season": "SUMMER",
       "gross_td": 231277762,
-      "days_running": 206,
+      "days_running": 207,
       "daily_change": {
         "2026-06-04": 7700000,
         "2026-06-05": 17000000,
@@ -13103,7 +13117,7 @@
       "estimated_budget": false,
       "season": "SUMMER",
       "gross_td": 47262478,
-      "days_running": 178,
+      "days_running": 179,
       "daily_change": {
         "2026-07-03": 7597688,
         "2026-07-04": 13250000,
@@ -13297,7 +13311,7 @@
       "estimated_budget": false,
       "season": "WINTER",
       "gross_td": 58527279,
-      "days_running": 346,
+      "days_running": 347,
       "daily_change": {
         "2026-01-15": 2100000,
         "2026-01-16": 3500000,
@@ -13451,7 +13465,7 @@
       "estimated_budget": true,
       "season": "WINTER",
       "gross_td": 862745,
-      "days_running": 282,
+      "days_running": 283,
       "daily_change": {
         "2026-11-23": 6340,
         "2026-11-29": 6307,
@@ -13528,7 +13542,7 @@
       "estimated_budget": true,
       "season": "FALL",
       "gross_td": 181802861,
-      "days_running": 87,
+      "days_running": 88,
       "daily_change": {
         "2026-10-01": 4500000,
         "2026-10-02": 10602000,
@@ -13712,7 +13726,7 @@
       "estimated_budget": false,
       "season": "SUMMER",
       "gross_td": 4058340,
-      "days_running": 206,
+      "days_running": 207,
       "daily_change": {
         "2026-05-30": 170000,
         "2026-05-31": 102602,
@@ -13890,7 +13904,7 @@
       "estimated_budget": false,
       "season": "FALL",
       "gross_td": 3514063,
-      "days_running": 115,
+      "days_running": 116,
       "daily_change": {
         "2026-09-04": 782544,
         "2026-09-05": 1101040,
@@ -14000,7 +14014,7 @@
       "estimated_budget": false,
       "season": "SUMMER",
       "gross_td": 8078248,
-      "days_running": 192,
+      "days_running": 193,
       "daily_change": {
         "2026-06-19": 1111822,
         "2026-06-20": 1509853,
@@ -14189,7 +14203,7 @@
       "estimated_budget": false,
       "season": "WINTER",
       "gross_td": 26400616,
-      "days_running": 325,
+      "days_running": 326,
       "daily_change": {
         "2026-02-05": 744000,
         "2026-02-06": 2438945,
@@ -14349,7 +14363,7 @@
       "estimated_budget": true,
       "season": "FALL",
       "gross_td": 1327297,
-      "days_running": 38,
+      "days_running": 39,
       "daily_change": {
         "2026-11-21": 84200,
         "2026-11-22": -6247,
@@ -14460,7 +14474,7 @@
       "estimated_budget": false,
       "season": "WINTER",
       "gross_td": 6660385,
-      "days_running": 311,
+      "days_running": 312,
       "daily_change": {
         "2026-02-19": 2336248,
         "2026-02-20": 423776,
@@ -14594,7 +14608,7 @@
       "estimated_budget": true,
       "season": "FALL",
       "gross_td": 2081769,
-      "days_running": 73,
+      "days_running": 74,
       "daily_change": {
         "2026-10-04": 4385,
         "2026-10-06": 164387,
@@ -14754,7 +14768,7 @@
       "estimated_budget": true,
       "season": "SUMMER",
       "gross_td": 1793276,
-      "days_running": 150,
+      "days_running": 151,
       "daily_change": {
         "2026-08-01": 600000,
         "2026-08-03": 34877,
@@ -14910,7 +14924,7 @@
       "estimated_budget": false,
       "season": "SUMMER",
       "gross_td": 29790437,
-      "days_running": 129,
+      "days_running": 130,
       "daily_change": {
         "2026-08-20": 700000,
         "2026-08-22": 6800000,
@@ -15079,7 +15093,7 @@
       "estimated_budget": false,
       "season": "WINTER",
       "gross_td": 49305541,
-      "days_running": 332,
+      "days_running": 333,
       "daily_change": {
         "2026-01-29": 385000,
         "2026-01-30": 1515000,
@@ -15199,7 +15213,7 @@
       "estimated_budget": false,
       "season": "WINTER",
       "gross_td": 72896630,
-      "days_running": 318,
+      "days_running": 319,
       "daily_change": {
         "2026-02-12": 1010000,
         "2026-02-13": 2890000,
@@ -15348,8 +15362,8 @@
       "budget": 25000000,
       "estimated_budget": false,
       "season": "FALL",
-      "gross_td": 26184890,
-      "days_running": 24,
+      "gross_td": 26214700,
+      "days_running": 25,
       "daily_change": {
         "2026-12-03": 950000,
         "2026-12-04": 2100000,
@@ -15376,14 +15390,15 @@
         "2026-12-25": 80000,
         "2026-12-26": 119440,
         "2026-12-27": -3880,
-        "2026-12-28": 22770
+        "2026-12-28": 22770,
+        "2026-12-29": 29810
       },
       "weekly_gross": {
         "2026-W49": 11669565,
         "2026-W50": 10150215,
         "2026-W51": 3429290,
         "2026-W52": 913050,
-        "2026-W53": 22770
+        "2026-W53": 52580
       },
       "gross": {
         "2026-04-13": 0,
@@ -15413,7 +15428,8 @@
         "2026-12-25": 26046560,
         "2026-12-26": 26166000,
         "2026-12-27": 26162120,
-        "2026-12-28": 26184890
+        "2026-12-28": 26184890,
+        "2026-12-29": 26214700
       },
       "ratings": {
         "fetched_at": "2026-12-31",
@@ -15460,7 +15476,7 @@
       "estimated_budget": true,
       "season": "SUMMER",
       "gross_td": 2892355,
-      "days_running": 192,
+      "days_running": 193,
       "daily_change": {
         "2026-06-19": 920000,
         "2026-06-20": 680000,
@@ -15642,7 +15658,7 @@
       "estimated_budget": true,
       "season": "SUMMER",
       "gross_td": 3154974,
-      "days_running": 122,
+      "days_running": 123,
       "daily_change": {
         "2026-05-28": 412460,
         "2026-05-31": 175515,
@@ -15872,7 +15888,7 @@
       "estimated_budget": true,
       "season": "SUMMER",
       "gross_td": 34933978,
-      "days_running": 213,
+      "days_running": 214,
       "daily_change": {
         "2026-05-29": 2460000,
         "2026-05-30": 3290000,
@@ -16168,7 +16184,7 @@
       "estimated_budget": false,
       "season": "FALL",
       "gross_td": 25950000,
-      "days_running": 5,
+      "days_running": 6,
       "daily_change": {
         "2026-12-21": 65466,
         "2026-12-22": 6008,
@@ -16236,8 +16252,8 @@
       "budget": 150000000,
       "estimated_budget": false,
       "season": "FALL",
-      "gross_td": 585712291,
-      "days_running": 38,
+      "gross_td": 587044291,
+      "days_running": 39,
       "daily_change": {
         "2026-11-17": 13672,
         "2026-11-19": 21000000,
@@ -16277,7 +16293,8 @@
         "2026-12-24": 695000,
         "2026-12-26": 4665056,
         "2026-12-27": 95000,
-        "2026-12-28": 1224000
+        "2026-12-28": 1224000,
+        "2026-12-29": 1332000
       },
       "weekly_gross": {
         "2026-W47": 224318775,
@@ -16286,7 +16303,7 @@
         "2026-W50": 52309108,
         "2026-W51": 18776243,
         "2026-W52": 10666508,
-        "2026-W53": 1224000
+        "2026-W53": 2556000
       },
       "gross": {
         "2026-04-13": 0,
@@ -16332,7 +16349,8 @@
         "2026-12-25": 579728235,
         "2026-12-26": 584393291,
         "2026-12-27": 584488291,
-        "2026-12-28": 585712291
+        "2026-12-28": 585712291,
+        "2026-12-29": 587044291
       },
       "ratings": {
         "fetched_at": "2026-12-27",
@@ -16379,7 +16397,7 @@
       "estimated_budget": false,
       "season": "SUMMER",
       "gross_td": 133166572,
-      "days_running": 234,
+      "days_running": 235,
       "daily_change": {
         "2026-05-03": 85922,
         "2026-05-04": 59500,
@@ -16640,7 +16658,7 @@
       "estimated_budget": false,
       "season": "FALL",
       "gross_td": 106090092,
-      "days_running": 108,
+      "days_running": 109,
       "daily_change": {
         "2026-09-10": 4700000,
         "2026-09-11": 14600000,
@@ -16806,7 +16824,7 @@
       "estimated_budget": false,
       "season": "WINTER",
       "gross_td": 90552113,
-      "days_running": 255,
+      "days_running": 256,
       "daily_change": {
         "2026-04-16": 1500000,
         "2026-04-17": 3700000,
@@ -16960,7 +16978,7 @@
       "estimated_budget": true,
       "season": "WINTER",
       "gross_td": 695518,
-      "days_running": 360,
+      "days_running": 361,
       "daily_change": {
         "2026-01-01": 38149,
         "2026-01-03": 406969,
@@ -17052,8 +17070,8 @@
       "budget": 85000000,
       "estimated_budget": false,
       "season": "SUMMER",
-      "gross_td": 531333086,
-      "days_running": 180,
+      "gross_td": 531504011,
+      "days_running": 181,
       "daily_change": {
         "2026-06-27": 10349000,
         "2026-06-29": 6156850,
@@ -17184,7 +17202,8 @@
         "2026-12-20": 10050,
         "2026-12-22": 50722,
         "2026-12-23": 3906,
-        "2026-12-25": 513
+        "2026-12-25": 513,
+        "2026-12-29": 170925
       },
       "weekly_gross": {
         "2026-W26": 10349000,
@@ -17213,7 +17232,8 @@
         "2026-W49": 50673,
         "2026-W50": 38512,
         "2026-W51": 35942,
-        "2026-W52": 55141
+        "2026-W52": 55141,
+        "2026-W53": 170925
       },
       "gross": {
         "2026-04-13": 0,
@@ -17373,7 +17393,9 @@
         "2026-12-22": 531328667,
         "2026-12-23": 531332573,
         "2026-12-24": 531332573,
-        "2026-12-25": 531333086
+        "2026-12-25": 531333086,
+        "2026-12-28": 531333086,
+        "2026-12-29": 531504011
       },
       "ratings": {
         "fetched_at": "2026-12-22",
@@ -17420,7 +17442,7 @@
       "estimated_budget": false,
       "season": "WINTER",
       "gross_td": 241801072,
-      "days_running": 318,
+      "days_running": 319,
       "daily_change": {
         "2026-02-12": 3000000,
         "2026-02-13": 23200000,
@@ -17604,7 +17626,7 @@
       "estimated_budget": true,
       "season": "SUMMER",
       "gross_td": 18420625,
-      "days_running": 227,
+      "days_running": 228,
       "daily_change": {
         "2026-05-15": 386869,
         "2026-06-01": 2828868
@@ -17666,7 +17688,7 @@
       "estimated_budget": false,
       "season": "WINTER",
       "gross_td": 41235665,
-      "days_running": 353,
+      "days_running": 354,
       "daily_change": {
         "2026-01-08": 1400000,
         "2026-01-09": 3150000,
@@ -17805,7 +17827,7 @@
       "estimated_budget": true,
       "season": "SUMMER",
       "gross_td": 5052290,
-      "days_running": 136,
+      "days_running": 137,
       "daily_change": {
         "2026-08-14": 2684100,
         "2026-08-16": 5429,
@@ -17920,7 +17942,7 @@
       "estimated_budget": false,
       "season": "WINTER",
       "gross_td": 132492402,
-      "days_running": 269,
+      "days_running": 270,
       "daily_change": {
         "2026-04-02": 1700000,
         "2026-04-03": 4724320,
@@ -18062,7 +18084,7 @@
       "estimated_budget": true,
       "season": "SUMMER",
       "gross_td": 19620292,
-      "days_running": 143,
+      "days_running": 144,
       "daily_change": {
         "2026-08-07": 151005,
         "2026-08-08": 197990,
@@ -18245,7 +18267,7 @@
       "estimated_budget": true,
       "season": "FALL",
       "gross_td": 769569,
-      "days_running": 87,
+      "days_running": 88,
       "daily_change": {
         "2026-10-02": 192923,
         "2026-10-03": 273989,
@@ -18343,7 +18365,7 @@
       "estimated_budget": false,
       "season": "SUMMER",
       "gross_td": 9946709,
-      "days_running": 213,
+      "days_running": 214,
       "daily_change": {
         "2026-05-23": 102000,
         "2026-05-25": 24323,
@@ -18548,7 +18570,7 @@
       "estimated_budget": false,
       "season": "SUMMER",
       "gross_td": 12211320,
-      "days_running": 129,
+      "days_running": 130,
       "daily_change": {
         "2026-08-21": 1125000,
         "2026-08-22": 1989000,
@@ -18708,7 +18730,7 @@
       "estimated_budget": false,
       "season": "SUMMER",
       "gross_td": 693492689,
-      "days_running": 241,
+      "days_running": 242,
       "daily_change": {
         "2026-04-30": 50500000,
         "2026-05-01": 64100000,
@@ -18986,8 +19008,8 @@
       "budget": 25000000,
       "estimated_budget": false,
       "season": "WINTER",
-      "gross_td": 89205492,
-      "days_running": 290,
+      "gross_td": 89208690,
+      "days_running": 291,
       "daily_change": {
         "2026-03-13": 10412878,
         "2026-03-14": 17805122,
@@ -19073,7 +19095,8 @@
         "2026-11-29": 261,
         "2026-11-30": 9674,
         "2026-12-01": 75,
-        "2026-12-20": 957
+        "2026-12-20": 957,
+        "2026-12-29": 3198
       },
       "weekly_gross": {
         "2026-W11": 28218000,
@@ -19103,7 +19126,8 @@
         "2026-W47": 116,
         "2026-W48": 261,
         "2026-W49": 9749,
-        "2026-W51": 957
+        "2026-W51": 957,
+        "2026-W53": 3198
       },
       "gross": {
         "2026-03-12": 0,
@@ -19214,7 +19238,9 @@
         "2026-11-30": 89204460,
         "2026-12-01": 89204535,
         "2026-12-19": 89204535,
-        "2026-12-20": 89205492
+        "2026-12-20": 89205492,
+        "2026-12-28": 89205492,
+        "2026-12-29": 89208690
       },
       "ratings": {
         "fetched_at": "2026-12-22",
@@ -19261,7 +19287,7 @@
       "estimated_budget": false,
       "season": "SUMMER",
       "gross_td": 31041122,
-      "days_running": 220,
+      "days_running": 221,
       "daily_change": {
         "2026-05-21": 1100000,
         "2026-05-22": 2410000,
@@ -19377,8 +19403,8 @@
       "budget": 250000000,
       "estimated_budget": false,
       "season": "SUMMER",
-      "gross_td": 1812777589,
-      "days_running": 164,
+      "gross_td": 1813153674,
+      "days_running": 165,
       "daily_change": {
         "2026-07-16": 38864795,
         "2026-07-17": 33680000,
@@ -19519,7 +19545,8 @@
         "2026-12-17": 38115,
         "2026-12-20": 338000,
         "2026-12-23": 105787,
-        "2026-12-25": 5492
+        "2026-12-25": 5492,
+        "2026-12-29": 376085
       },
       "weekly_gross": {
         "2026-W29": 263799900,
@@ -19545,7 +19572,8 @@
         "2026-W49": 458562,
         "2026-W50": 4303282,
         "2026-W51": 1141275,
-        "2026-W52": 111279
+        "2026-W52": 111279,
+        "2026-W53": 376085
       },
       "gross": {
         "2026-04-13": 0,
@@ -19700,7 +19728,9 @@
         "2026-12-22": 1812666310,
         "2026-12-23": 1812772097,
         "2026-12-24": 1812772097,
-        "2026-12-25": 1812777589
+        "2026-12-25": 1812777589,
+        "2026-12-28": 1812777589,
+        "2026-12-29": 1813153674
       },
       "ratings": {
         "fetched_at": "2026-12-21",
@@ -19747,7 +19777,7 @@
       "estimated_budget": true,
       "season": "WINTER",
       "gross_td": 43095839,
-      "days_running": 283,
+      "days_running": 284,
       "daily_change": {
         "2026-03-20": 3800000,
         "2026-03-21": 8100000,
@@ -19935,7 +19965,7 @@
       "estimated_budget": false,
       "season": "FALL",
       "gross_td": 60274339,
-      "days_running": 94,
+      "days_running": 95,
       "daily_change": {
         "2026-09-24": 2700000,
         "2026-09-25": 5794586,
@@ -20141,7 +20171,7 @@
       "estimated_budget": true,
       "season": "FALL",
       "gross_td": 2863047,
-      "days_running": 45,
+      "days_running": 46,
       "daily_change": {
         "2026-11-13": 463856,
         "2026-11-14": 617563,
@@ -20230,7 +20260,7 @@
       "estimated_budget": false,
       "season": "FALL",
       "gross_td": 16916195,
-      "days_running": 115,
+      "days_running": 116,
       "daily_change": {
         "2026-09-03": 725000,
         "2026-09-04": 1945000,
@@ -20358,7 +20388,7 @@
       "estimated_budget": true,
       "season": "SUMMER",
       "gross_td": 4945741,
-      "days_running": 227,
+      "days_running": 228,
       "daily_change": {
         "2026-05-15": 847163,
         "2026-05-16": 1375179,
@@ -20467,7 +20497,7 @@
       "estimated_budget": false,
       "season": "FALL",
       "gross_td": 126760285,
-      "days_running": 52,
+      "days_running": 53,
       "daily_change": {
         "2026-11-05": 15400000,
         "2026-11-06": 7800000,
@@ -20601,7 +20631,7 @@
       "estimated_budget": false,
       "season": "FALL",
       "gross_td": 161726,
-      "days_running": 80,
+      "days_running": 81,
       "daily_change": {
         "2026-10-09": 27200,
         "2026-10-10": 58516,
@@ -20672,7 +20702,7 @@
       "estimated_budget": false,
       "season": "FALL",
       "gross_td": 6312804,
-      "days_running": 38,
+      "days_running": 39,
       "daily_change": {
         "2026-11-14": 215009,
         "2026-11-15": 3998,
@@ -20794,7 +20824,7 @@
       "estimated_budget": false,
       "season": "SUMMER",
       "gross_td": 20247080,
-      "days_running": 213,
+      "days_running": 214,
       "daily_change": {
         "2026-05-28": 750000,
         "2026-05-29": 2000000,
@@ -20925,7 +20955,7 @@
       "estimated_budget": true,
       "season": "WINTER",
       "gross_td": 1989760,
-      "days_running": 297,
+      "days_running": 298,
       "daily_change": {
         "2026-03-06": 251319,
         "2026-03-08": 492705,
@@ -21035,8 +21065,8 @@
       "budget": 17500000,
       "estimated_budget": false,
       "season": "FALL",
-      "gross_td": 27595633,
-      "days_running": 17,
+      "gross_td": 27948676,
+      "days_running": 18,
       "daily_change": {
         "2026-12-06": 1546,
         "2026-12-10": 1000000,
@@ -21057,14 +21087,15 @@
         "2026-12-25": 638877,
         "2026-12-26": 1094722,
         "2026-12-27": 21316,
-        "2026-12-28": 257573
+        "2026-12-28": 257573,
+        "2026-12-29": 353043
       },
       "weekly_gross": {
         "2026-W49": 1546,
         "2026-W50": 14539836,
         "2026-W51": 8030917,
         "2026-W52": 4765761,
-        "2026-W53": 257573
+        "2026-W53": 610616
       },
       "gross": {
         "2026-07-31": 0,
@@ -21089,7 +21120,8 @@
         "2026-12-25": 26222022,
         "2026-12-26": 27316744,
         "2026-12-27": 27338060,
-        "2026-12-28": 27595633
+        "2026-12-28": 27595633,
+        "2026-12-29": 27948676
       },
       "ratings": {
         "fetched_at": "2026-12-31",
@@ -21136,7 +21168,7 @@
       "estimated_budget": true,
       "season": "FALL",
       "gross_td": 178476,
-      "days_running": 94,
+      "days_running": 95,
       "daily_change": {
         "2026-09-26": 102000,
         "2026-09-27": 4751,
@@ -21213,7 +21245,7 @@
       "estimated_budget": true,
       "season": "WINTER",
       "gross_td": 2430950,
-      "days_running": 248,
+      "days_running": 249,
       "daily_change": {
         "2026-04-25": 1425000,
         "2026-04-26": -31644,
@@ -21295,8 +21327,8 @@
       "budget": 10000000,
       "estimated_budget": true,
       "season": "FALL",
-      "gross_td": 9985002,
-      "days_running": 17,
+      "gross_td": 10210576,
+      "days_running": 18,
       "daily_change": {
         "2026-12-11": 227562,
         "2026-12-12": 311305,
@@ -21308,13 +21340,14 @@
         "2026-12-25": 3897746,
         "2026-12-26": 4305246,
         "2026-12-27": 323568,
-        "2026-12-28": 25628
+        "2026-12-28": 25628,
+        "2026-12-29": 225574
       },
       "weekly_gross": {
         "2026-W50": 740583,
         "2026-W51": 461998,
         "2026-W52": 8756793,
-        "2026-W53": 25628
+        "2026-W53": 251202
       },
       "gross": {
         "2026-07-16": 0,
@@ -21332,7 +21365,8 @@
         "2026-12-25": 5330560,
         "2026-12-26": 9635806,
         "2026-12-27": 9959374,
-        "2026-12-28": 9985002
+        "2026-12-28": 9985002,
+        "2026-12-29": 10210576
       },
       "ratings": {
         "fetched_at": "2026-12-31",
@@ -21379,7 +21413,7 @@
       "estimated_budget": false,
       "season": "WINTER",
       "gross_td": 4211433,
-      "days_running": 339,
+      "days_running": 340,
       "daily_change": {
         "2026-01-22": 929328,
         "2026-01-23": 250000,
@@ -21516,7 +21550,7 @@
       "estimated_budget": false,
       "season": "WINTER",
       "gross_td": 18744714,
-      "days_running": 311,
+      "days_running": 312,
       "daily_change": {
         "2026-02-19": 1800000,
         "2026-02-20": 1950000,
@@ -21673,7 +21707,7 @@
       "estimated_budget": false,
       "season": "FALL",
       "gross_td": 138440416,
-      "days_running": 66,
+      "days_running": 67,
       "daily_change": {
         "2026-10-22": 3500000,
         "2026-10-23": 14700000,
@@ -21844,7 +21878,7 @@
       "estimated_budget": true,
       "season": "SUMMER",
       "gross_td": 1294949,
-      "days_running": 136,
+      "days_running": 137,
       "daily_change": {
         "2026-08-16": 92406,
         "2026-08-17": 912253,
@@ -21909,7 +21943,7 @@
       "estimated_budget": false,
       "season": "FALL",
       "gross_td": 128993955,
-      "days_running": 33,
+      "days_running": 34,
       "daily_change": {
         "2026-11-22": 172429,
         "2026-11-26": 13000000,
@@ -22018,7 +22052,7 @@
       "estimated_budget": true,
       "season": "SUMMER",
       "gross_td": 878796,
-      "days_running": 136,
+      "days_running": 137,
       "daily_change": {
         "2026-08-14": 406482,
         "2026-08-16": 27180,
@@ -22102,7 +22136,7 @@
       "estimated_budget": true,
       "season": "WINTER",
       "gross_td": 2264126,
-      "days_running": 318,
+      "days_running": 319,
       "daily_change": {
         "2026-02-12": 378700,
         "2026-02-13": 67344,
@@ -22202,7 +22236,7 @@
       "estimated_budget": true,
       "season": "SUMMER",
       "gross_td": 8545992,
-      "days_running": 143,
+      "days_running": 144,
       "daily_change": {
         "2026-08-08": 251500,
         "2026-08-09": 221818,
@@ -22376,7 +22410,7 @@
       "estimated_budget": false,
       "season": "FALL",
       "gross_td": 4115696,
-      "days_running": 80,
+      "days_running": 81,
       "daily_change": {
         "2026-10-10": 124000,
         "2026-10-11": 4173,
@@ -22529,8 +22563,8 @@
       "budget": 15000000,
       "estimated_budget": false,
       "season": "FALL",
-      "gross_td": 53659289,
-      "days_running": 73,
+      "gross_td": 53662095,
+      "days_running": 74,
       "daily_change": {
         "2026-09-30": 5488578,
         "2026-10-07": 11523757,
@@ -22580,7 +22614,8 @@
         "2026-12-20": 50205,
         "2026-12-22": 22266,
         "2026-12-27": 42545,
-        "2026-12-28": 37578
+        "2026-12-28": 37578,
+        "2026-12-29": 2806
       },
       "weekly_gross": {
         "2026-W39": 83810,
@@ -22597,7 +22632,7 @@
         "2026-W50": 219760,
         "2026-W51": 524551,
         "2026-W52": 64811,
-        "2026-W53": 37578
+        "2026-W53": 40384
       },
       "gross": {
         "2026-09-26": 83810,
@@ -22670,7 +22705,8 @@
         "2026-12-22": 53579166,
         "2026-12-26": 53579166,
         "2026-12-27": 53621711,
-        "2026-12-28": 53659289
+        "2026-12-28": 53659289,
+        "2026-12-29": 53662095
       },
       "ratings": {
         "fetched_at": "2026-12-29",
@@ -22716,18 +22752,19 @@
       "budget": 50000000,
       "estimated_budget": false,
       "season": "FALL",
-      "gross_td": 23074375,
-      "days_running": 3,
+      "gross_td": 26385040,
+      "days_running": 4,
       "daily_change": {
         "2026-12-24": 2350000,
         "2026-12-25": 6900000,
         "2026-12-26": 10750000,
         "2026-12-27": 51890,
-        "2026-12-28": 3022485
+        "2026-12-28": 3022485,
+        "2026-12-29": 3310665
       },
       "weekly_gross": {
         "2026-W52": 20051890,
-        "2026-W53": 3022485
+        "2026-W53": 6333150
       },
       "gross": {
         "2026-04-13": 0,
@@ -22736,7 +22773,8 @@
         "2026-12-25": 9250000,
         "2026-12-26": 20000000,
         "2026-12-27": 20051890,
-        "2026-12-28": 23074375
+        "2026-12-28": 23074375,
+        "2026-12-29": 26385040
       },
       "ratings": {
         "fetched_at": "2026-12-31",
@@ -22783,7 +22821,7 @@
       "estimated_budget": false,
       "season": "SUMMER",
       "gross_td": 1955765,
-      "days_running": 129,
+      "days_running": 130,
       "daily_change": {
         "2026-08-22": 60512,
         "2026-08-23": 775,
@@ -22927,7 +22965,7 @@
       "estimated_budget": false,
       "season": "WINTER",
       "gross_td": 4965912,
-      "days_running": 332,
+      "days_running": 333,
       "daily_change": {
         "2026-01-30": 198969,
         "2026-01-31": 228971,
@@ -23039,7 +23077,7 @@
       "estimated_budget": false,
       "season": "FALL",
       "gross_td": 426713305,
-      "days_running": 101,
+      "days_running": 102,
       "daily_change": {
         "2026-09-17": 8800000,
         "2026-09-18": 17500000,
@@ -23257,7 +23295,7 @@
       "estimated_budget": false,
       "season": "SUMMER",
       "gross_td": 25001049,
-      "days_running": 241,
+      "days_running": 242,
       "daily_change": {
         "2026-04-30": 900000,
         "2026-05-02": 5512500,
@@ -23439,7 +23477,7 @@
       "estimated_budget": true,
       "season": "FALL",
       "gross_td": 3868015,
-      "days_running": 94,
+      "days_running": 95,
       "daily_change": {
         "2026-09-26": 199000,
         "2026-09-27": 5008,
@@ -23588,7 +23626,7 @@
       "estimated_budget": false,
       "season": "FALL",
       "gross_td": 19522045,
-      "days_running": 45,
+      "days_running": 46,
       "daily_change": {
         "2026-11-12": 900000,
         "2026-11-13": 1332000,
@@ -23708,7 +23746,7 @@
       "estimated_budget": false,
       "season": "WINTER",
       "gross_td": 21507848,
-      "days_running": 290,
+      "days_running": 291,
       "daily_change": {
         "2026-03-13": 4374140,
         "2026-03-14": 4965523,
@@ -23831,7 +23869,7 @@
       "estimated_budget": false,
       "season": "WINTER",
       "gross_td": 22486446,
-      "days_running": 262,
+      "days_running": 263,
       "daily_change": {
         "2026-04-09": 750000,
         "2026-04-10": 2410000,
@@ -24064,7 +24102,7 @@
       "estimated_budget": true,
       "season": "FALL",
       "gross_td": 3000000,
-      "days_running": 115,
+      "days_running": 116,
       "daily_change": {
         "2026-09-09": 3000000
       },
@@ -24121,7 +24159,7 @@
       "estimated_budget": false,
       "season": "FALL",
       "gross_td": 9939899,
-      "days_running": 33,
+      "days_running": 34,
       "daily_change": {
         "2026-11-28": 4160000,
         "2026-11-29": 211432,
@@ -24217,7 +24255,7 @@
       "estimated_budget": true,
       "season": "FALL",
       "gross_td": 815813,
-      "days_running": 59,
+      "days_running": 60,
       "daily_change": {
         "2026-10-31": 455000,
         "2026-11-07": 301385,
@@ -24286,8 +24324,8 @@
       "budget": 36000000,
       "estimated_budget": false,
       "season": "FALL",
-      "gross_td": 9116758,
-      "days_running": 24,
+      "gross_td": 9134898,
+      "days_running": 25,
       "daily_change": {
         "2026-12-04": 1100000,
         "2026-12-05": 1600000,
@@ -24312,14 +24350,15 @@
         "2026-12-25": 44694,
         "2026-12-26": 45000,
         "2026-12-27": 156688,
-        "2026-12-28": 16060
+        "2026-12-28": 16060,
+        "2026-12-29": 18140
       },
       "weekly_gross": {
         "2026-W49": 3812859,
         "2026-W50": 3633609,
         "2026-W51": 1231234,
         "2026-W52": 422996,
-        "2026-W53": 16060
+        "2026-W53": 34200
       },
       "gross": {
         "2026-11-20": 0,
@@ -24348,7 +24387,8 @@
         "2026-12-25": 8899010,
         "2026-12-26": 8944010,
         "2026-12-27": 9100698,
-        "2026-12-28": 9116758
+        "2026-12-28": 9116758,
+        "2026-12-29": 9134898
       },
       "ratings": {
         "fetched_at": "2026-12-31",
@@ -24395,7 +24435,7 @@
       "estimated_budget": true,
       "season": "FALL",
       "gross_td": 6597188,
-      "days_running": 66,
+      "days_running": 67,
       "daily_change": {
         "2026-10-23": 53000,
         "2026-10-24": 88000,
@@ -24545,8 +24585,8 @@
       "budget": 80000000,
       "estimated_budget": false,
       "season": "FALL",
-      "gross_td": 80173322,
-      "days_running": 94,
+      "gross_td": 80183033,
+      "days_running": 95,
       "daily_change": {
         "2026-09-08": 14962,
         "2026-09-15": 71749,
@@ -24627,7 +24667,8 @@
         "2026-12-22": 27651,
         "2026-12-23": 9295,
         "2026-12-25": 322,
-        "2026-12-26": 634
+        "2026-12-26": 634,
+        "2026-12-29": 9711
       },
       "weekly_gross": {
         "2026-W37": 14962,
@@ -24645,7 +24686,8 @@
         "2026-W49": 93161,
         "2026-W50": 36263,
         "2026-W51": 32901,
-        "2026-W52": 37902
+        "2026-W52": 37902,
+        "2026-W53": 9711
       },
       "gross": {
         "2026-04-13": 0,
@@ -24740,7 +24782,9 @@
         "2026-12-23": 80172366,
         "2026-12-24": 80172366,
         "2026-12-25": 80172688,
-        "2026-12-26": 80173322
+        "2026-12-26": 80173322,
+        "2026-12-28": 80173322,
+        "2026-12-29": 80183033
       },
       "ratings": {
         "fetched_at": "2026-12-30",
@@ -24786,8 +24830,8 @@
       "budget": 19000000,
       "estimated_budget": false,
       "season": "FALL",
-      "gross_td": 123549933,
-      "days_running": 80,
+      "gross_td": 123623123,
+      "days_running": 81,
       "daily_change": {
         "2026-10-08": 3600000,
         "2026-10-09": 9000000,
@@ -24854,7 +24898,8 @@
         "2026-12-22": 51303,
         "2026-12-23": 30579,
         "2026-12-25": 469,
-        "2026-12-26": 3039
+        "2026-12-26": 3039,
+        "2026-12-29": 73190
       },
       "weekly_gross": {
         "2026-W41": 45668825,
@@ -24868,7 +24913,8 @@
         "2026-W49": 418095,
         "2026-W50": 95973,
         "2026-W51": 217420,
-        "2026-W52": 85390
+        "2026-W52": 85390,
+        "2026-W53": 73190
       },
       "gross": {
         "2026-04-13": 0,
@@ -24945,7 +24991,9 @@
         "2026-12-23": 123546425,
         "2026-12-24": 123546425,
         "2026-12-25": 123546894,
-        "2026-12-26": 123549933
+        "2026-12-26": 123549933,
+        "2026-12-28": 123549933,
+        "2026-12-29": 123623123
       },
       "ratings": {
         "fetched_at": "2026-12-14",
@@ -24992,7 +25040,7 @@
       "estimated_budget": true,
       "season": "SUMMER",
       "gross_td": 1227997,
-      "days_running": 157,
+      "days_running": 158,
       "daily_change": {
         "2026-07-23": 125000,
         "2026-07-24": 145000,
@@ -25123,7 +25171,7 @@
       "estimated_budget": true,
       "season": "SUMMER",
       "gross_td": 1538802,
-      "days_running": 171,
+      "days_running": 172,
       "daily_change": {
         "2026-07-10": 485000,
         "2026-07-11": 390000,
@@ -25261,7 +25309,7 @@
       "estimated_budget": true,
       "season": "FALL",
       "gross_td": 20418134,
-      "days_running": 101,
+      "days_running": 102,
       "daily_change": {
         "2026-09-19": 1904000,
         "2026-09-20": 128093,
@@ -25456,7 +25504,7 @@
       "estimated_budget": false,
       "season": "SUMMER",
       "gross_td": 6004000,
-      "days_running": 143,
+      "days_running": 144,
       "daily_change": {
         "2026-08-07": 1000000,
         "2026-08-08": 1010000,
@@ -25541,8 +25589,8 @@
       "budget": 20000000,
       "estimated_budget": false,
       "season": "FALL",
-      "gross_td": 10966966,
-      "days_running": 109,
+      "gross_td": 11111349,
+      "days_running": 110,
       "daily_change": {
         "2026-09-11": 1380000,
         "2026-09-12": 1870000,
@@ -25581,7 +25629,8 @@
         "2026-12-20": 25183,
         "2026-12-22": 399984,
         "2026-12-27": 951,
-        "2026-12-28": 633
+        "2026-12-28": 633,
+        "2026-12-29": 144383
       },
       "weekly_gross": {
         "2026-W37": 3331102,
@@ -25598,7 +25647,7 @@
         "2026-W50": 1083100,
         "2026-W51": 925586,
         "2026-W52": 400935,
-        "2026-W53": 633
+        "2026-W53": 145016
       },
       "gross": {
         "2026-07-16": 0,
@@ -25653,7 +25702,8 @@
         "2026-12-22": 10965382,
         "2026-12-26": 10965382,
         "2026-12-27": 10966333,
-        "2026-12-28": 10966966
+        "2026-12-28": 10966966,
+        "2026-12-29": 11111349
       },
       "ratings": {
         "fetched_at": "2026-12-28",
@@ -25699,8 +25749,8 @@
       "budget": 7500000,
       "estimated_budget": true,
       "season": "FALL",
-      "gross_td": 2535189,
-      "days_running": 38,
+      "gross_td": 2535478,
+      "days_running": 39,
       "daily_change": {
         "2026-10-21": 6618,
         "2026-10-27": 6091,
@@ -25729,7 +25779,8 @@
         "2026-12-23": 6984,
         "2026-12-26": 79555,
         "2026-12-27": 270785,
-        "2026-12-28": 4110
+        "2026-12-28": 4110,
+        "2026-12-29": 289
       },
       "weekly_gross": {
         "2026-W43": 6618,
@@ -25741,7 +25792,7 @@
         "2026-W50": 374877,
         "2026-W51": 221120,
         "2026-W52": 439765,
-        "2026-W53": 4110
+        "2026-W53": 4399
       },
       "gross": {
         "2026-10-19": 0,
@@ -25788,7 +25839,8 @@
         "2026-12-25": 2180739,
         "2026-12-26": 2260294,
         "2026-12-27": 2531079,
-        "2026-12-28": 2535189
+        "2026-12-28": 2535189,
+        "2026-12-29": 2535478
       },
       "ratings": {
         "fetched_at": "2026-12-31",
@@ -25835,7 +25887,7 @@
       "estimated_budget": false,
       "season": "FALL",
       "gross_td": 453502,
-      "days_running": 3,
+      "days_running": 4,
       "daily_change": {
         "2026-12-26": 455832,
         "2026-12-27": -2330
@@ -25894,7 +25946,7 @@
       "estimated_budget": true,
       "season": "FALL",
       "gross_td": 5899627,
-      "days_running": 115,
+      "days_running": 116,
       "daily_change": {
         "2026-04-28": 87021,
         "2026-05-03": 69956,
@@ -26041,7 +26093,7 @@
       "estimated_budget": true,
       "season": "SUMMER",
       "gross_td": 28320483,
-      "days_running": 122,
+      "days_running": 123,
       "daily_change": {
         "2026-08-27": 527000,
         "2026-08-28": 1573000,
@@ -26266,7 +26318,7 @@
       "estimated_budget": false,
       "season": "SUMMER",
       "gross_td": 521252715,
-      "days_running": 227,
+      "days_running": 228,
       "daily_change": {
         "2026-05-14": 2600000,
         "2026-05-15": 4290000,
@@ -26565,8 +26617,8 @@
       "budget": 10000000,
       "estimated_budget": true,
       "season": "FALL",
-      "gross_td": 4246300,
-      "days_running": 38,
+      "gross_td": 4286415,
+      "days_running": 39,
       "daily_change": {
         "2026-11-20": 140000,
         "2026-11-21": 100000,
@@ -26605,7 +26657,8 @@
         "2026-12-25": 36000,
         "2026-12-26": 94215,
         "2026-12-27": 3485,
-        "2026-12-28": 29815
+        "2026-12-28": 29815,
+        "2026-12-29": 40115
       },
       "weekly_gross": {
         "2026-W47": 240110,
@@ -26614,7 +26667,7 @@
         "2026-W50": 1156815,
         "2026-W51": 663795,
         "2026-W52": 329595,
-        "2026-W53": 29815
+        "2026-W53": 69930
       },
       "gross": {
         "2026-10-17": 0,
@@ -26657,7 +26710,8 @@
         "2026-12-25": 4118785,
         "2026-12-26": 4213000,
         "2026-12-27": 4216485,
-        "2026-12-28": 4246300
+        "2026-12-28": 4246300,
+        "2026-12-29": 4286415
       },
       "ratings": {
         "fetched_at": "2026-12-31",
@@ -26703,8 +26757,8 @@
       "budget": 25000000,
       "estimated_budget": false,
       "season": "FALL",
-      "gross_td": 45744119,
-      "days_running": 73,
+      "gross_td": 45830200,
+      "days_running": 74,
       "daily_change": {
         "2026-09-25": 115296,
         "2026-09-26": 2420704,
@@ -26770,7 +26824,8 @@
         "2026-12-20": 4146,
         "2026-12-22": 21314,
         "2026-12-23": 3130,
-        "2026-12-25": 360
+        "2026-12-25": 360,
+        "2026-12-29": 86081
       },
       "weekly_gross": {
         "2026-W39": 2508000,
@@ -26786,7 +26841,8 @@
         "2026-W49": 201462,
         "2026-W50": 72162,
         "2026-W51": 41619,
-        "2026-W52": 24804
+        "2026-W52": 24804,
+        "2026-W53": 86081
       },
       "gross": {
         "2026-04-13": 0,
@@ -26867,7 +26923,9 @@
         "2026-12-22": 45740629,
         "2026-12-23": 45743759,
         "2026-12-24": 45743759,
-        "2026-12-25": 45744119
+        "2026-12-25": 45744119,
+        "2026-12-28": 45744119,
+        "2026-12-29": 45830200
       },
       "ratings": {
         "fetched_at": "2026-12-26",
@@ -26914,7 +26972,7 @@
       "estimated_budget": false,
       "season": "FALL",
       "gross_td": 18334214,
-      "days_running": 80,
+      "days_running": 81,
       "daily_change": {
         "2026-10-08": 650000,
         "2026-10-09": 1500000,
@@ -27044,7 +27102,7 @@
       "estimated_budget": true,
       "season": "FALL",
       "gross_td": 10502347,
-      "days_running": 101,
+      "days_running": 102,
       "daily_change": {
         "2026-09-18": 1060000,
         "2026-09-19": 2080000,
@@ -27192,8 +27250,8 @@
       "budget": 25000000,
       "estimated_budget": false,
       "season": "SUMMER",
-      "gross_td": 25190591,
-      "days_running": 143,
+      "gross_td": 25197312,
+      "days_running": 144,
       "daily_change": {
         "2026-08-06": 1350000,
         "2026-08-07": 1460000,
@@ -27268,7 +27326,8 @@
         "2026-12-16": 7784,
         "2026-12-20": 297,
         "2026-12-22": 118,
-        "2026-12-25": 68
+        "2026-12-25": 68,
+        "2026-12-29": 6721
       },
       "weekly_gross": {
         "2026-W32": 5515979,
@@ -27290,7 +27349,8 @@
         "2026-W48": 988,
         "2026-W49": 1634,
         "2026-W51": 8081,
-        "2026-W52": 186
+        "2026-W52": 186,
+        "2026-W53": 6721
       },
       "gross": {
         "2026-04-13": 0,
@@ -27398,7 +27458,9 @@
         "2026-12-21": 25190405,
         "2026-12-22": 25190523,
         "2026-12-24": 25190523,
-        "2026-12-25": 25190591
+        "2026-12-25": 25190591,
+        "2026-12-28": 25190591,
+        "2026-12-29": 25197312
       },
       "ratings": {
         "fetched_at": "2026-12-10",
@@ -27444,8 +27506,8 @@
       "budget": 12000000,
       "estimated_budget": false,
       "season": "FALL",
-      "gross_td": 770280,
-      "days_running": 17,
+      "gross_td": 806793,
+      "days_running": 18,
       "daily_change": {
         "2026-12-12": 370000,
         "2026-12-13": -6980,
@@ -27454,13 +27516,14 @@
         "2026-12-17": 107541,
         "2026-12-20": 26582,
         "2026-12-22": 97098,
-        "2026-12-28": 21499
+        "2026-12-28": 21499,
+        "2026-12-29": 36513
       },
       "weekly_gross": {
         "2026-W50": 363020,
         "2026-W51": 288663,
         "2026-W52": 97098,
-        "2026-W53": 21499
+        "2026-W53": 58012
       },
       "gross": {
         "2026-10-12": 0,
@@ -27476,7 +27539,8 @@
         "2026-12-21": 651683,
         "2026-12-22": 748781,
         "2026-12-27": 748781,
-        "2026-12-28": 770280
+        "2026-12-28": 770280,
+        "2026-12-29": 806793
       },
       "ratings": {
         "fetched_at": "2026-12-31",
@@ -27523,7 +27587,7 @@
       "estimated_budget": true,
       "season": "FALL",
       "gross_td": 13160380,
-      "days_running": 52,
+      "days_running": 53,
       "daily_change": {
         "2026-11-06": 175398,
         "2026-11-07": 215185,
@@ -27661,8 +27725,8 @@
       "budget": 200000000,
       "estimated_budget": false,
       "season": "FALL",
-      "gross_td": 138504953,
-      "days_running": 33,
+      "gross_td": 139140278,
+      "days_running": 34,
       "daily_change": {
         "2026-11-24": 2100000,
         "2026-11-25": 5500000,
@@ -27697,7 +27761,8 @@
         "2026-12-25": 616073,
         "2026-12-26": 12149752,
         "2026-12-27": 646041,
-        "2026-12-28": 527953
+        "2026-12-28": 527953,
+        "2026-12-29": 635325
       },
       "weekly_gross": {
         "2026-W48": 55911783,
@@ -27705,7 +27770,7 @@
         "2026-W50": 23189358,
         "2026-W51": 14004078,
         "2026-W52": 15432375,
-        "2026-W53": 527953
+        "2026-W53": 1163278
       },
       "gross": {
         "2026-04-13": 0,
@@ -27744,7 +27809,8 @@
         "2026-12-25": 125181207,
         "2026-12-26": 137330959,
         "2026-12-27": 137977000,
-        "2026-12-28": 138504953
+        "2026-12-28": 138504953,
+        "2026-12-29": 139140278
       },
       "ratings": {
         "fetched_at": "2026-12-31",
@@ -27791,7 +27857,7 @@
       "estimated_budget": false,
       "season": "SUMMER",
       "gross_td": 4473724,
-      "days_running": 199,
+      "days_running": 200,
       "daily_change": {
         "2026-06-13": 2021284,
         "2026-06-14": 3348,
@@ -27979,7 +28045,7 @@
       "estimated_budget": true,
       "season": "SUMMER",
       "gross_td": 8010329,
-      "days_running": 241,
+      "days_running": 242,
       "daily_change": {
         "2026-04-21": 55803,
         "2026-05-01": 415000,
@@ -28083,7 +28149,7 @@
       "estimated_budget": false,
       "season": "FALL",
       "gross_td": 17498363,
-      "days_running": 47,
+      "days_running": 48,
       "daily_change": {
         "2026-11-11": 2300000,
         "2026-11-12": 808612,
@@ -28215,7 +28281,7 @@
       "estimated_budget": true,
       "season": "SUMMER",
       "gross_td": 36421234,
-      "days_running": 206,
+      "days_running": 207,
       "daily_change": {
         "2026-06-04": 7856552,
         "2026-06-05": 4788078,
@@ -28309,7 +28375,7 @@
       "estimated_budget": false,
       "season": "FALL",
       "gross_td": 159894000,
-      "days_running": 45,
+      "days_running": 46,
       "daily_change": {
         "2026-11-12": 1500000,
         "2026-11-13": 5200000,
@@ -28455,7 +28521,7 @@
       "estimated_budget": true,
       "season": "FALL",
       "gross_td": 2000000,
-      "days_running": 117,
+      "days_running": 118,
       "daily_change": {
         "2026-09-07": 21214,
         "2026-09-09": 1978786
@@ -28515,7 +28581,7 @@
       "estimated_budget": false,
       "season": "SUMMER",
       "gross_td": 25801485,
-      "days_running": 234,
+      "days_running": 235,
       "daily_change": {
         "2026-05-07": 2200000,
         "2026-05-08": 2300000,
@@ -28602,7 +28668,7 @@
       "estimated_budget": false,
       "season": "SUMMER",
       "gross_td": 9204710,
-      "days_running": 192,
+      "days_running": 193,
       "daily_change": {
         "2026-06-18": 460000,
         "2026-06-20": 2287500,
@@ -28807,7 +28873,7 @@
       "estimated_budget": true,
       "season": "FALL",
       "gross_td": 422488,
-      "days_running": 94,
+      "days_running": 95,
       "daily_change": {
         "2026-09-25": 90000,
         "2026-09-26": 95000,
@@ -28923,7 +28989,7 @@
       "estimated_budget": true,
       "season": "FALL",
       "gross_td": 3110322,
-      "days_running": 101,
+      "days_running": 102,
       "daily_change": {
         "2026-11-19": 14466,
         "2026-11-22": 19758,
@@ -29001,7 +29067,7 @@
       "estimated_budget": false,
       "season": "SUMMER",
       "gross_td": 27373185,
-      "days_running": 185,
+      "days_running": 186,
       "daily_change": {
         "2026-06-25": 1200000,
         "2026-06-26": 2600000,
@@ -29132,7 +29198,7 @@
       "estimated_budget": true,
       "season": "FALL",
       "gross_td": 3932762,
-      "days_running": 80,
+      "days_running": 81,
       "daily_change": {
         "2026-10-09": 935341,
         "2026-10-10": 1128066,
@@ -29243,7 +29309,7 @@
       "estimated_budget": true,
       "season": "FALL",
       "gross_td": 287017,
-      "days_running": 73,
+      "days_running": 74,
       "daily_change": {
         "2026-10-16": 67000,
         "2026-10-17": 133000,
@@ -29319,7 +29385,7 @@
       "estimated_budget": true,
       "season": "FALL",
       "gross_td": 1020343,
-      "days_running": 59,
+      "days_running": 60,
       "daily_change": {
         "2026-10-30": 370000,
         "2026-11-01": 340526,
@@ -29394,7 +29460,7 @@
       "estimated_budget": false,
       "season": "WINTER",
       "gross_td": 21487987,
-      "days_running": 311,
+      "days_running": 312,
       "daily_change": {
         "2026-02-20": 1667268,
         "2026-02-21": 1893349,
@@ -29515,7 +29581,7 @@
       "estimated_budget": true,
       "season": "FALL",
       "gross_td": 2269818,
-      "days_running": 66,
+      "days_running": 67,
       "daily_change": {
         "2026-10-25": 401201,
         "2026-10-28": 1798680,
@@ -29583,7 +29649,7 @@
       "estimated_budget": false,
       "season": "FALL",
       "gross_td": 138572651,
-      "days_running": 73,
+      "days_running": 74,
       "daily_change": {
         "2026-10-15": 1750000,
         "2026-10-16": 3793820,
@@ -29753,7 +29819,7 @@
       "estimated_budget": true,
       "season": "SUMMER",
       "gross_td": 1194591,
-      "days_running": 122,
+      "days_running": 123,
       "daily_change": {
         "2026-08-25": 26721,
         "2026-08-29": 700000,
@@ -29846,7 +29912,7 @@
       "estimated_budget": false,
       "season": "FALL",
       "gross_td": 195381218,
-      "days_running": 94,
+      "days_running": 95,
       "daily_change": {
         "2026-09-20": 130954,
         "2026-09-24": 2000000,
@@ -30042,7 +30108,7 @@
       "estimated_budget": true,
       "season": "SUMMER",
       "gross_td": 33617799,
-      "days_running": 129,
+      "days_running": 130,
       "daily_change": {
         "2026-05-28": 1742596,
         "2026-05-31": 22065,
@@ -30187,7 +30253,7 @@
       "estimated_budget": false,
       "season": "WINTER",
       "gross_td": 94041481,
-      "days_running": 332,
+      "days_running": 333,
       "daily_change": {
         "2026-01-29": 2200000,
         "2026-01-30": 5000000,
@@ -30386,7 +30452,7 @@
       "estimated_budget": true,
       "season": "WINTER",
       "gross_td": 527950,
-      "days_running": 353,
+      "days_running": 354,
       "daily_change": {
         "2026-01-08": 37093,
         "2026-01-10": 75000,
@@ -30540,7 +30606,7 @@
       "estimated_budget": false,
       "season": "SUMMER",
       "gross_td": 126466532,
-      "days_running": 185,
+      "days_running": 186,
       "daily_change": {
         "2026-06-25": 13000000,
         "2026-06-26": 16100000,
@@ -30708,7 +30774,7 @@
       "estimated_budget": true,
       "season": "SUMMER",
       "gross_td": 7774951,
-      "days_running": 143,
+      "days_running": 144,
       "daily_change": {
         "2026-08-06": 350000,
         "2026-08-07": 1350000,
@@ -30836,7 +30902,7 @@
       "estimated_budget": true,
       "season": "WINTER",
       "gross_td": 4048606,
-      "days_running": 318,
+      "days_running": 319,
       "daily_change": {
         "2026-02-12": 128347,
         "2026-02-14": 1100000,
@@ -30933,7 +30999,7 @@
       "estimated_budget": true,
       "season": "FALL",
       "gross_td": 1279164,
-      "days_running": 108,
+      "days_running": 109,
       "daily_change": {
         "2026-09-14": 801086,
         "2026-09-15": 112754,
