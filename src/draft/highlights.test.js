@@ -30,6 +30,8 @@ function pick(overrides = {}) {
 const VIEW = {
   users: [{ userId: 'a', username: 'Ann' }, { userId: 'b', username: 'Bo' }],
   ghostSlots: [],
+  boxOfficeAlone: true,
+  parts: [],
   rows: [
     pick(),
     pick({

@@ -6,14 +6,17 @@
 // needs is in the one fetch the Campaign page already makes, and the roster
 // says who the Users are rather than a constant in the source (#52).
 //
-// The rows are the same shape the Campaign's own Board builds, minus the
-// measurements: the draft page shows Profit, Breakeven, ROI and rank, and none
-// of those come off a Movie slice. So this reads the Campaign artifact alone,
-// and the page is a single fetch beyond the Manifest.
+// The rows are the shape the Campaign's own Board builds, with only the fields
+// this page shows. The slices supply the ratings, Awards and gross behind a
+// Score, and are empty for a Campaign scoring the box office alone (`data.js`).
 //
 // Pure: no fetching, no DOM.
 
+import { measurementsById } from '../shared/movie-slices.js';
+import { oscarRecord } from '../shared/oscar-marker.js';
+import { scoreBreakdown } from '../shared/score-breakdown.js';
 import { movieScoreToDate } from '../shared/score-fields.js';
+import { partsShown, partsToDate, scoresBoxOfficeAlone } from '../shared/score-parts.js';
 
 // Where each Season starts, as the Campaign publishes them. The boundaries are
 // the Campaign's to set and it freezes them at finalize (#38), so a page that
@@ -25,13 +28,16 @@ export const SEASON_ORDER = DEFAULT_SEASON_ORDER;
 
 export const SEASON_LABEL = { WINTER: 'Winter', SUMMER: 'Summer', FALL: 'Fall' };
 
-export function buildDraftBoard(campaign) {
+export function buildDraftBoard(campaign, slices) {
   const usernames = new Map(
     (campaign?.roster || []).map((member) => [member.user_id, member.username]),
   );
+  const boxOfficeAlone = scoresBoxOfficeAlone(campaign?.ruleset);
+  const measurements = measurementsById(slices);
 
   const rows = (campaign?.movies || []).map((movie) => {
     const userId = movie.user_id ?? null;
+    const measured = measurements.get(movie.imdb_id);
 
     return {
       imdbId: movie.imdb_id,
@@ -42,6 +48,10 @@ export function buildDraftBoard(campaign) {
       breakeven: movie.breakeven ?? null,
       profitTd: movie.profit_td ?? null,
       scoreTd: movieScoreToDate(movie),
+      scoreParts: partsToDate(campaign, movie),
+      breakdown: boxOfficeAlone ? null : scoreBreakdown(campaign, movie, measured),
+      oscars: oscarRecord(campaign, movie, measured),
+      ratings: measured?.ratings ?? null,
 
       // Null together for a Movie nobody holds, which is most of the Board.
       // The old page said the same thing with the string `'none'`; null is what
@@ -81,6 +91,9 @@ export function buildDraftBoard(campaign) {
       userId: member.user_id,
       username: member.username,
     })),
+    boxOfficeAlone,
+    boxOfficeScored: boxOfficeAlone || campaign.ruleset.box_office.on,
+    parts: partsShown(campaign?.ruleset, rows),
     rows,
   };
 }

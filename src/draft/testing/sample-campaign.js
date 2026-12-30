@@ -21,7 +21,8 @@ export const RULES_2027 = {
   diminishing_returns: { on: true },
 };
 
-// `parts` and `profit` are in millions.
+// `parts` and `profit` are in millions. As the processor does, a Movie with no
+// diminishing returns publishes a 0 for them.
 function movie(id, title, {
   user = null, type = null, pick = null, season = 'WINTER', released = '2027-02-01',
   breakeven = 100, profit = null, rating = null, parts = {}, awards = [],
@@ -54,7 +55,7 @@ export function sampleMovie(id, title, overrides) {
 function published(entry, ruleset) {
   const day = entry.released;
   const parts = ruleset.box_office.on && entry.profit !== null ? { box_office: entry.profit } : {};
-  for (const [key, value] of Object.entries(entry.parts)) {
+  for (const [key, value] of Object.entries({ diminishing_returns: 0, ...entry.parts })) {
     if (ruleset[key]?.on) parts[key] = value;
   }
   const score = entry.profit === null

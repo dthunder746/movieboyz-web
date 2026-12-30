@@ -53,10 +53,8 @@ describe('loadDraft', () => {
     expect(campaign).toEqual(CAMPAIGN);
   });
 
-  // The claim the whole page rests on. Everything the draft shows (Profit,
-  // Breakeven, ROI, rank) is on the Campaign artifact, so unlike the Campaign
-  // page this asks for no Movie slice and is one fetch beyond the Manifest.
-  it('reads no Movie slice', async () => {
+  // Everything the draft shows of such a Campaign is on its own artifact.
+  it('reads no Movie slice for a Campaign scoring the box office alone', async () => {
     const net = heldNetwork();
 
     const pending = loadDraft({ leagueSlug: 'movieboyz', year: 2026 });
@@ -66,6 +64,39 @@ describe('loadDraft', () => {
     await pending;
 
     expect(net.requested).toEqual(['index.json', 'leagues/movieboyz/2026.json']);
+  });
+
+  describe('for a Campaign scoring more than the box office', () => {
+    const SCORED = {
+      ...CAMPAIGN,
+      ruleset: { box_office: { on: true }, metacritic: { on: true } },
+      movies: [{ imdb_id: 'tt1', release_date: '2026-02-01' }],
+    };
+    const SLICE = { release_year: 2026, movies: [{ imdb_id: 'tt1' }] };
+
+    async function loading() {
+      const net = heldNetwork();
+      const pending = loadDraft({ leagueSlug: 'movieboyz', year: 2026 });
+      await net.settle();
+      net.respond('index.json', MANIFEST);
+      net.respond('leagues/movieboyz/2026.json', SCORED);
+      await net.settle();
+      return { net, pending };
+    }
+
+    it('reads the Movie slices, which hold the ratings and the Awards', async () => {
+      const { net, pending } = await loading();
+      net.respond('movies/2026.json', SLICE);
+
+      expect((await pending).slices).toEqual([SLICE]);
+    });
+
+    it('still loads when a slice does not', async () => {
+      const { net, pending } = await loading();
+      net.missing('movies/2026.json');
+
+      expect(await pending).toMatchObject({ campaign: SCORED, slices: [] });
+    });
   });
 
   describe('when the campaign artifact does not load', () => {

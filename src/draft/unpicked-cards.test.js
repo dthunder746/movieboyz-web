@@ -35,6 +35,8 @@ function movie(overrides = {}) {
 const VIEW = {
   users: [],
   ghostSlots: [],
+  boxOfficeAlone: true,
+  parts: [],
   rows: [
     movie(),
     movie({ imdbId: 'tt2', title: 'Tenet', releaseDate: '2026-11-01', profitTd: null }),

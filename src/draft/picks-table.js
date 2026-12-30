@@ -4,9 +4,10 @@
 // animation writes into carry a class rather than being found by position, which
 // is the one change to the markup and is explained where the page uses them.
 
-import { escapeHtml, fmt, fmtPct, colorClass } from '../shared/format.js';
-import { movieTitleLink } from '../shared/cards.js';
+import { escapeHtml, fmt, fmtPct, fmtPoints, colorClass } from '../shared/format.js';
+import { markedTitle, movieTitleLink } from '../shared/cards.js';
 import { pickIcon, userBadge } from '../shared/icons.js';
+import { scoreTrigger } from '../shared/score-breakdown.js';
 
 import { SEASON_LABEL } from './board.js';
 import { picksForDraft } from './season-helpers.js';
@@ -19,31 +20,81 @@ import {
   YEAR_TAB_LABEL,
 } from './year-picks.js';
 
-const RANK_TIP = "Profit rank within the movie's release season";
+const DASH = '<span class="text-neu">—</span>';
 
-function profitCell(profit) {
-  if (profit == null) return '<span class="text-neu">—</span>';
-  return `<span class="${colorClass(profit)}">${fmt(profit)}</span>`;
+function rankTip(view) {
+  return `${view.boxOfficeAlone ? 'Profit' : 'Score'} rank within the movie's release season`;
+}
+
+function figure(value, format) {
+  if (value == null) return DASH;
+  return `<span class="${colorClass(value)}">${format(value)}</span>`;
 }
 
 function roiCell(profit, breakeven) {
   if (profit == null || breakeven == null || breakeven === 0) {
-    return '<span class="text-neu">—</span>';
+    return DASH;
   }
-  const roi = (profit / breakeven) * 100;
-  return `<span class="${colorClass(roi)}">${fmtPct(roi)}</span>`;
+  return figure((profit / breakeven) * 100, fmtPct);
 }
 
 function rankCell(rank) {
-  if (rank == null) return '<span class="text-neu">—</span>';
+  if (rank == null) return DASH;
   return `<span class="text-neu">#${rank}</span>`;
+}
+
+// The figures between a Pick's name and its rank. `draft-part` marks the ones a
+// small screen drops.
+function figureColumns(view) {
+  const profit = { heading: 'Profit', cell: (pick) => figure(pick.profitTd, fmt) };
+
+  if (view.boxOfficeAlone) {
+    return [
+      {
+        heading: 'B/E',
+        className: 'text-end',
+        cell: (pick) => (pick.breakeven != null ? fmt(pick.breakeven) : DASH),
+      },
+      { ...profit, className: 'text-end cell-profit' },
+      {
+        heading: 'ROI',
+        className: 'text-end cell-roi',
+        cell: (pick) => roiCell(pick.profitTd, pick.breakeven),
+      },
+    ];
+  }
+
+  return [
+    {
+      heading: 'Score',
+      className: 'text-end scorecard-score',
+      cell: (pick) => scoreTrigger(figure(pick.scoreTd, fmtPoints), pick),
+    },
+    ...(view.boxOfficeScored
+      ? [{ ...profit, className: 'text-end cell-profit draft-part', headClass: 'text-end draft-part' }]
+      : []),
+    ...view.parts.map((part) => ({
+      heading: part.heading ?? part.label,
+      tip: part.heading ? part.label : '',
+      className: 'text-end draft-part',
+      headClass: 'text-end draft-part',
+      cell: (pick) => figure(pick.scoreParts[part.key], fmtPoints),
+    })),
+  ];
+}
+
+function titleHtml(pick, view) {
+  if (view.boxOfficeAlone) {
+    return `<span class="draft-pick-title">${movieTitleLink(pick.imdbId, escapeHtml(pick.title))}</span>`;
+  }
+  return `<span class="draft-pick-title scorecard-movie-name">${markedTitle(pick)}</span>`;
 }
 
 // An emptied slot. It keeps its place in the draft order so it can be filled
 // again, which is why it renders as a row rather than disappearing.
-function ghostRow(slot, colorMap, tab) {
+function ghostRow(slot, columns, colorMap, tab) {
   const titleAttr = slot.clearedTitle ? ` title="Cleared: ${escapeHtml(slot.clearedTitle)}"` : '';
-  const seasonCell = isYearTab(tab) ? '<td><span class="text-neu">—</span></td>' : '';
+  const seasonCell = isYearTab(tab) ? `<td>${DASH}</td>` : '';
 
   return `<tr class="draft-row-ghost draft-row-swappable" data-kind="slot-ghost"
       data-user="${escapeHtml(slot.userId ?? '')}"
@@ -53,10 +104,8 @@ function ghostRow(slot, colorMap, tab) {
       <td class="text-end">${slot.draftPick}</td>
       <td>${userBadge(slot.userId, slot.username, colorMap)}<span class="draft-row-ghost-label">— cleared —</span></td>
       ${seasonCell}
-      <td class="text-end"><span class="text-neu">—</span></td>
-      <td class="text-end cell-profit"><span class="text-neu">—</span></td>
-      <td class="text-end cell-roi"><span class="text-neu">—</span></td>
-      <td class="text-end"><span class="text-neu">—</span></td>
+      ${columns.map(({ className }) => `<td class="${className}">${DASH}</td>`).join('\n      ')}
+      <td class="text-end">${DASH}</td>
       <td class="cell-clear"></td>
     </tr>`;
 }
@@ -64,7 +113,7 @@ function ghostRow(slot, colorMap, tab) {
 // One slot. Whether it is locked is the board's reading of the Pick rather than
 // the Pick itself: a hit is frozen on the Winter board and editable on the year
 // tab, and it is the same row both times (`year-picks.js`).
-function pickRow(pick, ranks, colorMap, tab) {
+function pickRow(pick, view, columns, ranks, colorMap, tab) {
   const locked = lockedOnBoard(pick, tab);
 
   const classes = locked
@@ -85,20 +134,22 @@ function pickRow(pick, ranks, colorMap, tab) {
       data-user="${escapeHtml(pick.userId ?? '')}"
       data-pick-type="${escapeHtml(pick.pickType ?? '')}" data-kind="slot">
       <td class="text-end">${pick.draftPick}</td>
-      <td class="cell-title" title="${escapeHtml(pick.title)}">${userBadge(pick.userId, pick.username, colorMap)}${pickIcon(pick.pickType, pick.season)}<span class="draft-pick-title">${movieTitleLink(pick.imdbId, escapeHtml(pick.title))}</span></td>
+      <td class="cell-title" title="${escapeHtml(pick.title)}">${userBadge(pick.userId, pick.username, colorMap)}${pickIcon(pick.pickType, pick.season)}${titleHtml(pick, view)}</td>
       ${seasonCell}
-      <td class="text-end">${pick.breakeven != null ? fmt(pick.breakeven) : '<span class="text-neu">—</span>'}</td>
-      <td class="text-end cell-profit">${profitCell(pick.profitTd)}</td>
-      <td class="text-end cell-roi">${roiCell(pick.profitTd, pick.breakeven)}</td>
-      <td class="text-end" title="${RANK_TIP}">${rankCell(ranks[pick.imdbId])}</td>
+      ${columns.map(({ className, cell }) => `<td class="${className}">${cell(pick)}</td>`).join('\n      ')}
+      <td class="text-end" title="${rankTip(view)}">${rankCell(ranks[pick.imdbId])}</td>
       ${clearCell}
     </tr>`;
+}
+
+function columnHeader({ heading, headClass = 'text-end', tip }) {
+  return `<th class="${headClass}"${tip ? ` title="${tip}"` : ''}>${heading}</th>`;
 }
 
 // The card both tables are drawn in. They differ in their heading, in what the
 // `#` column's tooltip says and in whether they carry a Season column, which
 // the tab answers, and in nothing else, so they share the markup.
-function tableCard(rowsHtml, { heading, pickTip, tab }) {
+function tableCard(rowsHtml, view, columns, { heading, pickTip, tab }) {
   const seasonHeader = isYearTab(tab) ? '<th>Season</th>' : '';
   const pickTipAttr = pickTip ? ` title="${pickTip}"` : '';
 
@@ -110,10 +161,8 @@ function tableCard(rowsHtml, { heading, pickTip, tab }) {
           <th class="text-end"${pickTipAttr}>#</th>
           <th>Movie</th>
           ${seasonHeader}
-          <th class="text-end">B/E</th>
-          <th class="text-end">Profit</th>
-          <th class="text-end">ROI</th>
-          <th class="text-end" title="${RANK_TIP}">Rank</th>
+          ${columns.map(columnHeader).join('\n          ')}
+          <th class="text-end" title="${rankTip(view)}">Rank</th>
           <th class="cell-clear" aria-hidden="true"></th>
         </tr></thead>
         <tbody>${rowsHtml}</tbody>
@@ -136,14 +185,15 @@ export function buildPicksTable(view, season, colorMap, mountEl) {
   // whenever its film comes out. One lookup over all three answers that,
   // because a Movie is in exactly one of them.
   const ranks = scoreRanksEverySeason(view);
+  const columns = figureColumns(view);
 
   const rows = picks
     .map((pick) => (pick.ghost
-      ? ghostRow(pick, colorMap, season)
-      : pickRow(pick, ranks, colorMap, season)))
+      ? ghostRow(pick, columns, colorMap, season)
+      : pickRow(pick, view, columns, ranks, colorMap, season)))
     .join('');
 
-  mountEl.innerHTML = tableCard(rows, {
+  mountEl.innerHTML = tableCard(rows, view, columns, {
     heading: `${SEASON_LABEL[season] || season} Draft Order`,
     pickTip: '',
     tab: season,
@@ -162,14 +212,15 @@ export function buildYearPicksTable(view, colorMap, mountEl) {
   const picks = yearLongPicks(view);
 
   const ranks = scoreRanksEverySeason(view);
+  const columns = figureColumns(view);
 
   const rows = picks
     .map((pick) => (pick.ghost
-      ? ghostRow(pick, colorMap, YEAR_TAB)
-      : pickRow(pick, ranks, colorMap, YEAR_TAB)))
+      ? ghostRow(pick, columns, colorMap, YEAR_TAB)
+      : pickRow(pick, view, columns, ranks, colorMap, YEAR_TAB)))
     .join('');
 
-  mountEl.innerHTML = tableCard(rows, {
+  mountEl.innerHTML = tableCard(rows, view, columns, {
     heading: `${YEAR_TAB_LABEL} — Winter Draft`,
     pickTip: 'Winter draft pick number',
     tab: YEAR_TAB,
