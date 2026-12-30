@@ -77,5 +77,8 @@ export function mountDetails() {
   document.addEventListener('keydown', (event) => {
     if (event.key === 'Escape') close();
   });
-  document.addEventListener('scroll', close, true);
+  // Focus scrolls its trigger into view, which must not close what it opened.
+  document.addEventListener('scroll', () => {
+    if (!current?.trigger.matches(':focus-visible')) close();
+  }, true);
 }

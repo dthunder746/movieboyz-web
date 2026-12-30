@@ -56,8 +56,7 @@ const TABLE_OPTIONS = {
 // anchor rather than a row-click handler, so the address can be copied, opened
 // in a tab and read by a screen reader as the link it is. The badge and the
 // Pick glyph stay outside it: they are the League's reading of the Movie, and
-// the link is to the Movie itself. The Oscar trophy sits outside it as well, so
-// a long title is cut short before the trophy is.
+// the link is to the Movie itself.
 function titleColumn(colorMap, widths) {
   return {
     title: 'Movie',
@@ -75,9 +74,10 @@ function titleColumn(colorMap, widths) {
         + `${escapeHtml(cell.getValue())}</span></a>`
         + oscarTrophy(row.title, row.oscars);
     },
-    // The trophy opens details of its own.
+    // The trophy opens details of its own. Tabulator skips an empty tooltip but
+    // draws a box for `false`.
     tooltip: (event, cell) => (
-      event.target?.closest?.('.oscar-trophy') ? false : cell.getValue()
+      event.target?.closest?.('.oscar-trophy') ? '' : cell.getValue()
     ),
   };
 }
@@ -142,6 +142,17 @@ function financialColumns(board) {
 
 const hide = (column) => ({ ...column, visible: false });
 
+// A group that opens on its first column, with `behind` under its expander.
+function collapsedGroup(title, first, behind, tableRef) {
+  return makeExpandableGroup(
+    title,
+    [{ ...first, cssClass: 'week-sep' }, ...behind.map(hide)],
+    behind.map((column) => column.field),
+    tableRef,
+    false,
+  );
+}
+
 function scoreGroup(board, tableRef) {
   const points = (title, field) => ({
     title, field, hozAlign: 'right', minWidth: 95, formatter: pointsCell, sorter: 'number',
@@ -152,13 +163,7 @@ function scoreGroup(board, tableRef) {
     behind.unshift({ ...points('Profit', 'profitTd'), formatter: signedMoneyCell });
   }
 
-  return makeExpandableGroup(
-    'Score',
-    [{ ...points('Score', 'scoreTd'), cssClass: 'week-sep' }, ...behind.map(hide)],
-    behind.map((column) => column.field),
-    tableRef,
-    false,
-  );
+  return collapsedGroup('Score', points('Score', 'scoreTd'), behind, tableRef);
 }
 
 function financialsGroup(board, tableRef) {
@@ -166,12 +171,11 @@ function financialsGroup(board, tableRef) {
     financialColumns(board).map(({ cssClass, ...column }) => [column.field, column]),
   );
   // Wide enough for the group's title and its expander.
-  const gross = { ...grossTd, cssClass: 'week-sep', minWidth: 120 };
-  if (!board.boxOfficeScored) return { title: 'Financials', columns: [gross] };
-
-  return makeExpandableGroup(
-    'Financials', [gross, hide(breakeven), hide(roi)], ['breakeven', 'roi'], tableRef, false,
-  );
+  const gross = { ...grossTd, minWidth: 120 };
+  if (!board.boxOfficeScored) {
+    return { title: 'Financials', columns: [{ ...gross, cssClass: 'week-sep' }] };
+  }
+  return collapsedGroup('Financials', gross, [breakeven, roi], tableRef);
 }
 
 function scoredRatings(board) {

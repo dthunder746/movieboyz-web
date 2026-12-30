@@ -98,6 +98,18 @@ describe('details on a trigger', () => {
   });
 });
 
+describe('details on a focused trigger', () => {
+  it('stay open as the browser scrolls it into view', () => {
+    const score = trigger('breakdown');
+    score.matches = () => true;
+    fire('focusin', score);
+    fire('scroll', elsewhere);
+    expect(open.trigger).toBe(score);
+    fire('focusout', score);
+    expect(open).toBeNull();
+  });
+});
+
 describe('detailTrigger', () => {
   it('carries its content escaped', () => {
     expect(detailTrigger('10m', '<div class="a">x</div>', { label: 'Score "10m"' }))

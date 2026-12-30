@@ -2,8 +2,8 @@
 // date.
 
 // The parts beside Profit, in the order they are shown. `source` is the Rating
-// a part is scored from (`ratings.js`), and `perUnit` is how many of its stored
-// points make one unit of the Ruleset's baseline.
+// a part is scored from (`ratings.js`), and `perUnit` is how much of the stored
+// rating makes one unit of the Ruleset's baseline.
 export const SCORE_PARTS = [
   { key: 'rotten_tomatoes', label: 'Rotten Tomatoes', source: 'rt_critic', perUnit: 1 },
   { key: 'metacritic', label: 'Metacritic', source: 'metacritic', perUnit: 1 },
@@ -19,7 +19,7 @@ export function partsScored(ruleset) {
   return SCORE_PARTS.filter((part) => ruleset?.[part.key]?.on === true);
 }
 
-function standing(series, date) {
+function valueOn(series, date) {
   const days = Object.keys(series ?? {}).filter((day) => day <= date).sort();
   return days.length ? series[days.at(-1)] : null;
 }
@@ -29,7 +29,7 @@ function standing(series, date) {
 export function partsToDate(campaign, movie) {
   const opened = (movie.score_td ?? null) !== null;
   return Object.fromEntries(partsScored(campaign.ruleset).map(({ key }) => (
-    [key, opened ? standing(movie.score_parts?.[key], campaign.latest_date) : null]
+    [key, opened ? valueOn(movie.score_parts?.[key], campaign.latest_date) : null]
   )));
 }
 

@@ -39,10 +39,10 @@ function header(column) {
   return [made.textContent ?? made.innerHTML, ...made.children.map((child) => child.textContent)];
 }
 
-function readColumn(column, rows) {
+function readColumn(column, rows, event) {
   const { formatter, titleFormatter, tooltip, columns, ...settings } = column;
   if (columns) {
-    return { ...settings, header: header(column), columns: columns.map((c) => readColumn(c, rows)) };
+    return { ...settings, header: header(column), columns: columns.map((c) => readColumn(c, rows, event)) };
   }
   return {
     ...settings,
@@ -51,15 +51,20 @@ function readColumn(column, rows) {
       const cell = cellFor(row, column.field);
       return formatter ? formatter(cell) : cell.getValue();
     }),
-    ...(tooltip && { tooltips: rows.map((row) => tooltip({}, cellFor(row, column.field))) }),
+    ...(tooltip && { tooltips: rows.map((row) => tooltip(event, cellFor(row, column.field))) }),
   };
 }
 
-function read(build, board, colorMap) {
+function read(build, board, colorMap, event) {
   const { initialSort, sortMap } = build(board, colorMap);
   const { columns, data, ...settings } = options;
-  return { settings, initialSort, sortMap, columns: columns.map((c) => readColumn(c, data)) };
+  return { settings, initialSort, sortMap, columns: columns.map((c) => readColumn(c, data, event)) };
 }
 
-export const readCompact = (board, colorMap = {}) => read(buildCompactTable, board, colorMap);
-export const readDetailed = (board, colorMap = {}) => read(buildDetailedTable, board, colorMap);
+// `event` is what each cell's tooltip is asked with.
+export const readCompact = (board, colorMap = {}, event = {}) => (
+  read(buildCompactTable, board, colorMap, event)
+);
+export const readDetailed = (board, colorMap = {}, event = {}) => (
+  read(buildDetailedTable, board, colorMap, event)
+);

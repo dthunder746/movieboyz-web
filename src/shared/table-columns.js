@@ -232,8 +232,8 @@ export function makeExpandableGroup(title, childColumns, hiddenFields, tableRef,
 // ── Ratings ───────────────────────────────────────────────────────────────
 
 // Six of the seven sources the platform publishes, on one axis. A Campaign that
-// scores a Rating shows that one; every other table shows Letterboxd. The rest
-// come in behind the group's expander. What each source is called and
+// scores Ratings shows those; every other table shows Letterboxd. The rest come
+// in behind the group's expander. What each source is called and
 // how its score is read are the shared catalogue's answer (`shared/ratings.js`);
 // what this adds is the column over them.
 //

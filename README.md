@@ -9,23 +9,24 @@ repo. The exception is the what-if Standings on the draft page, which the
 browser scores for itself because upstream has nothing to publish for them.
 Vanilla JS, built with Vite, served by GitHub Pages.
 
-Four figures are worked out in the browser. Three are presentational rather than
+Five figures are worked out in the browser. Four are presentational rather than
 rules ([platform#55](https://github.com/dthunder746/movieboyz-platform/issues/55)).
-The fourth applies a league rule, and it is the exception above
+The fifth applies a league rule, and it is the exception above
 ([platform#88](https://github.com/dthunder746/movieboyz-platform/issues/88)).
 
 | Figure | Where | What it does |
 |--------|-------|--------------|
 | `roi` | `src/campaign/board.js` | A Board row's Profit to date over its Breakeven, both published. |
 | `totalSeries` | `src/campaign/standings.js` | A User's Slate Score, Bomb impact and Watch bonus added per day, because the artifact publishes the series apart and a single total only for the latest scored day. The chart needs a line. |
+| `ratingLabel` | `src/shared/score-breakdown.js` | How far a Movie's published Rating sits from the Ruleset's baseline, shown beside the points it earned. |
 | `leaderboardForDraft` | `src/draft/season-helpers.js` | A User's published Profit to date added up over the Picks they hold on one Season's draft board, so the board can be ordered. |
 | `whatifStandings` | `src/draft/standings.js` | Every roster User's whole year total under the swaps a reader has made on the draft board, bomb split and all. The only league rule the site applies itself. |
 
 The line between the two kinds is whether changing the figure would change who
-wins. None of the first three would: each is a published number restated for a
+wins. None of the first four would: each is a published number restated for a
 cell, a chart or a board, and the artifact carries everything any of them reads. The
 Season sums are the one to be careful about, because they carry a piece of
-league knowledge the other two do not: a `hit` or a `bomb` is a year long Pick
+league knowledge the other three do not: a `hit` or a `bomb` is a year long Pick
 and does not count towards a Season's totals, so the sum skips them. That is a
 rule about what a Season board scores, sitting in the page. It is here rather
 than upstream because nothing published decides a Season, the Outcome names the

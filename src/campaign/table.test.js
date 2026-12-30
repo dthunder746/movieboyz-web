@@ -150,6 +150,11 @@ describe('a Campaign scoring more than the box office', () => {
     }
   });
 
+  it('gives the trophy no title tooltip of its own', () => {
+    const { tooltips } = readCompact(board, COLORS, { target: { closest: () => ({}) } }).columns[0];
+    expect(tooltips).toEqual(['', '']);
+  });
+
   it('dashes a Movie that has not opened', () => {
     const unopened = {
       ...everyPart,

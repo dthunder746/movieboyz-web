@@ -1264,8 +1264,9 @@ details:not([open]) > .site-directory-summary::after {
   white-space: nowrap;
 }
 
-/* The Oscar marker. The trophy never shrinks, so a long title is cut short
-   before it. */
+/* The Oscar marker. The link gives up its spare width, so the trophy follows
+   the name. */
+.col-movie-title .movie-title-link:has(+ .oscar-trophy) { flex: 0 1 auto; }
 .oscar-nominated,
 .oscar-won {
   text-decoration: underline dashed var(--oscar-gold);
