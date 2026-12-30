@@ -71,7 +71,7 @@ describe('a Campaign scoring more than the box office', () => {
   describe('the picks table', () => {
     it('shows Score, Profit, each scored part and the Score rank', () => {
       const html = picks(scored());
-      expect(headings(html)).toEqual(['#', 'Movie', 'Score', 'Profit', 'Metacritic', 'Reduction', 'Rank']);
+      expect(headings(html)).toEqual(['#', 'Movie', 'Score', 'Profit', 'Metacritic', 'Diminishing', 'Rank']);
       expect(cells(rowOf(html, 'tt2')).slice(2, 7)).toEqual(['330.0m', '$50.0m', '280.0m', '0', '#1']);
       expect(html).toContain("Score rank within the movie's release season");
     });
@@ -81,7 +81,7 @@ describe('a Campaign scoring more than the box office', () => {
 
       const html = picks(scored({ movies: withOscars }));
       expect(headings(html)).toEqual([
-        '#', 'Movie', 'Score', 'Profit', 'Metacritic', 'Oscars', 'Reduction', 'Rank',
+        '#', 'Movie', 'Score', 'Profit', 'Metacritic', 'Oscars', 'Diminishing', 'Rank',
       ]);
       expect(rowOf(html, 'tt2')).toMatch(/oscar-nominated">Bravo<\/span><\/a><button[^>]*oscar-trophy/);
     });
@@ -110,7 +110,7 @@ describe('a Campaign scoring more than the box office', () => {
     it('has the same columns on Hits & Bombs, beside the Season', () => {
       const html = drawn((mount) => buildYearPicksTable(scored(), COLORS, mount));
       expect(headings(html)).toEqual([
-        '#', 'Movie', 'Season', 'Score', 'Profit', 'Metacritic', 'Reduction', 'Rank',
+        '#', 'Movie', 'Season', 'Score', 'Profit', 'Metacritic', 'Diminishing', 'Rank',
       ]);
       expect(cells(rowOf(html, 'tt8')).slice(3, 7)).toEqual(['1.100b', '$1.000b', '200.0m', '-100.0m']);
     });
@@ -172,7 +172,7 @@ describe('an alt', () => {
   it('is listed after three seasonal Picks, and left out of the total', () => {
     const view = viewOf(sampleCampaign(BOX_OFFICE_ONLY, [...MOVIES, third, alt]), []);
     const html = drawn((mount) => buildLeaderboard(view, 'WINTER', COLORS, mount));
-    expect(html).toContain('>Alternate</a>');
+    expect(html).toMatch(/draft-lb-pick-name">Alt: <a[^>]*>Alternate<\/a>/);
     expect(html).toMatch(/draft-lb-total"><span class="text-pos">\$410\.0m</);
     expect(html).toMatch(/text-neu" title="An alt scores nothing">\+\$900\.0m</);
   });

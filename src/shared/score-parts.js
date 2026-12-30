@@ -13,7 +13,7 @@ export const SCORE_PARTS = [
   { key: 'golden_globes', label: 'Golden Globes', award: true },
   { key: 'sag', label: 'SAG', award: true },
   { key: 'bafta', label: 'BAFTA', award: true },
-  { key: 'diminishing_returns', label: 'Diminishing returns', heading: 'Reduction' },
+  { key: 'diminishing_returns', label: 'Diminishing returns', heading: 'Diminishing' },
 ];
 
 export function partsScored(ruleset) {

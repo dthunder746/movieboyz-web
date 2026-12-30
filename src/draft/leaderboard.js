@@ -49,7 +49,7 @@ function pickRow(pick, view, affected) {
   const swappedAttr = affected[pick.imdbId] ? ' data-swapped="1"' : '';
 
   return `<div class="draft-lb-pick"${swappedAttr} title="${escapeHtml(pick.title)}">`
-    + `<span class="draft-lb-pick-name">${movieTitleLink(pick.imdbId, escapeHtml(pick.title))}</span>`
+    + `<span class="draft-lb-pick-name">${isAlt(pick) ? 'Alt: ' : ''}${movieTitleLink(pick.imdbId, escapeHtml(pick.title))}</span>`
     + `<span class="draft-lb-pick-profit">${pickFigure(pick, view)}</span>`
     + '</div>';
 }

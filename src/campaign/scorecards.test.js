@@ -137,7 +137,7 @@ describe('a Campaign scoring more than the box office', () => {
       ['Profit', '$70.0m'],
       ['Metacritic', '+100.0m'],
       ['Oscars', '+260.0m'],
-      ['Reduction', '-330.0m'],
+      ['Diminishing', '-330.0m'],
       ['Bomb impact', '-236.2m'],
       ['Watch bonus', '+10.0m'],
     ]);

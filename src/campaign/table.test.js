@@ -128,7 +128,7 @@ describe('a Campaign scoring more than the box office', () => {
   it('expands each group to all it holds', () => {
     const [score, financials, ratings] = groupsOf(board);
     expect(titles(score.columns))
-      .toEqual(['Score', 'Profit', 'Metacritic', 'Oscars', 'Reduction']);
+      .toEqual(['Score', 'Profit', 'Metacritic', 'Oscars', 'Diminishing']);
     expect(titles(financials.columns)).toEqual(['Gross TD', 'B/E', 'ROI']);
     expect(titles(ratings.columns)).toHaveLength(6);
   });
@@ -137,7 +137,7 @@ describe('a Campaign scoring more than the box office', () => {
     const [{ columns }] = groupsOf(board);
     expect(cellsOf(columns, 'Metacritic')[1]).toBe('<span class="text-pos">100.0m</span>');
     expect(cellsOf(columns, 'Oscars')[0]).toContain('—');
-    expect(cellsOf(columns, 'Reduction')[1]).toBe('<span class="text-neg">-330.0m</span>');
+    expect(cellsOf(columns, 'Diminishing')[1]).toBe('<span class="text-neg">-330.0m</span>');
     expect(cellsOf(columns, 'Score')[1]).toBe('<span class="text-pos">100.0m</span>');
   });
 
@@ -168,7 +168,7 @@ describe('a Campaign scoring more than the box office', () => {
     const column = (title) => columns.find((candidate) => candidate.title === title);
     expect(column('Metacritic').header).toContain('metacritic.svg');
     expect(column('Metacritic').headerTooltip).toBe('Metacritic points');
-    expect(column('Reduction').headerTooltip).toBe('Diminishing returns');
+    expect(column('Diminishing').headerTooltip).toBe('Diminishing returns');
   });
 
   it('makes each grouped column wide enough for its widest figure', () => {
