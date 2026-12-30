@@ -58,6 +58,14 @@ describe('a Campaign scoring the box office alone', () => {
     expect(readDetailed(board, COLORS)).toMatchSnapshot();
   });
 
+  it('makes its Ratings columns wide enough for a full score', () => {
+    const [hit, bomb] = slice.movies;
+    const acclaimed = { ...slice, movies: [{ ...hit, ratings: { rt_critic: { score: 100 } } }, bomb] };
+    const ratings = readDetailed(buildBoard(boxOfficeOnly, [acclaimed]), COLORS).columns[2];
+    const column = ratings.columns.find((candidate) => candidate.title === 'RT Tomatometer');
+    expect(column.minWidth).toBeGreaterThanOrEqual('100%'.length * 7 + 28);
+  });
+
   it('keeps its sort menu', () => {
     const start = CAMPAIGN_LAYOUT.indexOf('<ul class="dropdown-menu" id="sort-menu">');
     const menu = CAMPAIGN_LAYOUT.slice(start, CAMPAIGN_LAYOUT.indexOf('</ul>', start));
