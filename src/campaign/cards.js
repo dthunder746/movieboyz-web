@@ -14,6 +14,7 @@ import {
   colorClass,
   escapeHtml,
   fmt,
+  fmtPoints,
   formatFullDate,
   ratingColorClass,
 } from '../shared/format.js';
@@ -21,18 +22,24 @@ import {
   buildCards as buildSharedCards,
   movieTitleLink,
   plotButton,
+  scoreWeekTable,
   weekTable,
   weeklyModule,
+  weeklyScoreModule,
 } from '../shared/cards.js';
 
+import { mountDetails } from '../shared/details.js';
 import { pickOrSeasonIcon, userBadge } from '../shared/icons.js';
 import { ratingIconUrl } from '../shared/location.js';
-import { LETTERBOXD_ICON } from '../shared/ratings.js';
+import { oscarNameClass, oscarTrophy } from '../shared/oscar-marker.js';
+import { LETTERBOXD_ICON, RATING_SOURCES } from '../shared/ratings.js';
+import { scoreTrigger } from '../shared/score-breakdown.js';
 import {
   cardRows,
   collectWeekKeys,
   compareCards,
   roiMeter,
+  seriesFields,
 } from './table-rows.js';
 
 const UNHELD_COLOR = '#6c757d';
@@ -41,8 +48,10 @@ const UNHELD_COLOR = '#6c757d';
 // no request to a third party for it. Built per render rather than held as a
 // constant, because the address hangs off the site root and only the document
 // knows where that is (#167).
-function letterboxdIcon() {
-  return `<img class="rating-icon" src="${ratingIconUrl(LETTERBOXD_ICON)}" alt="Letterboxd" width="14" height="14">`;
+function ratingChip(score, icon, label, text) {
+  return `<span class="rating-chip ${ratingColorClass(score)}">`
+    + `<img class="rating-icon" src="${ratingIconUrl(icon)}" alt="${label}" width="14" height="14">`
+    + `${text}</span>`;
 }
 
 // ── The ROI meter ─────────────────────────────────────────────────────────
@@ -76,11 +85,9 @@ function roiMeterMarkup(roi) {
 
 // ── The card ──────────────────────────────────────────────────────────────
 
-function cardMarkup(row, colorMap, isSelected, boxOfficeAlone) {
-  const unheld = row.userId === null || row.userId === undefined;
-  const color = unheld ? UNHELD_COLOR : (colorMap[row.userId] || '#888');
-  const holder = unheld ? 'Unowned' : row.username;
-
+// What a card shows where the box office is all its Campaign scores: Profit, ROI
+// and Letterboxd, over gross by week.
+function boxOfficeFace(row, color) {
   const profit = row.profitTd === null ? '—' : fmt(row.profitTd);
   const profitClass = row.profitTd === null ? 'text-neu' : colorClass(row.profitTd);
 
@@ -88,53 +95,93 @@ function cardMarkup(row, colorMap, isSelected, boxOfficeAlone) {
     : `<span class="roi-chip ${colorClass(row.roi)}">`
       + `${row.roi > 0 ? '+' : ''}${Math.round(row.roi)}%</span>`;
 
-  const ratingChip = row.ratingLetterboxd === null ? ''
-    : `<span class="rating-chip ${ratingColorClass(row.ratingLetterboxd)}">`
-      + `${letterboxdIcon()}${(row.ratingLetterboxd / 20).toFixed(1)}</span>`;
+  const letterboxd = row.ratingLetterboxd;
+  const rating = letterboxd === null ? ''
+    : ratingChip(letterboxd, LETTERBOXD_ICON, 'Letterboxd', (letterboxd / 20).toFixed(1));
 
-  const breakevenMeta = row.breakeven ? `  ·  B/E ${fmt(row.breakeven)}` : '';
+  return {
+    hero: `<span class="hero-profit ${profitClass}">${profit}</span>${roiChip}${rating}`,
+    meta: row.breakeven ? `  ·  B/E ${fmt(row.breakeven)}` : '',
+    bar: roiMeterMarkup(row.roi),
+    spark: weeklyModule(row.weeks, color, row.thisWeek),
+    rankedOn: 'Profit',
+    weeks: weekTable(row.weeks),
+  };
+}
+
+// What a card shows otherwise: Score and the Ratings that are scored, over Score
+// by week.
+function scoreFace(row, color, parts) {
+  const figure = row.scoreTd === null
+    ? '<span class="hero-profit text-neu">—</span>'
+    : `<span class="hero-profit ${colorClass(row.scoreTd)}">${fmtPoints(row.scoreTd)}</span>`;
+
+  const ratings = parts.filter((part) => part.source).map((part) => {
+    const score = row[`rating_${part.source}`];
+    if (score === null) return '';
+    const { icon, display } = RATING_SOURCES.find((source) => source.key === part.source);
+    return ratingChip(score, icon, part.label, display(score));
+  });
+
+  return {
+    hero: scoreTrigger(figure, row) + ratings.join(''),
+    meta: '',
+    bar: '',
+    spark: weeklyScoreModule(row.weeks, color, row.thisWeek),
+    rankedOn: 'Score',
+    weeks: scoreWeekTable(row.weeks),
+  };
+}
+
+function cardMarkup(row, colorMap, isSelected, board) {
+  const unheld = row.userId === null || row.userId === undefined;
+  const color = unheld ? UNHELD_COLOR : (colorMap[row.userId] || '#888');
+  const holder = unheld ? 'Unowned' : row.username;
   const opened = row.releaseDate === 'TBA' ? 'TBA' : formatFullDate(row.releaseDate);
+  const face = board.boxOfficeAlone
+    ? boxOfficeFace(row, color)
+    : scoreFace(row, color, board.parts);
 
   // Rank is over the whole Board, so it stays put as the toolbar is worked. A
-  // Movie with no published profit has no rank and the line is left out.
+  // Movie with no published figure has no rank and the line is left out.
   const rankLine = row.rank
-    ? `<div class="extra-rank">Profit rank <strong>#${row.rank}</strong> of ${row.rankTotal}</div>`
+    ? `<div class="extra-rank">${face.rankedOn} rank <strong>#${row.rank}</strong> of ${row.rankTotal}</div>`
     : '';
-
-  const spark = weeklyModule(row.weeks, color, row.thisWeek);
 
   return `<div class="movie-card${isSelected ? ' is-selected' : ''}${unheld ? ' is-unowned' : ''}"`
     + ` data-imdb-id="${escapeHtml(row.imdbId)}" style="--owner:${color}">`
     + '<div class="movie-card-header">'
     + '<div class="movie-card-title">'
     + pickOrSeasonIcon(row.pickType, row.season)
-    + movieTitleLink(row.imdbId, `<span class="movie-title-text">${escapeHtml(row.title)}</span>`)
+    + movieTitleLink(
+      row.imdbId,
+      `<span class="${`movie-title-text ${oscarNameClass(row.oscars)}`.trim()}">${escapeHtml(row.title)}</span>`,
+    )
+    + oscarTrophy(row.title, row.oscars)
     + '</div>'
     + userBadge(row.userId, row.username, colorMap)
     + plotButton()
     + '</div>'
-    + `<div class="movie-card-meta">${escapeHtml(holder)}  ·  Opened ${opened}${breakevenMeta}</div>`
-    + '<div class="movie-card-hero">'
-    + `<span class="hero-profit ${profitClass}">${profit}</span>`
-    + roiChip
-    + ratingChip
-    + '</div>'
-    + (boxOfficeAlone ? roiMeterMarkup(row.roi) : '')
-    + (spark ? `<div class="movie-card-spark">${spark}</div>` : '')
+    + `<div class="movie-card-meta">${escapeHtml(holder)}  ·  Opened ${opened}${face.meta}</div>`
+    + `<div class="movie-card-hero">${face.hero}</div>`
+    + face.bar
+    + (face.spark ? `<div class="movie-card-spark">${face.spark}</div>` : '')
     + '<div class="movie-card-extra d-none">'
     + rankLine
-    + weekTable(row.weeks)
+    + face.weeks
     + '</div>'
     + '</div>';
 }
 
 export function buildCards(board, colorMap, selection, visibleIds, sortField, sortDir) {
-  const weekKeys = collectWeekKeys(board.rows || []);
+  const weekKeys = collectWeekKeys(board.rows || [], seriesFields(board).weekly);
+
+  mountDetails();
 
   return buildSharedCards({
     rows: cardRows(board),
     compare: (field, direction) => compareCards(field, direction, weekKeys),
-    cardMarkup: (row, isSelected) => cardMarkup(row, colorMap, isSelected, board.boxOfficeAlone),
+    cardMarkup: (row, isSelected) => cardMarkup(row, colorMap, isSelected, board),
     selection,
     visibleIds,
     sortField,

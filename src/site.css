@@ -1294,8 +1294,9 @@ details:not([open]) > .site-directory-summary::after {
   padding: 0;
   color: inherit;
 }
-/* The dots say there is more to see. The trigger covers its whole cell, so a tap
-   anywhere in it opens the breakdown and does not select the row. */
+/* The dots say there is more to see. In a table the trigger covers its whole
+   cell, so a tap anywhere in it opens the breakdown and does not select the
+   row. */
 .detail-trigger.score-trigger {
   text-decoration: underline dotted var(--bs-secondary-color);
   text-underline-offset: 3px;
@@ -1422,6 +1423,16 @@ details:not([open]) > .site-directory-summary::after {
   font-weight: 600;
   line-height: 1.1;
 }
+/* On a card the trigger covers the figure and a finger's width around it. */
+.movie-card-hero .score-trigger { position: relative; }
+.movie-card-hero .score-trigger::after { inset: -8px; }
+/* The trophy's too, but not over the link before it. */
+.movie-card-title .oscar-trophy { position: relative; }
+.movie-card-title .oscar-trophy::after {
+  content: "";
+  position: absolute;
+  inset: -8px -6px -8px 0;
+}
 .roi-chip {
   font-size: 0.78rem;
   font-weight: 600;
@@ -1438,6 +1449,7 @@ details:not([open]) > .site-directory-summary::after {
   background: rgba(127, 127, 127, 0.14);
   white-space: nowrap;
 }
+.rating-chip + .rating-chip { margin-left: 0; }
 .rating-chip .rating-icon {
   width: 14px;
   height: 14px;
@@ -1510,9 +1522,14 @@ details:not([open]) > .site-directory-summary::after {
 .roi-scale .s-be { left: 50%; transform: translateX(-50%); font-weight: 600; }
 .roi-scale .s-max { left: 85%; transform: translateX(-50%); }
 
-/* Weekly-gross module: caption + sparkline + ISO-week axis. */
+/* Weekly module: caption + sparkline + ISO-week axis. */
 .movie-card-spark { margin-top: 8px; }
 .movie-card-spark .spark { display: block; width: 100%; height: 30px; }
+.spark-zero {
+  stroke: var(--bs-secondary-color);
+  stroke-width: 1px;
+  vector-effect: non-scaling-stroke;
+}
 .spark-caption {
   display: flex;
   justify-content: space-between;

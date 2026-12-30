@@ -16,6 +16,7 @@ import {
   groupDatesByWeek,
   hasNegativeDaily,
   valueOrNull,
+  weeksFromScore,
   weeksFromWeekly,
 } from '../shared/week-fields.js';
 import { TABLE_RATING_KEYS } from '../shared/ratings.js';
@@ -59,7 +60,7 @@ function ratingFields(row) {
   );
 }
 
-// The Board row fields the tables' week and day columns read: gross where the
+// The Board row fields the weeks and days are read from: gross where the
 // box office is all a Campaign scores, and Score otherwise.
 export function seriesFields(board) {
   return board.boxOfficeAlone
@@ -105,19 +106,21 @@ export function compactRows(board) {
 
 export function cardRows(board) {
   const rows = board.rows || [];
+  const { weekly } = seriesFields(board);
+  const weeksOf = board.boxOfficeAlone ? weeksFromWeekly : weeksFromScore;
   // Newest first, so the three named weeks are the same three for every card
   // whatever point each Movie is at in its own run.
-  const newestFirst = collectWeekKeys(rows).slice().reverse();
+  const newestFirst = collectWeekKeys(rows, weekly).slice().reverse();
   const [thisKey, lastKey, beforeKey] = newestFirst;
 
   const built = rows.map((row) => ({
     ...commonFields(row),
     grossTd: row.grossTd,
-    thisWeek: thisKey ? valueOrNull(row.weeklyGross, thisKey) : null,
-    lastWeek: lastKey ? valueOrNull(row.weeklyGross, lastKey) : null,
-    weekBefore: beforeKey ? valueOrNull(row.weeklyGross, beforeKey) : null,
-    weeklyGross: row.weeklyGross,
-    weeks: weeksFromWeekly(row.weeklyGross),
+    thisWeek: thisKey ? valueOrNull(row[weekly], thisKey) : null,
+    lastWeek: lastKey ? valueOrNull(row[weekly], lastKey) : null,
+    weekBefore: beforeKey ? valueOrNull(row[weekly], beforeKey) : null,
+    weekly: row[weekly],
+    weeks: weeksOf(row[weekly]),
     ratingLetterboxd: row.ratings?.letterboxd?.score ?? null,
     rank: null,
     rankTotal: 0,
@@ -125,11 +128,12 @@ export function cardRows(board) {
 
   // Rank runs over the whole Board rather than the filtered view, so a card's
   // "#3 of 40" means the same thing however the toolbar is set. A Movie with no
-  // published profit gets no rank: last place would read as a result it has not
+  // published figure gets no rank: last place would read as a result it has not
   // produced.
+  const figure = board.boxOfficeAlone ? 'profitTd' : 'scoreTd';
   const ranked = built
-    .filter((row) => row.profitTd !== null)
-    .sort((a, b) => b.profitTd - a.profitTd);
+    .filter((row) => row[figure] !== null)
+    .sort((a, b) => b[figure] - a[figure]);
   ranked.forEach((row, index) => {
     row.rank = index + 1;
   });
@@ -142,14 +146,14 @@ export function cardRows(board) {
 // view does not reshuffle the page. Tabulator takes the LAST entry of a
 // multi-column sort as the primary key, so the old
 // [release_date asc, week_W01 desc, ... week_Wlatest desc] means: newest week's
-// gross first, then each earlier week, with release date as the weakest
+// figure first, then each earlier week, with release date as the weakest
 // tiebreak. Missing weeks sort to the bottom, as Tabulator puts empty last.
 function compareByDefault(weekKeys) {
   return (a, b) => {
     for (let i = weekKeys.length - 1; i >= 0; i -= 1) {
       const key = weekKeys[i];
-      const av = valueOrNull(a.weeklyGross || {}, key);
-      const bv = valueOrNull(b.weeklyGross || {}, key);
+      const av = valueOrNull(a.weekly, key);
+      const bv = valueOrNull(b.weekly, key);
       if (av === null && bv === null) continue;
       if (av === null) return 1;
       if (bv === null) return -1;

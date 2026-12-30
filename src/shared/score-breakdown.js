@@ -1,5 +1,6 @@
 // The Score breakdown: how a Movie's published figures make up its Score.
 
+import { detailTrigger } from './details.js';
 import { colorClass, escapeHtml, fmt, fmtPoints, signed } from './format.js';
 import { RATING_SOURCES } from './ratings.js';
 import { awardCounts, awardsToDate, partsScored, partsToDate } from './score-parts.js';
@@ -60,4 +61,13 @@ export function breakdownMarkup(title, lines) {
     + `<span class="${line.color}">${line.text}</span></div>`
   ));
   return `<div class="detail-title">${escapeHtml(title)}</div>${rows.join('')}`;
+}
+
+// A Score that opens its breakdown. `figure` is the Score's own markup.
+export function scoreTrigger(figure, { title, scoreTd, breakdown }, className = '') {
+  if (!breakdown) return figure;
+  return detailTrigger(figure, breakdownMarkup(title, breakdown), {
+    label: `Score ${fmtPoints(scoreTd)}, show the breakdown`,
+    className: `score-trigger ${className}`.trim(),
+  });
 }

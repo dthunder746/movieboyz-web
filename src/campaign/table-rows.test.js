@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
 import { RATING_SOURCES } from '../shared/ratings.js';
+import everyPart from '../shared/testing/fixtures/contract-4-every-part.json';
 
 import { buildBoard } from './board.js';
 import {
@@ -279,6 +280,54 @@ describe('cardRows', () => {
   it('carries the Letterboxd score the card chip shows', () => {
     expect(rowFor(cardRows(board()), 'In Profit').ratingLetterboxd).toBe(80);
     expect(rowFor(cardRows(board()), 'In The Red').ratingLetterboxd).toBeNull();
+  });
+});
+
+describe('cardRows where a Campaign scores more than the box office', () => {
+  const BOMB = 'Masters of the Universe';
+  const scored = (movies = everyPart.movies) => (
+    buildBoard({ ...everyPart, movies }, [slice({ movies: [] })])
+  );
+
+  it('gives each week its Score and the total so far', () => {
+    expect(rowFor(cardRows(scored()), 'A Hit').weeks).toEqual([
+      { num: 23, score: 71_000_000, total: 71_000_000 },
+      { num: 24, score: 3_000_000, total: 74_000_000 },
+      { num: 27, score: 1_000_000, total: 75_000_000 },
+      { num: 30, score: 25_000_000, total: 100_000_000 },
+    ]);
+  });
+
+  it('has weeks that add up to each Movie’s Score', () => {
+    for (const row of cardRows(scored())) {
+      expect(row.weeks.reduce((sum, week) => sum + week.score, 0)).toBe(row.scoreTd);
+      expect(row.weeks.at(-1).total).toBe(row.scoreTd);
+    }
+  });
+
+  it('takes this week from Score, across the whole Board', () => {
+    const rows = cardRows(scored());
+    expect(rowFor(rows, BOMB).thisWeek).toBe(91_275_940);
+    expect(rowFor(rows, 'A Hit').thisWeek).toBeNull();
+  });
+
+  it('ranks by Score, not Profit', () => {
+    const [bomb, hit] = everyPart.movies;
+    const rows = cardRows(scored([{ ...bomb, profit_td: 900_000_000 }, hit]));
+    expect(rowFor(rows, 'A Hit').rank).toBe(1);
+    expect(rowFor(rows, BOMB).rank).toBe(2);
+  });
+
+  it('sorts by this week’s Score, and by it first in the default order', () => {
+    const given = scored();
+    const weeks = collectWeekKeys(given.rows, 'weeklyScore');
+    const order = (field, dir) => (
+      cardRows(given).sort(compareCards(field, dir, weeks)).map((row) => row.title)
+    );
+    expect(order('thisWeek', 'desc')).toEqual([BOMB, 'A Hit']);
+    // Reversed first, so that leaving the rows as they came cannot pass.
+    const reversed = cardRows(given).reverse().sort(compareCards('default', 'asc', weeks));
+    expect(reversed.map((row) => row.title)).toEqual([BOMB, 'A Hit']);
   });
 });
 
