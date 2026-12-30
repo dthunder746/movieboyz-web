@@ -16,11 +16,6 @@ function orNull(value) {
   return value ?? null;
 }
 
-// All time Profit is the plain sum of each Campaign's own Standings total, so a
-// year's Breakeven multiplier and Bomb mode are already inside it and the years
-// genuinely sit on different scales. That is deliberate: it is a lifetime points
-// total rather than a rate (CONTEXT.md: All time profit).
-//
 // The order is the artifact's. The ranking is part of the pre-computed join
 // exactly as it is for a Campaign's Standings, so this renders it rather than
 // deriving it: sorting here would compute the one figure the League argues
@@ -33,14 +28,15 @@ export function buildAllTimeRows(landing) {
     // registry to look an id up in. A row that arrives without one still names
     // somebody rather than nobody.
     username: standing.username ?? standing.user_id,
-    profit: allTimeFigure(standing),
-    // The two figures Profit is the difference of, with every bomb modelled as
+    // CONTEXT.md: All time score.
+    score: allTimeFigure(standing),
+    // The money the score is made from, with every bomb modelled as
     // a forced co-production (spec #58, decision 13). `breakeven` is that
     // co-production total and not an all-time break-even line: there is none,
-    // because each year's multiplier is inside each year's Profit already, so
-    // where a User stands against break even is the sign of `profit`.
+    // because each year's multiplier is inside each year's figures already.
     gross: orNull(standing.gross),
     breakeven: orNull(standing.breakeven),
+    beyondTheBoxOffice: orNull(standing.beyond_the_box_office),
     // The same money counted from both ends: what other Users' bombs paid this
     // User, and what this User's own bombs paid the rest of the Roster. They
     // are two views of one figure rather than an identity, because one is read
@@ -55,4 +51,11 @@ export function buildAllTimeRows(landing) {
     // nobody has picked in is not a year competed.
     yearsCompeted: orNull(standing.years_competed),
   }));
+}
+
+// Whether a year scoring more than the box office has added anything to the
+// table. The landing artifact carries no Ruleset, so this is read off the
+// published figures.
+export function scoresBeyondTheBoxOffice(rows) {
+  return rows.some((row) => Boolean(row.beyondTheBoxOffice));
 }

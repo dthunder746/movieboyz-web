@@ -21,7 +21,7 @@ import { currentRoot } from '../shared/location.js';
 import { createThemeSwitch } from '../shared/theme.js';
 
 import { expansionAction } from './accordion.js';
-import { allTimeBody } from './all-time-table.js';
+import { allTimeBody, allTimeHead, allTimeNote } from './all-time-table.js';
 import { buildAllTimeRows } from './all-time.js';
 import { buildCampaignCards } from './cards.js';
 import { LeagueUnavailable, loadCampaignYear, loadLeague } from './data.js';
@@ -37,9 +37,13 @@ const BRAND = 'MovieBoyz';
 
 function renderAllTime(landing) {
   const rows = buildAllTimeRows(landing);
+  const note = document.getElementById('all-time-note');
+  const head = document.getElementById('all-time-head');
   const body = document.getElementById('all-time-rows');
   const empty = document.getElementById('all-time-empty');
 
+  if (note) note.textContent = allTimeNote(rows);
+  if (head) head.innerHTML = allTimeHead(rows);
   if (body) body.innerHTML = allTimeBody(rows);
   if (empty) empty.classList.toggle('d-none', rows.length > 0);
   document.querySelector('.league-table-scroll')?.classList.toggle('d-none', rows.length === 0);

@@ -3,11 +3,12 @@
 //
 // The site renders Standings and never computes them (CONTEXT.md: Standings).
 // Everything here is a read, a sort, or a join of figures the processor already
-// published. `totalSeries` and `totalParts` add published figures up, and
-// `avgLetterboxd` averages them. Scoring rules belong in the processor (ADR 0003).
+// published. `totalSeries` adds published figures up, and `avgLetterboxd`
+// averages them. Scoring rules belong in the processor (ADR 0003).
 
 import { daysBetween } from '../shared/format.js';
 import { movieScoreToDate, slateSeries } from '../shared/score-fields.js';
+import { totalPartsByUser } from '../shared/total-parts.js';
 
 import { usernameMap } from './board.js';
 
@@ -50,33 +51,6 @@ function pickView(movie, boardRow) {
     ratings: boardRow?.ratings ?? null,
     oscars: boardRow?.oscars ?? null,
   };
-}
-
-// What a User's Season Total is made of, in the order it is shown, or null
-// where the box office is all that scores. Bombs and alts are not part of the
-// Slate Score (CONTEXT.md).
-function totalParts(campaign, board, user, slate, date) {
-  if (!board || board.boxOfficeAlone) return null;
-
-  const scored = slate.filter((movie) => movie.pick_type !== 'bomb' && movie.pick_type !== 'alt');
-  const sum = (figure) => scored.reduce((total, movie) => total + (figure(movie) ?? 0), 0);
-
-  const parts = [];
-  if (board.boxOfficeScored) {
-    parts.push({
-      key: 'profit', label: 'Profit', money: true, value: sum((movie) => movie.profit_td),
-    });
-  }
-  for (const { key, label, heading } of board.parts) {
-    const value = sum((movie) => board.byId.get(movie.imdb_id)?.scoreParts[key]);
-    if (key === 'diminishing_returns' && value === 0) continue;
-    parts.push({ key, label, heading, value });
-  }
-  parts.push({ key: 'bomb_impact', label: 'Bomb impact', value: valueAt(user.bomb_impact, date) ?? 0 });
-  if (campaign.ruleset.watch_bonus?.on) {
-    parts.push({ key: 'watch_bonus', label: 'Watch bonus', value: valueAt(user.watch_bonus, date) ?? 0 });
-  }
-  return parts;
 }
 
 // The scorecard's audience figure. Letterboxd alone, because that is the one
@@ -134,6 +108,7 @@ export function buildStandings(campaign, board) {
     ? campaign.latest_profit_date
     : campaign.latest_date;
   const usernames = usernameMap(campaign);
+  const partsByUser = board ? totalPartsByUser(campaign) : null;
 
   const rows = (campaign.users || []).map((user) => {
     const slate = (campaign.movies || []).filter((movie) => movie.user_id === user.user_id);
@@ -157,7 +132,7 @@ export function buildStandings(campaign, board) {
       total: user.total ?? null,
       slateProfit,
       bombImpact: valueAt(user.bomb_impact, latestDate),
-      totalParts: totalParts(campaign, board, user, slate, latestDate),
+      totalParts: partsByUser?.get(user.user_id) ?? null,
       // Published, not derived. Excluding a bomb's Breakeven from the
       // denominator is a scoring rule, so it belongs where the rest of them
       // are (`processor.scoring.slate_roi`, ADR 0003) rather than in a

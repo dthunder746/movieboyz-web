@@ -10,7 +10,7 @@
 // Two columns, per decision 26 of the parent spec (#58): the mega league down
 // the left, the per-year accordion down the right.
 
-import { allTimeHead } from './all-time-table.js';
+import { allTimeHead, allTimeNote } from './all-time-table.js';
 
 export const LEAGUE_LAYOUT = `
 <!-- ── Header ─────────────────────────────────────────────────────────── -->
@@ -38,10 +38,7 @@ export const LEAGUE_LAYOUT = `
     <!-- The mega league. A League read across every Campaign it has run. -->
     <section class="league-panel" aria-labelledby="all-time-heading">
       <h2 id="all-time-heading" class="league-panel-heading">All time</h2>
-      <p class="league-panel-note">
-        Every player who has competed, ranked by all-time profit. Each year's
-        profit is added according to the rules used that year.
-      </p>
+      <p id="all-time-note" class="league-panel-note">${allTimeNote([])}</p>
       <div class="league-table-scroll">
         <table class="table table-sm league-table">
           <thead id="all-time-head">${allTimeHead()}</thead>
