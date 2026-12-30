@@ -185,6 +185,10 @@ describe('buildMovieView picks', () => {
         draftPick: 3,
         profitTd: -286217715,
         breakeven: 400000000,
+        title: 'Masters of the Universe',
+        boxOfficeAlone: true,
+        scoreTd: -286217715,
+        breakdown: null,
       },
     ]);
   });

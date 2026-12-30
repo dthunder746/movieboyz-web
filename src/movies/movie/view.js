@@ -1,5 +1,5 @@
 // One Movie, as the detail page reads it: the facts off whichever slice carries
-// it, the ratings it has collected, and every Campaign Pick of it. Pure: no
+// it, its ratings, its Awards, and every Campaign Pick of it. Pure: no
 // fetching, no DOM.
 //
 // This is the lookup row (`../rows.js`) turned inside out. A lookup row is one
@@ -9,6 +9,9 @@
 
 import { displayRatings } from '../../shared/ratings.js';
 import { campaignPath } from '../../shared/route.js';
+import { scoreBreakdown } from '../../shared/score-breakdown.js';
+import { movieScoreToDate } from '../../shared/score-fields.js';
+import { SCORE_PARTS, scoresBoxOfficeAlone } from '../../shared/score-parts.js';
 
 import { SEASON_LABELS } from '../rows.js';
 
@@ -38,7 +41,8 @@ function releaseYear(movie, slice) {
 // a `user_id`. The User's name comes off the Roster, which is where the
 // Campaign artifact denormalizes it (ADR 0008), and a Roster that does not name
 // them still leaves the Pick under the id rather than dropping it.
-function buildPicks(imdbId, campaigns) {
+function buildPicks(measured, campaigns) {
+  const imdbId = measured.imdb_id;
   const picks = [];
 
   for (const campaign of campaigns || []) {
@@ -48,6 +52,7 @@ function buildPicks(imdbId, campaigns) {
     if (!row) continue;
 
     const member = (campaign.roster || []).find((entry) => entry.user_id === row.user_id);
+    const boxOfficeAlone = scoresBoxOfficeAlone(campaign.ruleset);
 
     picks.push({
       leagueSlug: campaign.league_slug,
@@ -61,10 +66,31 @@ function buildPicks(imdbId, campaigns) {
       draftPick: row.draft_pick ?? null,
       profitTd: row.profit_td ?? null,
       breakeven: row.breakeven ?? null,
+      title: row.title,
+      boxOfficeAlone,
+      scoreTd: movieScoreToDate(row),
+      breakdown: boxOfficeAlone ? null : scoreBreakdown(campaign, row, measured),
     });
   }
 
   return picks.sort((a, b) => b.year - a.year);
+}
+
+// A Movie's Awards by awards body, wins first in each. Unlike a Score's Awards
+// these stop at no Campaign's latest date, because they belong to no Campaign.
+function awardsByBody(awards) {
+  return SCORE_PARTS.filter((part) => part.award).map(({ key, label }) => ({
+    label,
+    awards: (awards ?? [])
+      .filter((award) => award.body === key)
+      .map((award) => ({
+        category: award.category,
+        nominee: award.nominee,
+        won: Boolean(award.won_on),
+        date: award.won_on ?? award.nominated_on,
+      }))
+      .sort((a, b) => Number(b.won) - Number(a.won)),
+  })).filter((body) => body.awards.length > 0);
 }
 
 // The newest day any loaded slice was measured on. It stands in for a Movie
@@ -115,11 +141,13 @@ export function buildMovieView({ imdbId, slices, campaigns } = {}) {
     ratings: displayRatings(movie.ratings),
     ratingsFetchedAt: movie.ratings?.fetched_at ?? null,
 
+    awards: awardsByBody(movie.awards),
+
     // The day this Movie's "to date" figures are measured on, taken from the
     // slice it came out of rather than the newest one loaded: ADR 0008 anchors
     // each file's figures on its own latest date.
     measuredOn: slice.latest_date ?? null,
 
-    picks: buildPicks(movie.imdb_id, campaigns),
+    picks: buildPicks(movie, campaigns),
   };
 }
