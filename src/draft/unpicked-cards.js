@@ -17,14 +17,14 @@ import { pickOrSeasonIcon, userBadge } from '../shared/icons.js';
 
 import { SEASON_LABEL } from './board.js';
 import {
-  profitRanksForSeason,
+  scoreRanksForSeason,
   unpickedReleasedForDraft,
   unpickedUnreleasedForDraft,
 } from './season-helpers.js';
 import { getDraftDate } from './whatif-store.js';
 import {
   draftDateSeasonFor,
-  profitRanksEverySeason,
+  scoreRanksEverySeason,
   yearReleasedCandidates,
   yearUnreleasedCandidates,
   YEAR_TAB,
@@ -124,7 +124,7 @@ export function buildUnpickedCards(view, season, today, mountEl) {
   const label = SEASON_LABEL[season] || season;
   const released = unpickedReleasedForDraft(view, season, today);
   const unreleased = unpickedUnreleasedForDraft(view, season, today);
-  const ranks = profitRanksForSeason(view, season);
+  const ranks = scoreRanksForSeason(view, season);
   const draftDate = getDraftDate(season);
 
   mountEl.innerHTML = releasedCard(released, `Released - Unpicked - ${label}`, ranks, draftDate, null)
@@ -152,7 +152,7 @@ export function buildYearUnpickedCards(view, today, colorMap, mountEl, mainEl) {
   const draftDate = getDraftDate(draftDateSeasonFor(YEAR_TAB));
   const released = yearReleasedCandidates(view, draftDate, today);
   const unreleased = yearUnreleasedCandidates(view, draftDate, today);
-  const ranks = profitRanksEverySeason(view);
+  const ranks = scoreRanksEverySeason(view);
 
   // No draft date is passed down to the rows: there is nothing left in them for
   // it to mark.

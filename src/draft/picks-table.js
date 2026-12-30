@@ -13,7 +13,7 @@ import { picksForDraft } from './season-helpers.js';
 import {
   isYearTab,
   lockedOnBoard,
-  profitRanksEverySeason,
+  scoreRanksEverySeason,
   yearLongPicks,
   YEAR_TAB,
   YEAR_TAB_LABEL,
@@ -135,7 +135,7 @@ export function buildPicksTable(view, season, colorMap, mountEl) {
   // always the Season it was drafted in: a `hit` sits on the Winter board
   // whenever its film comes out. One lookup over all three answers that,
   // because a Movie is in exactly one of them.
-  const ranks = profitRanksEverySeason(view);
+  const ranks = scoreRanksEverySeason(view);
 
   const rows = picks
     .map((pick) => (pick.ghost
@@ -161,7 +161,7 @@ export function buildYearPicksTable(view, colorMap, mountEl) {
   // that case for the whole page before it gets here.
   const picks = yearLongPicks(view);
 
-  const ranks = profitRanksEverySeason(view);
+  const ranks = scoreRanksEverySeason(view);
 
   const rows = picks
     .map((pick) => (pick.ghost

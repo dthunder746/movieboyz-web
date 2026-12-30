@@ -17,12 +17,17 @@ export function draftSeason(row) {
   return row.season;
 }
 
-// The two types a Season's leaderboard scores. A `hit` or a `bomb` is a
+// The two types a Season's leaderboard lists. A `hit` or a `bomb` is a
 // year-long Pick shown on the Winter board for context; neither counts towards
 // a Season's totals.
 export function isSeasonalOrAlt(row) {
   const type = (row.pickType || '').toLowerCase();
   return type === 'seasonal' || type === 'alt';
+}
+
+// An alt is listed on the board and scores nothing (CONTEXT.md).
+export function isAlt(row) {
+  return (row.pickType || '').toLowerCase() === 'alt';
 }
 
 // An emptied slot as a row a picks table can draw. It carries the fields a real
@@ -41,6 +46,7 @@ export function ghostRowFrom(slot) {
     title: '',
     releaseDate: null,
     profitTd: null,
+    scoreTd: null,
     breakeven: null,
     clearedImdbId: slot.clearedImdbId,
     clearedTitle: slot.clearedTitle,
@@ -84,7 +90,7 @@ export function leaderboardForDraft(view, season) {
     }
     const row = byUser.get(pick.userId);
     row.picks.push(pick);
-    if (pick.profitTd != null) row.total += pick.profitTd;
+    if (pick.scoreTd != null && !isAlt(pick)) row.total += pick.scoreTd;
   }
 
   for (const row of byUser.values()) {
@@ -99,24 +105,24 @@ export function leaderboardForDraft(view, season) {
   });
 }
 
-// Where every Movie that opened in this Season placed on Profit, ties sharing a
+// Where every Movie that opened in this Season placed on Score, ties sharing a
 // place. The pool is the whole Board, not the Picks: a Pick's rank is what says
 // whether it beat the films nobody took.
-export function profitRanksForSeason(view, season) {
+export function scoreRanksForSeason(view, season) {
   const scored = view.rows
-    .filter((row) => row.season === season && row.profitTd != null)
-    .sort((left, right) => right.profitTd - left.profitTd);
+    .filter((row) => row.season === season && row.scoreTd != null)
+    .sort((left, right) => right.scoreTd - left.scoreTd);
 
   const ranks = {};
-  let lastProfit = null;
+  let lastScore = null;
   let lastRank = 0;
 
   scored.forEach((row, index) => {
-    if (row.profitTd === lastProfit) {
+    if (row.scoreTd === lastScore) {
       ranks[row.imdbId] = lastRank;
     } else {
       lastRank = index + 1;
-      lastProfit = row.profitTd;
+      lastScore = row.scoreTd;
       ranks[row.imdbId] = lastRank;
     }
   });
@@ -134,16 +140,16 @@ function unheldInSeason(view, season) {
 // (`year-picks.js`, #89): the two questions are what a Slate missed and what is
 // still to come, and those do not change with the pool.
 //
-// Opened, best Profit first. A film with no date, or no figures yet, has not
+// Opened, best Score first. A film with no date, or no figures yet, has not
 // answered the first question, so it belongs to the other list.
 export function releasedOf(rows, today) {
   return rows
     .filter((row) => {
       if (!row.releaseDate || row.releaseDate === 'TBA') return false;
       if (row.releaseDate > today) return false;
-      return row.profitTd != null;
+      return row.scoreTd != null;
     })
-    .sort((left, right) => right.profitTd - left.profitTd);
+    .sort((left, right) => right.scoreTd - left.scoreTd);
 }
 
 // Still to come, soonest first.
@@ -152,7 +158,7 @@ export function unreleasedOf(rows, today) {
     .filter((row) => {
       if (!row.releaseDate || row.releaseDate === 'TBA') return true;
       if (row.releaseDate > today) return true;
-      return row.profitTd == null;
+      return row.scoreTd == null;
     })
     .sort((left, right) => {
       // An unknown date sorts last. `zzzz` is after every four-digit year, which
@@ -177,14 +183,24 @@ export function unpickedUnreleasedForDraft(view, season, today) {
 // The Picks the highlights strip is computed from, and the same list the page
 // gates on: nothing is shown until every holder has a Movie that has opened.
 export function highlightsGatePicks(view, season) {
-  return picksForDraft(view, season).filter(isSeasonalOrAlt);
+  return picksForDraft(view, season).filter((pick) => isSeasonalOrAlt(pick) && !isAlt(pick));
+}
+
+// The Movie a highlight names and who holds it.
+function named(pick) {
+  return {
+    movie: pick.title,
+    imdbId: pick.imdbId,
+    userId: pick.userId,
+    username: pick.username,
+  };
 }
 
 export function highlightsForDraft(view, season) {
   const picks = highlightsGatePicks(view, season);
-  const ranks = profitRanksForSeason(view, season);
-
-  const ranked = picks.filter((pick) => pick.profitTd != null && ranks[pick.imdbId] != null);
+  const ranks = scoreRanksForSeason(view, season);
+  const scored = picks.filter((pick) => pick.scoreTd != null);
+  const ranked = scored.filter((pick) => ranks[pick.imdbId] != null);
 
   let steal = null;
   let bust = null;
@@ -195,87 +211,52 @@ export function highlightsForDraft(view, season) {
       (left, right) =>
         (right.draftPick - ranks[right.imdbId]) - (left.draftPick - ranks[left.imdbId]),
     );
-    const top = byValue[0];
-    const bottom = byValue[byValue.length - 1];
-    steal = {
-      movie: top.title,
-      imdbId: top.imdbId,
-      userId: top.userId,
-      username: top.username,
-      draftPick: top.draftPick,
-      profitRank: ranks[top.imdbId],
-    };
-    bust = {
-      movie: bottom.title,
-      imdbId: bottom.imdbId,
-      userId: bottom.userId,
-      username: bottom.username,
-      draftPick: bottom.draftPick,
-      profitRank: ranks[bottom.imdbId],
-    };
+    const placed = (pick) => ({
+      ...named(pick), draftPick: pick.draftPick, rank: ranks[pick.imdbId],
+    });
+    steal = placed(byValue[0]);
+    bust = placed(byValue.at(-1));
   }
 
-  let roi = null;
-  const roiCandidates = picks.filter(
-    (pick) => pick.profitTd != null && pick.breakeven != null && pick.breakeven > 0,
-  );
-  if (roiCandidates.length) {
-    const best = [...roiCandidates].sort(
-      (left, right) => (right.profitTd / right.breakeven) - (left.profitTd / left.breakeven),
-    )[0];
-    roi = {
-      movie: best.title,
-      imdbId: best.imdbId,
-      userId: best.userId,
-      username: best.username,
-      ratio: best.profitTd / best.breakeven,
-    };
-  }
+  const [bestRoi] = picks
+    .filter((pick) => pick.profitTd != null && pick.breakeven > 0)
+    .sort((left, right) => (right.profitTd / right.breakeven) - (left.profitTd / left.breakeven));
 
-  const scored = picks.filter((pick) => pick.profitTd != null);
-  let biggestWinner = null;
-  let biggestLoser = null;
-  if (scored.length) {
-    const byProfit = [...scored].sort((left, right) => right.profitTd - left.profitTd);
-    const winner = byProfit[0];
-    const loser = byProfit[byProfit.length - 1];
-    biggestWinner = {
-      movie: winner.title,
-      imdbId: winner.imdbId,
-      userId: winner.userId,
-      username: winner.username,
-      profit: winner.profitTd,
-    };
-    biggestLoser = {
-      movie: loser.title,
-      imdbId: loser.imdbId,
-      userId: loser.userId,
-      username: loser.username,
-      profit: loser.profitTd,
-    };
-  }
+  const metacritic = (pick) => pick.ratings?.metacritic?.score ?? null;
+  const [bestRated] = scored
+    .filter((pick) => metacritic(pick) !== null)
+    .sort((left, right) => metacritic(right) - metacritic(left));
+
+  const byScore = [...scored].sort((left, right) => right.scoreTd - left.scoreTd);
+  const winner = byScore[0];
+  const loser = byScore.at(-1);
 
   // The narrowest spread between a Slate's best and worst, over the holders with
   // at least two scored Picks: one Pick has no spread to measure.
   const spreads = leaderboardForDraft(view, season)
-    .filter((row) => row.picks.filter((pick) => pick.profitTd != null).length >= 2)
-    .map((row) => {
-      const profits = row.picks.filter((pick) => pick.profitTd != null).map((pick) => pick.profitTd);
-      return {
-        userId: row.userId,
-        username: row.username,
-        range: Math.max(...profits) - Math.min(...profits),
-      };
-    })
+    .map((row) => ({
+      userId: row.userId,
+      username: row.username,
+      scores: scored.filter((pick) => pick.userId === row.userId).map((pick) => pick.scoreTd),
+    }))
+    .filter(({ scores }) => scores.length >= 2)
+    .map(({ scores, ...holder }) => ({
+      ...holder, range: Math.max(...scores) - Math.min(...scores),
+    }))
     .sort((left, right) => left.range - right.range);
 
   return {
     steal,
     bust,
-    roi,
+    roi: bestRoi ? { ...named(bestRoi), ratio: bestRoi.profitTd / bestRoi.breakeven } : null,
+    criticsFavourite: bestRated ? {
+      ...named(bestRated),
+      rating: metacritic(bestRated),
+      points: bestRated.scoreParts?.metacritic ?? null,
+    } : null,
     mostConsistent: spreads[0] ?? null,
-    biggestWinner,
-    biggestLoser,
+    biggestWinner: winner ? { ...named(winner), score: winner.scoreTd } : null,
+    biggestLoser: loser ? { ...named(loser), score: loser.scoreTd } : null,
   };
 }
 
@@ -286,7 +267,7 @@ export function everyHolderHasScored(picks) {
   const holders = new Map();
   for (const pick of picks) {
     if (!holders.has(pick.userId)) holders.set(pick.userId, false);
-    if (pick.profitTd != null) holders.set(pick.userId, true);
+    if (pick.scoreTd != null) holders.set(pick.userId, true);
   }
   if (holders.size === 0) return false;
   return [...holders.values()].every(Boolean);

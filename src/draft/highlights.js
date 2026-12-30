@@ -58,13 +58,13 @@ export function buildHighlights(view, season, colorMap, mountEl) {
   if (highlights.steal) {
     html += tile('pos', 'Steal of the Draft',
       movieName(highlights.steal),
-      `${userChip(highlights.steal.userId, highlights.steal.username, colorMap)} &middot; Pick #${highlights.steal.draftPick} &rarr; Profit rank #${highlights.steal.profitRank}`,
+      `${userChip(highlights.steal.userId, highlights.steal.username, colorMap)} &middot; Pick #${highlights.steal.draftPick} &rarr; Profit rank #${highlights.steal.rank}`,
       'Lowest pick with the highest profit');
   }
   if (highlights.bust) {
     html += tile('neg', 'Bust of the Draft',
       movieName(highlights.bust),
-      `${userChip(highlights.bust.userId, highlights.bust.username, colorMap)} &middot; Pick #${highlights.bust.draftPick} &rarr; Profit rank #${highlights.bust.profitRank}`,
+      `${userChip(highlights.bust.userId, highlights.bust.username, colorMap)} &middot; Pick #${highlights.bust.draftPick} &rarr; Profit rank #${highlights.bust.rank}`,
       'Highest pick with the lowest profit');
   }
   if (highlights.roi) {
@@ -82,13 +82,13 @@ export function buildHighlights(view, season, colorMap, mountEl) {
   if (highlights.biggestWinner) {
     html += tile('pos', 'Biggest Winner',
       movieName(highlights.biggestWinner),
-      `${userChip(highlights.biggestWinner.userId, highlights.biggestWinner.username, colorMap)} &middot; ${fmtSigned(highlights.biggestWinner.profit)}`,
+      `${userChip(highlights.biggestWinner.userId, highlights.biggestWinner.username, colorMap)} &middot; ${fmtSigned(highlights.biggestWinner.score)}`,
       'Highest single-pick profit');
   }
   if (highlights.biggestLoser) {
     html += tile('neg', 'Biggest Loser',
       movieName(highlights.biggestLoser),
-      `${userChip(highlights.biggestLoser.userId, highlights.biggestLoser.username, colorMap)} &middot; ${fmtSigned(highlights.biggestLoser.profit)}`,
+      `${userChip(highlights.biggestLoser.userId, highlights.biggestLoser.username, colorMap)} &middot; ${fmtSigned(highlights.biggestLoser.score)}`,
       'Lowest single-pick profit');
   }
 

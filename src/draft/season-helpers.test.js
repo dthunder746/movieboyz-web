@@ -8,7 +8,7 @@ import {
   isSeasonalOrAlt,
   leaderboardForDraft,
   picksForDraft,
-  profitRanksForSeason,
+  scoreRanksForSeason,
   snapshotForSeason,
   unpickedReleasedForDraft,
   unpickedUnreleasedForDraft,
@@ -26,6 +26,7 @@ function row(overrides = {}) {
     username: null,
     pickType: null,
     draftPick: null,
+    scoreTd: overrides.profitTd ?? null,
     ...overrides,
   };
 }
@@ -109,7 +110,22 @@ describe('leaderboardForDraft', () => {
 
   it('totals the Season Picks and puts the highest first', () => {
     expect(leaderboardForDraft(view(rows, { users }), 'WINTER').map((r) => [r.userId, r.total]))
-      .toEqual([['a', 500], ['b', 100]]);
+      .toEqual([['a', 300], ['b', 100]]);
+  });
+
+  it('lists an alt and adds nothing for it', () => {
+    const ann = leaderboardForDraft(view(rows, { users }), 'WINTER').find((r) => r.userId === 'a');
+    expect(ann.picks.map((pick) => pick.imdbId)).toEqual(['tt1', 'tt2']);
+    expect(ann.total).toBe(300);
+  });
+
+  it('totals and orders by Score, not Profit', () => {
+    const scored = [
+      row({ imdbId: 'tt1', pickType: 'seasonal', userId: 'a', draftPick: 1, profitTd: 300, scoreTd: 100 }),
+      row({ imdbId: 'tt2', pickType: 'seasonal', userId: 'b', draftPick: 2, profitTd: 50, scoreTd: 400 }),
+    ];
+    expect(leaderboardForDraft(view(scored, { users }), 'WINTER').map((r) => [r.userId, r.total]))
+      .toEqual([['b', 400], ['a', 100]]);
   });
 
   it('leaves the year-long Picks out of the total', () => {
@@ -158,7 +174,7 @@ describe('leaderboardForDraft', () => {
 
 // A Pick's rank is what says whether it beat the films nobody took, so the pool
 // is the whole Board rather than the Picks.
-describe('profitRanksForSeason', () => {
+describe('scoreRanksForSeason', () => {
   const rows = [
     row({ imdbId: 'tt1', profitTd: 300, userId: 'a', pickType: 'seasonal', draftPick: 1 }),
     row({ imdbId: 'tt2', profitTd: 500 }),
@@ -169,17 +185,25 @@ describe('profitRanksForSeason', () => {
   ];
 
   it('ranks every Movie of the Season, held or not', () => {
-    expect(profitRanksForSeason(view(rows), 'WINTER')).toEqual({
+    expect(scoreRanksForSeason(view(rows), 'WINTER')).toEqual({
       tt2: 1, tt1: 2, tt3: 2, tt4: 4,
     });
   });
 
   it('ranks a Movie against its own Season only', () => {
-    expect(profitRanksForSeason(view(rows), 'SUMMER')).toEqual({ tt6: 1 });
+    expect(scoreRanksForSeason(view(rows), 'SUMMER')).toEqual({ tt6: 1 });
+  });
+
+  it('ranks on Score, not Profit', () => {
+    const scored = [
+      row({ imdbId: 'tt1', profitTd: 300, scoreTd: 100 }),
+      row({ imdbId: 'tt2', profitTd: 100, scoreTd: 300 }),
+    ];
+    expect(scoreRanksForSeason(view(scored), 'WINTER')).toEqual({ tt2: 1, tt1: 2 });
   });
 
   it('does not rank a Movie that has not opened', () => {
-    expect(profitRanksForSeason(view(rows), 'WINTER').tt5).toBeUndefined();
+    expect(scoreRanksForSeason(view(rows), 'WINTER').tt5).toBeUndefined();
   });
 });
 
@@ -197,6 +221,15 @@ describe('unpickedReleasedForDraft', () => {
 
   it('is the unheld Movies that have opened, richest first', () => {
     expect(unpickedReleasedForDraft(view(rows), 'WINTER', today).map((r) => r.imdbId))
+      .toEqual(['tt2', 'tt1']);
+  });
+
+  it('orders them by Score, not Profit', () => {
+    const scored = [
+      row({ imdbId: 'tt1', profitTd: 300, scoreTd: 100 }),
+      row({ imdbId: 'tt2', profitTd: null, scoreTd: 200 }),
+    ];
+    expect(unpickedReleasedForDraft(view(scored), 'WINTER', today).map((r) => r.imdbId))
       .toEqual(['tt2', 'tt1']);
   });
 
@@ -285,8 +318,8 @@ describe('highlightsForDraft', () => {
   const rows = [
     row({ imdbId: 'tt1', title: 'Steal', pickType: 'seasonal', userId: 'a', username: 'Ann', draftPick: 4, profitTd: 900, breakeven: 100 }),
     row({ imdbId: 'tt2', title: 'Bust', pickType: 'seasonal', userId: 'b', username: 'Bo', draftPick: 1, profitTd: -200, breakeven: 400 }),
-    row({ imdbId: 'tt3', title: 'Middling', pickType: 'alt', userId: 'a', username: 'Ann', draftPick: 2, profitTd: 500, breakeven: 500 }),
-    row({ imdbId: 'tt4', title: 'Also Middling', pickType: 'alt', userId: 'b', username: 'Bo', draftPick: 3, profitTd: 300, breakeven: 300 }),
+    row({ imdbId: 'tt3', title: 'Middling', pickType: 'seasonal', userId: 'a', username: 'Ann', draftPick: 2, profitTd: 500, breakeven: 500 }),
+    row({ imdbId: 'tt4', title: 'Also Middling', pickType: 'seasonal', userId: 'b', username: 'Bo', draftPick: 3, profitTd: 300, breakeven: 300 }),
   ];
   const board = view(rows, { users });
 
@@ -311,8 +344,8 @@ describe('highlightsForDraft', () => {
 
   // The measure is how far a Pick outran where it was taken, not how much it
   // made. Here the richest film was taken early and the steal is the one taken
-  // last, so a highlight ranked on Profit alone would name the wrong two.
-  it('measures the gap between the Pick and the rank, not the Profit', () => {
+  // last, so a highlight ranked on Score alone would name the wrong two.
+  it('measures the gap between the Pick and the rank, not the Score', () => {
     const gapped = view([
       row({ imdbId: 'tt1', title: 'Rich, Taken Early', pickType: 'seasonal', userId: 'a', draftPick: 2, profitTd: 1000 }),
       row({ imdbId: 'tt2', title: 'Steal', pickType: 'seasonal', userId: 'b', draftPick: 4, profitTd: 500 }),
@@ -331,8 +364,8 @@ describe('highlightsForDraft', () => {
 
   it('names the highest and the lowest single Pick', () => {
     const highlights = highlightsForDraft(board, 'WINTER');
-    expect(highlights.biggestWinner).toMatchObject({ movie: 'Steal', profit: 900 });
-    expect(highlights.biggestLoser).toMatchObject({ movie: 'Bust', profit: -200 });
+    expect(highlights.biggestWinner).toMatchObject({ movie: 'Steal', score: 900 });
+    expect(highlights.biggestLoser).toMatchObject({ movie: 'Bust', score: -200 });
   });
 
   // The narrowest spread between a Slate's best and worst.
@@ -359,13 +392,75 @@ describe('highlightsForDraft', () => {
     const noBreakeven = view(rows.map((r) => ({ ...r, breakeven: null })), { users });
     expect(highlightsForDraft(noBreakeven, 'WINTER').roi).toBeNull();
   });
+
+  it('ranks on Score, not Profit', () => {
+    const scored = view([
+      row({ imdbId: 'tt1', title: 'Alpha', pickType: 'seasonal', userId: 'a', draftPick: 1, profitTd: 300, scoreTd: 150 }),
+      row({ imdbId: 'tt2', title: 'Bravo', pickType: 'seasonal', userId: 'b', draftPick: 2, profitTd: 50, scoreTd: 330 }),
+      row({ imdbId: 'tt3', title: 'Charlie', pickType: 'seasonal', userId: 'a', draftPick: 3, profitTd: 100, scoreTd: 200 }),
+      row({ imdbId: 'tt4', title: 'Delta', pickType: 'seasonal', userId: 'b', draftPick: 4, profitTd: 120, scoreTd: 140 }),
+    ], { users });
+
+    expect(highlightsForDraft(scored, 'WINTER')).toMatchObject({
+      steal: { movie: 'Bravo', rank: 1 },
+      bust: { movie: 'Alpha', rank: 3 },
+      biggestWinner: { movie: 'Bravo', score: 330 },
+      biggestLoser: { movie: 'Delta', score: 140 },
+      mostConsistent: { userId: 'a', range: 50 },
+    });
+  });
+
+  it('gives an alt no highlight, however it scored', () => {
+    const alt = { pickType: 'alt', userId: 'b', username: 'Bo', breakeven: 1 };
+    const before = highlightsForDraft(board, 'WINTER');
+    const withAlts = view([
+      ...rows,
+      row({ ...alt, imdbId: 'tt5', title: 'Best Alt', draftPick: 9, profitTd: 5000 }),
+      row({ ...alt, imdbId: 'tt6', title: 'Worst Alt', draftPick: 5, profitTd: -5000 }),
+    ], { users });
+
+    const after = highlightsForDraft(withAlts, 'WINTER');
+    for (const name of ['steal', 'bust', 'roi', 'biggestWinner', 'biggestLoser']) {
+      expect(after[name].imdbId).toBe(before[name].imdbId);
+    }
+    expect(after.mostConsistent).toEqual(before.mostConsistent);
+  });
+
+  describe('Critics’ Favourite', () => {
+    const rated = (score) => ({ metacritic: { score } });
+    const critics = (picks) => highlightsForDraft(view(picks, { users }), 'WINTER').criticsFavourite;
+    const pick = (imdbId, draftPick, overrides) => row({
+      imdbId, draftPick, pickType: 'seasonal', userId: 'a', username: 'Ann', profitTd: 100, ...overrides,
+    });
+
+    it('is the Pick with the best Metacritic rating, with the points it earned', () => {
+      expect(critics([
+        pick('tt1', 1, { ratings: rated(70), scoreParts: { metacritic: 100 }, scoreTd: 900 }),
+        pick('tt2', 2, { ratings: rated(88), scoreParts: { metacritic: 280 }, scoreTd: 50 }),
+      ])).toMatchObject({ imdbId: 'tt2', userId: 'a', rating: 88, points: 280 });
+    });
+
+    it('passes over an alt, an unheld Movie and one not out yet', () => {
+      expect(critics([
+        pick('tt1', 1, { ratings: rated(50) }),
+        pick('tt2', 2, { ratings: rated(99), pickType: 'alt' }),
+        pick('tt3', 3, { ratings: rated(98), profitTd: null }),
+        row({ imdbId: 'tt4', ratings: rated(97), profitTd: 10 }),
+      ])).toMatchObject({ imdbId: 'tt1' });
+    });
+
+    it('is nobody where no Pick has been rated', () => {
+      expect(critics([pick('tt1', 1), pick('tt2', 2, { ratings: rated(null) })])).toBeNull();
+    });
+  });
 });
 
 // The same list the page gates on, so what is measured and what unlocks the
 // strip cannot drift apart.
 describe('highlightsGatePicks', () => {
-  it('is the Season Picks and not the year-long ones', () => {
+  it('is the Season Picks that score, so neither an alt nor a year-long one', () => {
     const rows = [
+      row({ imdbId: 'tt3', pickType: 'alt', userId: 'c', draftPick: 3 }),
       row({ imdbId: 'tt1', pickType: 'seasonal', userId: 'a', draftPick: 1 }),
       row({ imdbId: 'tt2', pickType: 'hit', userId: 'b', draftPick: 2 }),
     ];
@@ -379,7 +474,7 @@ describe('highlightsGatePicks', () => {
 describe('snapshotForSeason', () => {
   const rows = [
     row({ imdbId: 'tt1', userId: 'marcus', username: 'Marcus', pickType: 'seasonal', draftPick: 1, profitTd: 300, breakeven: 100 }),
-    row({ imdbId: 'tt2', userId: 'connie', username: 'Connie', pickType: 'alt', draftPick: 2, profitTd: -50, breakeven: 200 }),
+    row({ imdbId: 'tt2', userId: 'connie', username: 'Connie', pickType: 'seasonal', draftPick: 2, profitTd: -50, breakeven: 200 }),
   ];
   const users = [
     { userId: 'marcus', username: 'Marcus' },

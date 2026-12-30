@@ -22,6 +22,7 @@ const VIEW = {
     username: 'Ann',
     draftPick: 1,
     profitTd: 100,
+    scoreTd: 100,
     breakeven: 50,
     releaseDate: '2026-02-01',
   }],

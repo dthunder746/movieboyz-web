@@ -24,6 +24,7 @@ function pick(overrides = {}) {
     profitTd: 100,
     breakeven: 50,
     releaseDate: '2026-02-01',
+    scoreTd: 'profitTd' in overrides ? overrides.profitTd : 100,
     ...overrides,
   };
 }
