@@ -28,6 +28,10 @@ export function scoresBoxOfficeAlone(ruleset) {
   ));
 }
 
+export function scoresBoxOffice(ruleset) {
+  return scoresBoxOfficeAlone(ruleset) || ruleset.box_office.on;
+}
+
 // The scored parts to show, an awards body's only once it has nominated a Movie
 // on the Board. `rows` are Board rows, each with its `scoreParts`.
 export function partsShown(ruleset, rows) {

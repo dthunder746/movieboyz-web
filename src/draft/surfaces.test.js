@@ -169,7 +169,7 @@ describe('an alt', () => {
   const alt = sampleMovie('tt0', 'Alternate', { user: 'ann', type: 'alt', pick: 9, profit: 900 });
   const third = sampleMovie('tt10', 'Third', { user: 'ann', type: 'seasonal', pick: 7, profit: 10 });
 
-  it('is listed after a full Slate, and left out of the total', () => {
+  it('is listed after three seasonal Picks, and left out of the total', () => {
     const view = viewOf(sampleCampaign(BOX_OFFICE_ONLY, [...MOVIES, third, alt]), []);
     const html = drawn((mount) => buildLeaderboard(view, 'WINTER', COLORS, mount));
     expect(html).toContain('>Alternate</a>');

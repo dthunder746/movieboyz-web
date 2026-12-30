@@ -13,7 +13,7 @@ import { measurementsById } from '../shared/movie-slices.js';
 import { oscarRecord } from '../shared/oscar-marker.js';
 import { scoreBreakdown } from '../shared/score-breakdown.js';
 import { dailyScore, movieScoreToDate, movieSeries, weeklyScore } from '../shared/score-fields.js';
-import { partsShown, partsToDate, scoresBoxOfficeAlone } from '../shared/score-parts.js';
+import { partsShown, partsToDate, scoresBoxOffice, scoresBoxOfficeAlone } from '../shared/score-parts.js';
 
 // A User's id resolved to the name to show for them. The roster is the only
 // place the artifact publishes the pairing, and it is routinely a superset of
@@ -114,7 +114,7 @@ export function buildBoard(campaign, slices) {
     latestProfitDate: campaign.latest_profit_date,
     measurementDate: measurementDate(campaign, slices),
     boxOfficeAlone,
-    boxOfficeScored: boxOfficeAlone || campaign.ruleset.box_office.on,
+    boxOfficeScored: scoresBoxOffice(campaign.ruleset),
     breakevenMultiplier: campaign.ruleset?.breakeven_multiplier ?? null,
     parts: partsShown(campaign.ruleset, rows),
     rows,

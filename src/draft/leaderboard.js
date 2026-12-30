@@ -7,11 +7,10 @@
 // the front (#52).
 
 import { movieTitleLink } from '../shared/cards.js';
-import {
-  colorClass, escapeHtml, fmt, fmtPoints, signed,
-} from '../shared/format.js';
+import { colorClass, escapeHtml, signed } from '../shared/format.js';
 import { scoreTrigger } from '../shared/score-breakdown.js';
 
+import { scoreFormat } from './score-text.js';
 import {
   isAlt, isSeasonalOrAlt, leaderboardForDraft, picksForDraft,
 } from './season-helpers.js';
@@ -19,12 +18,12 @@ import { getAffectedImdbIds } from './whatif-store.js';
 
 // The fewest rows a card draws, so an empty slot is a gap rather than a shorter
 // card.
-const SLATE_SLOTS = 3;
+const MIN_PICK_ROWS = 3;
 
 // A Pick's own figure, signed where the card's total is not.
 function pickFigure(pick, view) {
   if (pick.scoreTd == null) return '<span class="text-neu">—</span>';
-  const format = view.boxOfficeAlone ? fmt : fmtPoints;
+  const format = scoreFormat(view);
   const text = signed(pick.scoreTd, format(pick.scoreTd));
   const html = isAlt(pick)
     ? `<span class="text-neu" title="An alt scores nothing">${text}</span>`
@@ -70,11 +69,11 @@ export function buildLeaderboard(view, season, colorMap, mountEl) {
   const rows = leaderboardForDraft(view, season);
   const affected = getAffectedImdbIds();
 
-  const format = view.boxOfficeAlone ? fmt : fmtPoints;
+  const format = scoreFormat(view);
 
   const cards = rows.map((row, index) => {
     const totalHtml = `<span class="${colorClass(row.total)}">${format(row.total)}</span>`;
-    const slots = Array.from({ length: Math.max(SLATE_SLOTS, row.picks.length) }, (_, slot) => row.picks[slot]);
+    const slots = Array.from({ length: Math.max(MIN_PICK_ROWS, row.picks.length) }, (_, slot) => row.picks[slot]);
     const hasSwap = row.picks.some((pick) => pick && affected[pick.imdbId]);
     const changedAttr = hasSwap ? ' data-changed="1"' : '';
     const color = colorMap[row.userId] || '#ccc';

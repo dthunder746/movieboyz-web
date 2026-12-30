@@ -19,7 +19,7 @@
 import { loadManifest } from '../shared/artifacts.js';
 import { CampaignUnavailable } from '../shared/campaign-unavailable.js';
 import { mountDetails } from '../shared/details.js';
-import { colorClass, fmt, fmtPct, fmtPoints, fmtTimestamp } from '../shared/format.js';
+import { colorClass, fmt, fmtPct, fmtTimestamp } from '../shared/format.js';
 import { paintCachedFavicon, paintLeaderFavicon } from '../shared/favicon.js';
 import { currentRoot } from '../shared/location.js';
 import { mountNav, mountNavPlaceholder } from '../shared/nav.js';
@@ -34,6 +34,7 @@ import { buildHighlights } from './highlights.js';
 import { DRAFT_LAYOUT } from './layout.js';
 import { buildLeaderboard } from './leaderboard.js';
 import { buildPicksTable, buildYearPicksTable } from './picks-table.js';
+import { scoreFormat } from './score-text.js';
 import { picksForDraft, snapshotForSeason } from './season-helpers.js';
 import { whatifStandings } from './standings.js';
 import { buildStandingsStrip } from './standings-strip.js';
@@ -295,7 +296,7 @@ function init({ campaign, slices }) {
   }
 
   function runNumberTweens(before, after) {
-    const fmtTotal = board.boxOfficeAlone ? fmt : fmtPoints;
+    const fmtTotal = scoreFormat(board);
     for (const card of document.querySelectorAll('#draft-leaderboard .draft-lb-card')) {
       const userId = card.dataset.user;
       const totalEl = card.querySelector('.draft-lb-total');

@@ -19,6 +19,7 @@ import { pickOrSeasonIcon, userBadge } from '../shared/icons.js';
 import { scoreTrigger } from '../shared/score-breakdown.js';
 
 import { SEASON_LABEL } from './board.js';
+import { rankTip } from './score-text.js';
 import {
   scoreRanksForSeason,
   unpickedReleasedForDraft,
@@ -40,7 +41,7 @@ function figureLayout(view) {
       heading: 'Profit (ROI)',
       className: 'cell-profit text-end',
       cell: profitAndRoi,
-      rankTip: "Profit rank within the movie's release season",
+      rankTip: rankTip(view),
       empty: 'No unpicked releases with profit data.',
     };
   }
@@ -51,7 +52,7 @@ function figureLayout(view) {
       `<span class="${colorClass(movie.scoreTd)}">${fmtPoints(movie.scoreTd)}</span>`,
       movie,
     ),
-    rankTip: "Score rank within the movie's release season",
+    rankTip: rankTip(view),
     empty: 'No unpicked releases with a score.',
   };
 }

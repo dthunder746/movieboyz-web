@@ -16,7 +16,9 @@ import { measurementsById } from '../shared/movie-slices.js';
 import { oscarRecord } from '../shared/oscar-marker.js';
 import { scoreBreakdown } from '../shared/score-breakdown.js';
 import { movieScoreToDate } from '../shared/score-fields.js';
-import { partsShown, partsToDate, scoresBoxOfficeAlone } from '../shared/score-parts.js';
+import {
+  partsShown, partsToDate, scoresBoxOffice, scoresBoxOfficeAlone,
+} from '../shared/score-parts.js';
 
 // Where each Season starts, as the Campaign publishes them. The boundaries are
 // the Campaign's to set and it freezes them at finalize (#38), so a page that
@@ -92,7 +94,7 @@ export function buildDraftBoard(campaign, slices) {
       username: member.username,
     })),
     boxOfficeAlone,
-    boxOfficeScored: boxOfficeAlone || campaign.ruleset.box_office.on,
+    boxOfficeScored: scoresBoxOffice(campaign?.ruleset),
     parts: partsShown(campaign?.ruleset, rows),
     rows,
   };

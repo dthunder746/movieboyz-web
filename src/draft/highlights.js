@@ -7,9 +7,10 @@
 
 import { movieTitleLink } from '../shared/cards.js';
 import {
-  escapeHtml, fmt, fmtPct, fmtPoints, fmtPointsAdded, signed,
+  escapeHtml, fmtPct, fmtPointsAdded, signed,
 } from '../shared/format.js';
 
+import { rankLabel, scoreFormat, scoreWord } from './score-text.js';
 import { everyHolderHasScored, highlightsForDraft, highlightsGatePicks } from './season-helpers.js';
 
 // The film a tile names, as the way into its page. Every tile but Mr.
@@ -49,22 +50,21 @@ export function buildHighlights(view, season, colorMap, mountEl) {
   }
 
   const highlights = highlightsForDraft(view, season);
-  const format = view.boxOfficeAlone ? fmt : fmtPoints;
-  const word = view.boxOfficeAlone ? 'profit' : 'score';
-  const rankLabel = view.boxOfficeAlone ? 'Profit rank' : 'Score rank';
+  const format = scoreFormat(view);
+  const word = scoreWord(view);
   const metacriticScored = view.parts.some((part) => part.key === 'metacritic');
   let html = '';
 
   if (highlights.steal) {
     html += tile('pos', 'Steal of the Draft',
       movieName(highlights.steal),
-      `${userChip(highlights.steal.userId, highlights.steal.username, colorMap)} &middot; Pick #${highlights.steal.draftPick} &rarr; ${rankLabel} #${highlights.steal.rank}`,
+      `${userChip(highlights.steal.userId, highlights.steal.username, colorMap)} &middot; Pick #${highlights.steal.draftPick} &rarr; ${rankLabel(view)} #${highlights.steal.rank}`,
       `Lowest pick with the highest ${word}`);
   }
   if (highlights.bust) {
     html += tile('neg', 'Bust of the Draft',
       movieName(highlights.bust),
-      `${userChip(highlights.bust.userId, highlights.bust.username, colorMap)} &middot; Pick #${highlights.bust.draftPick} &rarr; ${rankLabel} #${highlights.bust.rank}`,
+      `${userChip(highlights.bust.userId, highlights.bust.username, colorMap)} &middot; Pick #${highlights.bust.draftPick} &rarr; ${rankLabel(view)} #${highlights.bust.rank}`,
       `Highest pick with the lowest ${word}`);
   }
   if (metacriticScored && highlights.criticsFavourite) {

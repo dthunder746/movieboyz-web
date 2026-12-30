@@ -10,6 +10,7 @@ import { pickIcon, userBadge } from '../shared/icons.js';
 import { scoreTrigger } from '../shared/score-breakdown.js';
 
 import { SEASON_LABEL } from './board.js';
+import { rankTip } from './score-text.js';
 import { picksForDraft } from './season-helpers.js';
 import {
   isYearTab,
@@ -21,10 +22,6 @@ import {
 } from './year-picks.js';
 
 const DASH = '<span class="text-neu">—</span>';
-
-function rankTip(view) {
-  return `${view.boxOfficeAlone ? 'Profit' : 'Score'} rank within the movie's release season`;
-}
 
 function figure(value, format) {
   if (value == null) return DASH;
