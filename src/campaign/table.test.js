@@ -78,7 +78,8 @@ describe('a Campaign scoring more than the box office', () => {
   it('has Score in the compact table in place of Profit, B/E and ROI', () => {
     const { columns } = readCompact(board, COLORS);
     expect(titles(columns.filter((column) => column.visible !== false)))
-      .toEqual(['Movie', 'Released', 'Score', 'Gross Week #24', 'Gross Week #23']);
+      .toEqual(['Movie', 'Released', 'Score', 'Score Week #32', 'Score Week #30', 'Score Week #27',
+        'Score Week #24', 'Score Week #23']);
 
     const [bomb, hit] = cellsOf(columns, 'Score');
     expect(bomb).toContain('<span class="text-neg">-236.2m</span></button>');
@@ -87,7 +88,7 @@ describe('a Campaign scoring more than the box office', () => {
   });
 
   it('groups the detailed table as Score, Financials, Ratings, then the weeks', () => {
-    expect(titles(groupsOf(board))).toEqual(['Score', 'Financials', 'Ratings', 'Weekly Gross']);
+    expect(titles(groupsOf(board))).toEqual(['Score', 'Financials', 'Ratings', 'Weekly Score']);
   });
 
   it('collapses each group to its leading column', () => {
@@ -100,7 +101,7 @@ describe('a Campaign scoring more than the box office', () => {
   it('expands each group to all it holds', () => {
     const [score, financials, ratings] = groupsOf(board);
     expect(titles(score.columns))
-      .toEqual(['Score', 'Profit', 'Metacritic', 'Oscars', 'Diminishing returns']);
+      .toEqual(['Score', 'Profit', 'Metacritic', 'Oscars', 'Reduction']);
     expect(titles(financials.columns)).toEqual(['Gross TD', 'B/E', 'ROI']);
     expect(titles(ratings.columns)).toHaveLength(6);
   });
@@ -109,7 +110,7 @@ describe('a Campaign scoring more than the box office', () => {
     const [{ columns }] = groupsOf(board);
     expect(cellsOf(columns, 'Metacritic')[1]).toBe('<span class="text-pos">100.0m</span>');
     expect(cellsOf(columns, 'Oscars')[0]).toContain('—');
-    expect(cellsOf(columns, 'Diminishing returns')[1]).toBe('<span class="text-neg">-330.0m</span>');
+    expect(cellsOf(columns, 'Reduction')[1]).toBe('<span class="text-neg">-330.0m</span>');
     expect(cellsOf(columns, 'Score')[1]).toBe('<span class="text-pos">100.0m</span>');
   });
 
@@ -133,6 +134,46 @@ describe('a Campaign scoring more than the box office', () => {
     const [score, financials] = groupsOf(noBoxOffice);
     expect(titles(score.columns)).not.toContain('Profit');
     expect(titles(financials.columns)).toEqual(['Gross TD']);
+  });
+
+  it('heads a rated part with its symbol, and names every part on hover', () => {
+    const [{ columns }] = groupsOf(board);
+    const column = (title) => columns.find((candidate) => candidate.title === title);
+    expect(column('Metacritic').header).toContain('metacritic.svg');
+    expect(column('Metacritic').headerTooltip).toBe('Metacritic points');
+    expect(column('Reduction').headerTooltip).toBe('Diminishing returns');
+  });
+
+  it('makes each grouped column wide enough for its widest figure', () => {
+    // The stub measures 7px a character, and a cell adds 28px around its text.
+    const text = (cell) => cell.replace(/<[^>]*>/g, '');
+    const longRoi = buildBoard({
+      ...everyPart,
+      movies: everyPart.movies.map((movie) => (
+        movie.imdb_id === HIT ? { ...movie, breakeven: 50_000 } : movie
+      )),
+    }, [slice]);
+    for (const group of groupsOf(longRoi).slice(0, 3)) {
+      for (const column of group.columns) {
+        const widest = Math.max(...column.cells.map((cell) => text(cell).length));
+        expect(column.minWidth).toBeGreaterThanOrEqual(widest * 7 + 28);
+      }
+    }
+  });
+
+  it('counts its weeks and days in Score, which add up to the Score', () => {
+    const weeks = groupsOf(board)[3].columns.map((week) => week.columns[0].columns);
+    const [total] = weeks.at(-1);
+    expect(total.cells).toEqual([
+      '<span class="text-neg">-327.5m</span>', '<span class="text-pos">71.0m</span>',
+    ]);
+    const opening = weeks.at(-1).find((column) => column.field === 'daily_2026-06-05');
+    expect(opening.cells[0]).toBe('<span class="text-neg">-327.5m</span>');
+    for (const row of board.rows) {
+      const sum = (series) => Object.values(series).reduce((a, b) => a + b, 0);
+      expect(sum(row.weeklyScore)).toBe(row.scoreTd);
+      expect(sum(row.dailyScore)).toBe(row.scoreTd);
+    }
   });
 
   it('gives the Campaign’s own breakeven multiplier', () => {

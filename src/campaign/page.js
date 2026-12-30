@@ -79,7 +79,7 @@ function init({ campaign, slices }) {
   const clearSelectionButton = document.getElementById('clear-movie-selection');
   const sortMenu = document.getElementById('sort-menu');
   const sorts = sortsFor(board);
-  if (sortMenu) sortMenu.innerHTML = sortMenuMarkup(sorts);
+  if (sortMenu) sortMenu.innerHTML = sortMenuMarkup(sorts, board.boxOfficeAlone ? 'gross' : 'score');
 
   const selection = createSelection((activeMovieIds) => {
     const activeUsers = filters.snapshot().users || [];
@@ -233,8 +233,9 @@ function init({ campaign, slices }) {
     }
   }
 
-  // The footnote explains the daily columns, which only the detailed view has.
-  const boardHasNegativeDaily = hasNegativeDaily(board.rows);
+  // The footnote explains the daily gross columns, which only the detailed view
+  // has. A negative day of Score is a real loss.
+  const boardHasNegativeDaily = board.boxOfficeAlone && hasNegativeDaily(board.rows);
   function updateDailyFootnote(mode) {
     const footnote = document.getElementById('daily-neg-footnote');
     if (footnote) {

@@ -12,7 +12,7 @@
 
 import { oscarRecord } from '../shared/oscar-marker.js';
 import { scoreBreakdown } from '../shared/score-breakdown.js';
-import { movieScoreToDate, movieSeries } from '../shared/score-fields.js';
+import { dailyScore, movieScoreToDate, movieSeries, weeklyScore } from '../shared/score-fields.js';
 import { partsScored, partsToDate } from '../shared/score-parts.js';
 
 // A User's id resolved to the name to show for them. The roster is the only
@@ -107,6 +107,7 @@ export function buildBoard(campaign, slices) {
   const rows = (campaign.movies || []).map((movie) => {
     const measured = measurements.get(movie.imdb_id) ?? NO_MEASUREMENTS;
     const userId = movie.user_id ?? null;
+    const scoreByDay = boxOfficeAlone ? {} : dailyScore(movie, campaign.latest_date);
 
     return {
       imdbId: movie.imdb_id,
@@ -118,6 +119,8 @@ export function buildBoard(campaign, slices) {
       profit: movieSeries(movie),
       profitTd: movie.profit_td ?? null,
       scoreTd: movieScoreToDate(movie),
+      dailyScore: scoreByDay,
+      weeklyScore: weeklyScore(scoreByDay),
       scoreParts: partsToDate(campaign, movie),
       breakdown: boxOfficeAlone ? null : scoreBreakdown(campaign, movie, measured),
       oscars: oscarRecord(campaign, movie, measured),

@@ -3,7 +3,8 @@
 
 // The parts beside Profit, in the order they are shown. `source` is the Rating
 // a part is scored from (`ratings.js`), and `perUnit` is how much of the stored
-// rating makes one unit of the Ruleset's baseline.
+// rating makes one unit of the Ruleset's baseline. `heading` is a
+// shorter name for a column.
 export const SCORE_PARTS = [
   { key: 'rotten_tomatoes', label: 'Rotten Tomatoes', source: 'rt_critic', perUnit: 1 },
   { key: 'metacritic', label: 'Metacritic', source: 'metacritic', perUnit: 1 },
@@ -12,7 +13,7 @@ export const SCORE_PARTS = [
   { key: 'golden_globes', label: 'Golden Globes', award: true },
   { key: 'sag', label: 'SAG', award: true },
   { key: 'bafta', label: 'BAFTA', award: true },
-  { key: 'diminishing_returns', label: 'Diminishing returns' },
+  { key: 'diminishing_returns', label: 'Diminishing returns', heading: 'Reduction' },
 ];
 
 export function partsScored(ruleset) {

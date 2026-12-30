@@ -193,7 +193,7 @@ function columnSource({ columnRows }, rows) {
 }
 
 export function buildCompactMovieTable(rows, options) {
-  const weekColumns = newestWeeksFirst(columnSource(options, rows)).map(compactWeekColumn);
+  const weekColumns = newestWeeksFirst(columnSource(options, rows)).map((key) => compactWeekColumn(key));
 
   return buildTable(rows, [...baseColumns(), ...weekColumns], options);
 }

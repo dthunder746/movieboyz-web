@@ -13,13 +13,17 @@ import { escapeHtml, fmtPoints } from '../shared/format.js';
 import { MOVIE_LINK_CLASS, guardMovieLinks, movieUrl } from '../shared/location.js';
 import {
   BASE_TABLE_OPTIONS,
+  GROSS_WEEKS,
+  SCORE_WEEKS,
   buildSortMap,
   compactWeekColumn,
   defaultSort,
+  fitGroup,
   makeExpandableGroup,
   moneyCell,
   pointsCell,
   ratingColumns,
+  ratingIcon,
   ratingsGroup,
   releaseDateCell,
   roiCell,
@@ -30,6 +34,7 @@ import {
 
 import { pickOrSeasonIcon, userBadge } from '../shared/icons.js';
 import { oscarNameClass, oscarTrophy } from '../shared/oscar-marker.js';
+import { RATING_SOURCES } from '../shared/ratings.js';
 import { breakdownMarkup } from '../shared/score-breakdown.js';
 import {
   collectDailyDates,
@@ -37,6 +42,7 @@ import {
   compactRows,
   detailedRows,
   groupDatesByWeek,
+  seriesFields,
 } from './table-rows.js';
 
 // Both views are the same table with different columns, and the Movies page's
@@ -140,6 +146,8 @@ function financialColumns(board) {
   ];
 }
 
+const weekCounts = (board) => (board.boxOfficeAlone ? GROSS_WEEKS : SCORE_WEEKS);
+
 const hide = (column) => ({ ...column, visible: false });
 
 // A group that opens on its first column, with `behind` under its expander.
@@ -158,7 +166,17 @@ function scoreGroup(board, tableRef) {
     title, field, hozAlign: 'right', minWidth: 95, formatter: pointsCell, sorter: 'number',
   });
 
-  const behind = board.parts.map((part) => points(part.label, `part_${part.key}`));
+  const partColumn = (part) => {
+    const column = {
+      ...points(part.heading ?? part.label, `part_${part.key}`),
+      headerTooltip: part.label,
+    };
+    if (!part.source) return column;
+    const source = RATING_SOURCES.find((candidate) => candidate.key === part.source);
+    return { ...column, headerTooltip: `${part.label} points`, titleFormatter: () => ratingIcon(source) };
+  };
+
+  const behind = board.parts.map(partColumn);
   if (board.boxOfficeScored) {
     behind.unshift({ ...points('Profit', 'profitTd'), formatter: signedMoneyCell });
   }
@@ -182,7 +200,7 @@ function scoredRatings(board) {
   return board.parts.filter((part) => part.source).map((part) => part.source);
 }
 
-function detailedGroups(board, tableRef) {
+function detailedGroups(board, rows, tableRef) {
   if (board.boxOfficeAlone) {
     return [ratingsGroup(tableRef), { title: 'Financials', columns: financialColumns(board) }];
   }
@@ -191,13 +209,15 @@ function detailedGroups(board, tableRef) {
     scoreGroup(board, tableRef),
     financialsGroup(board, tableRef),
     ratingsGroup(tableRef, rated.length ? rated : undefined),
-  ];
+  ].map((group) => fitGroup(group, rows));
 }
 
 export function buildDetailedTable(board, colorMap) {
   const rows = detailedRows(board);
-  const weekKeys = collectWeekKeys(board.rows || []);
-  const dates = collectDailyDates(board.rows || []);
+  const { weekly, daily } = seriesFields(board);
+  const weekKeys = collectWeekKeys(board.rows || [], weekly);
+  const dates = collectDailyDates(board.rows || [], daily);
+  const counts = weekCounts(board);
   const datesByWeek = groupDatesByWeek(dates);
 
   const tableRef = { current: null };
@@ -205,7 +225,7 @@ export function buildDetailedTable(board, colorMap) {
   const columns = [
     titleColumn(colorMap, { minWidth: 230 }),
     releasedColumn({ minWidth: 110 }),
-    ...detailedGroups(board, tableRef),
+    ...detailedGroups(board, rows, tableRef),
   ];
 
   // Newest week leftmost, so the columns a reader wants are the ones they land
@@ -214,9 +234,9 @@ export function buildDetailedTable(board, colorMap) {
   if (hasWeekColumns) {
     const newestFirst = weekKeys.slice().reverse();
     columns.push({
-      title: 'Weekly Gross',
+      title: `Weekly ${counts.label}`,
       columns: newestFirst.map(
-        (key, index) => weekGroup(key, index === 0, datesByWeek, tableRef),
+        (key, index) => weekGroup(key, index === 0, datesByWeek, tableRef, counts),
       ),
     });
   }
@@ -284,6 +304,7 @@ function scoreCell(cell) {
   if (!breakdown) return figure;
   return detailTrigger(figure, breakdownMarkup(title, breakdown), {
     label: `Score ${fmtPoints(scoreTd)}, show the breakdown`,
+    className: 'score-trigger',
   });
 }
 
@@ -305,10 +326,10 @@ function compactScoreColumns(board) {
 
 export function buildCompactTable(board, colorMap) {
   const rows = compactRows(board);
-  const weekKeys = collectWeekKeys(board.rows || []);
+  const weekKeys = collectWeekKeys(board.rows || [], seriesFields(board).weekly);
   const newestFirst = weekKeys.slice().reverse();
 
-  const weekColumns = newestFirst.map(compactWeekColumn);
+  const weekColumns = newestFirst.map((key) => compactWeekColumn(key, weekCounts(board)));
 
   const columns = [
     titleColumn(colorMap, { width: 224, minWidth: 184 }),

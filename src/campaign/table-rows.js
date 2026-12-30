@@ -59,15 +59,24 @@ function ratingFields(row) {
   );
 }
 
-function withWeeks(flat, row, weekKeys) {
-  for (const key of weekKeys) flat[`week_${key}`] = valueOrNull(row.weeklyGross, key);
+// The Board row fields the tables' week and day columns read: gross where the
+// box office is all a Campaign scores, and Score otherwise.
+export function seriesFields(board) {
+  return board.boxOfficeAlone
+    ? { weekly: 'weeklyGross', daily: 'dailyChange' }
+    : { weekly: 'weeklyScore', daily: 'dailyScore' };
+}
+
+function withWeeks(flat, series, weekKeys) {
+  for (const key of weekKeys) flat[`week_${key}`] = valueOrNull(series, key);
   return flat;
 }
 
 export function detailedRows(board) {
   const rows = board.rows || [];
-  const weekKeys = collectWeekKeys(rows);
-  const dates = collectDailyDates(rows);
+  const { weekly, daily } = seriesFields(board);
+  const weekKeys = collectWeekKeys(rows, weekly);
+  const dates = collectDailyDates(rows, daily);
 
   return rows.map((row) => {
     const flat = {
@@ -80,17 +89,18 @@ export function detailedRows(board) {
 
     for (const part of board.parts) flat[`part_${part.key}`] = row.scoreParts[part.key];
     for (const date of dates) {
-      flat[`daily_${date}`] = valueOrNull(row.dailyChange, date);
+      flat[`daily_${date}`] = valueOrNull(row[daily], date);
     }
 
-    return withWeeks(flat, row, weekKeys);
+    return withWeeks(flat, row[weekly], weekKeys);
   });
 }
 
 export function compactRows(board) {
   const rows = board.rows || [];
-  const weekKeys = collectWeekKeys(rows);
-  return rows.map((row) => withWeeks(commonFields(row), row, weekKeys));
+  const { weekly } = seriesFields(board);
+  const weekKeys = collectWeekKeys(rows, weekly);
+  return rows.map((row) => withWeeks(commonFields(row), row[weekly], weekKeys));
 }
 
 export function cardRows(board) {

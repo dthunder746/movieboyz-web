@@ -46,14 +46,15 @@ const item = (id, text) => (
   `<li><button class="dropdown-item" type="button" data-sort="${id}">${text}</button></li>`
 );
 
-export function sortMenuMarkup(sorts) {
+// `weekly` is what the default order's weeks count.
+export function sortMenuMarkup(sorts, weekly = 'gross') {
   const entries = sorts.flatMap(({ key, label, asc = 'lowest', desc = 'highest', ascFirst }) => {
     const up = item(`${key}_asc`, `${label} &uarr; (${asc})`);
     const down = item(`${key}_desc`, `${label} &darr; (${desc})`);
     return ascFirst ? [up, down] : [down, up];
   });
   return [
-    item('default', 'Default (wkly gross)'),
+    item('default', `Default (wkly ${weekly})`),
     '<li><hr class="dropdown-divider"></li>',
     ...entries,
   ].join('');

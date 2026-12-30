@@ -29,14 +29,15 @@ export function scoreBreakdown(campaign, movie, measured) {
 
   const lines = [];
   const add = (key, label, value, text, total = false) => {
-    lines.push({ key, label, value, text, total });
+    const plain = key === 'gross' || key === 'breakeven';
+    lines.push({ key, label, value, text, total, color: plain ? '' : colorClass(value) });
   };
 
   const profit = movie.profit_td ?? null;
   if (profit !== null) {
     const gross = measured?.gross_td ?? null;
     if (gross !== null) add('gross', 'Gross', gross, fmt(gross));
-    if (movie.breakeven) add('breakeven', 'Breakeven', -movie.breakeven, fmt(-movie.breakeven));
+    if (movie.breakeven) add('breakeven', 'Breakeven', -movie.breakeven, fmt(movie.breakeven));
     add('profit', 'Profit', profit, signed(profit, fmt(profit)), true);
   }
 
@@ -56,7 +57,7 @@ export function breakdownMarkup(title, lines) {
   const rows = lines.map((line) => (
     `<div class="detail-row${line.total ? ' detail-total' : ''}">`
     + `<span>${escapeHtml(line.label)}</span>`
-    + `<span class="${line.total ? colorClass(line.value) : ''}">${line.text}</span></div>`
+    + `<span class="${line.color}">${line.text}</span></div>`
   ));
   return `<div class="detail-title">${escapeHtml(title)}</div>${rows.join('')}`;
 }

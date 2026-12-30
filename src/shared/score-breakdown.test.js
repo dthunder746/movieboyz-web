@@ -26,7 +26,7 @@ describe('scoreBreakdown', () => {
   it('runs from gross to Score, with a line for what Diminishing returns took', () => {
     expect(lines(HIT, REDUCED)).toEqual([
       ['Gross', '$80.0m'],
-      ['Breakeven', '-$10.0m'],
+      ['Breakeven', '$10.0m'],
       ['Profit', '+$70.0m'],
       ['Metacritic 70 (+10)', '+100.0m'],
       ['Oscars, 1 nomination, 1 win', '+260.0m'],
@@ -38,7 +38,7 @@ describe('scoreBreakdown', () => {
   it('shows a negative Score, and no line for a part the Movie has nothing in', () => {
     expect(lines(BOMB, LOSS)).toEqual([
       ['Gross', '$113.8m'],
-      ['Breakeven', '-$200.0m'],
+      ['Breakeven', '$200.0m'],
       ['Profit', '-$86.2m'],
       ['Metacritic 45 (-15)', '-150.0m'],
       ['Score', '-236.2m'],
@@ -62,7 +62,7 @@ describe('scoreBreakdown', () => {
     const movie = { ...HIT, score_td: 75_000_000 };
     expect(lines(movie, REDUCED, early)).toEqual([
       ['Gross', '$80.0m'],
-      ['Breakeven', '-$10.0m'],
+      ['Breakeven', '$10.0m'],
       ['Profit', '+$70.0m'],
       ['Metacritic 70 (+10)', '+100.0m'],
       ['Oscars, 1 nomination', '+10.0m'],
@@ -79,7 +79,7 @@ describe('scoreBreakdown', () => {
       score_td: -200_000_000,
     };
     expect(lines(movie, { ...LOSS, gross_td: 0 })).toEqual([
-      ['Gross', '$0'], ['Breakeven', '-$200.0m'], ['Profit', '-$200.0m'], ['Score', '-200.0m'],
+      ['Gross', '$0'], ['Breakeven', '$200.0m'], ['Profit', '-$200.0m'], ['Score', '-200.0m'],
     ]);
   });
 
@@ -123,6 +123,16 @@ describe('scoreBreakdown', () => {
 });
 
 describe('breakdownMarkup', () => {
+  it('colours each gain and loss, and leaves gross and Breakeven plain', () => {
+    const markup = breakdownMarkup('A Bomb', scoreBreakdown(everyPart, BOMB, LOSS));
+    expect(markup).toContain('<span class="">$113.8m</span>');
+    expect(markup).toContain('<span class="">$200.0m</span>');
+    expect(markup).toContain('<span class="text-neg">-$86.2m</span>');
+    expect(markup).toContain('<span class="text-neg">-150.0m</span>');
+    expect(breakdownMarkup('A Hit', scoreBreakdown(everyPart, HIT, REDUCED)))
+      .toContain('<span class="text-pos">+100.0m</span>');
+  });
+
   it('escapes the title it is headed by', () => {
     const markup = breakdownMarkup('Tom & <Jerry>', scoreBreakdown(everyPart, HIT, REDUCED));
     expect(markup).toContain('Tom &amp; &lt;Jerry&gt;');

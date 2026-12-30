@@ -1294,6 +1294,17 @@ details:not([open]) > .site-directory-summary::after {
   padding: 0;
   color: inherit;
 }
+/* The dots say there is more to see. The trigger covers its whole cell, so a tap
+   anywhere in it opens the breakdown and does not select the row. */
+.detail-trigger.score-trigger {
+  text-decoration: underline dotted var(--bs-secondary-color);
+  text-underline-offset: 3px;
+}
+.score-trigger::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
 .detail-popover {
   --bs-popover-max-width: min(320px, calc(100vw - 16px));
   --bs-popover-body-padding-x: 0.75rem;
