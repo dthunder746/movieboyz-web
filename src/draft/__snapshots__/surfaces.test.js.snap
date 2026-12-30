@@ -1,0 +1,751 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`a Campaign scoring the box office alone > keeps its Hits & Bombs table 1`] = `
+"<div class="info-tab-card draft-picks-card">
+    <div class="draft-unpicked-header">Hits & Bombs — Winter Draft</div>
+    <div class="draft-picks-wrap">
+      <table class="draft-picks-table">
+        <thead>
+<tr>
+          <th class="text-end" title="Winter draft pick number">#</th>
+          <th>Movie</th>
+          <th>Season</th>
+          <th class="text-end">B/E</th>
+          <th class="text-end">Profit</th>
+          <th class="text-end">ROI</th>
+          <th class="text-end" title="Profit rank within the movie's release season">Rank</th>
+          <th class="cell-clear" aria-hidden="true">
+</th>
+        </tr>
+</thead>
+        <tbody>
+<tr class="draft-row-swappable" data-imdb="tt8"
+      data-user="ann"
+      data-pick-type="hit" data-kind="slot">
+      <td class="text-end">5</td>
+      <td class="cell-title" title="Hotel">
+<span class="owner-badge" style="background:#123456">A</span>
+<span class="scorecard-pick-icon">
+<svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+</svg>
+</span>
+<span class="draft-pick-title">
+<a class="movie-title-link" href="/movies/?id=tt8">Hotel</a>
+</span>
+</td>
+      <td class="cell-season">
+<span class="text-neu">Summer</span>
+</td>
+      <td class="text-end">$100.0m</td>
+      <td class="text-end cell-profit">
+<span class="text-pos">$1.000b</span>
+</td>
+      <td class="text-end cell-roi">
+<span class="text-pos">+1000.0%</span>
+</td>
+      <td class="text-end" title="Profit rank within the movie's release season">
+<span class="text-neu">#1</span>
+</td>
+      <td class="cell-clear">
+<button type="button" class="draft-clear-pick" aria-label="Clear pick">×</button>
+</td>
+    </tr>
+<tr class="draft-row-swappable" data-imdb="tt9"
+      data-user="bo"
+      data-pick-type="bomb" data-kind="slot">
+      <td class="text-end">6</td>
+      <td class="cell-title" title="India">
+<span class="owner-badge" style="background:#654321">B</span>
+<span class="scorecard-pick-icon">
+<svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<circle cx="11" cy="13" r="9"/>
+<path d="m19.5 9.5 1.8-1.8a2.4 2.4 0 0 0 0-3.4l-1.6-1.6a2.4 2.4 0 0 0-3.4 0l-1.8 1.8"/>
+<path d="m22 2-1.5 1.5"/>
+</svg>
+</span>
+<span class="draft-pick-title">
+<a class="movie-title-link" href="/movies/?id=tt9">India</a>
+</span>
+</td>
+      <td class="cell-season">
+<span class="text-neu">Fall</span>
+</td>
+      <td class="text-end">$100.0m</td>
+      <td class="text-end cell-profit">
+<span class="text-neg">-$50.0m</span>
+</td>
+      <td class="text-end cell-roi">
+<span class="text-neg">-50.0%</span>
+</td>
+      <td class="text-end" title="Profit rank within the movie's release season">
+<span class="text-neu">#1</span>
+</td>
+      <td class="cell-clear">
+<button type="button" class="draft-clear-pick" aria-label="Clear pick">×</button>
+</td>
+    </tr>
+</tbody>
+      </table>
+    </div>
+  </div>"
+`;
+
+exports[`a Campaign scoring the box office alone > keeps its Season leaderboard 1`] = `
+"<div class="draft-lb-grid">
+<div class="draft-lb-card" data-user="ann">
+<div class="draft-lb-head">
+<span class="draft-lb-owner">
+<span class="owner-dot" style="background:#123456">
+</span>Ann</span>
+<span class="draft-lb-rank">#1</span>
+</div>
+<div class="draft-lb-total">
+<span class="text-pos">$300.0m</span>
+</div>
+<div class="draft-lb-picks">
+<div class="draft-lb-pick" title="Alpha">
+<span class="draft-lb-pick-name">
+<a class="movie-title-link" href="/movies/?id=tt1">Alpha</a>
+</span>
+<span class="draft-lb-pick-profit">
+<span class="text-pos">+$300.0m</span>
+</span>
+</div>
+<div class="draft-lb-pick draft-lb-pick-ghost">
+<span class="draft-lb-pick-name text-neu">(cleared)</span>
+<span class="draft-lb-pick-profit text-neu">—</span>
+</div>
+<div class="draft-lb-pick">
+<span class="draft-lb-pick-name text-neu">—</span>
+<span class="draft-lb-pick-profit text-neu">—</span>
+</div>
+</div>
+</div>
+<div class="draft-lb-card" data-user="bo">
+<div class="draft-lb-head">
+<span class="draft-lb-owner">
+<span class="owner-dot" style="background:#654321">
+</span>Bo</span>
+<span class="draft-lb-rank">#2</span>
+</div>
+<div class="draft-lb-total">
+<span class="text-pos">$170.0m</span>
+</div>
+<div class="draft-lb-picks">
+<div class="draft-lb-pick" title="Bravo">
+<span class="draft-lb-pick-name">
+<a class="movie-title-link" href="/movies/?id=tt2">Bravo</a>
+</span>
+<span class="draft-lb-pick-profit">
+<span class="text-pos">+$50.0m</span>
+</span>
+</div>
+<div class="draft-lb-pick" title="Delta">
+<span class="draft-lb-pick-name">
+<a class="movie-title-link" href="/movies/?id=tt4">Delta</a>
+</span>
+<span class="draft-lb-pick-profit">
+<span class="text-pos">+$120.0m</span>
+</span>
+</div>
+<div class="draft-lb-pick">
+<span class="draft-lb-pick-name text-neu">—</span>
+<span class="draft-lb-pick-profit text-neu">—</span>
+</div>
+</div>
+</div>
+</div>"
+`;
+
+exports[`a Campaign scoring the box office alone > keeps its candidates for Hits & Bombs 1`] = `
+"<div class="info-tab-card draft-unpicked-card draft-unpicked-released">
+<div class="draft-unpicked-header">Released - All Year</div>
+<div class="info-card-table-wrap draft-unpicked-scroll">
+<table class="scorecard-movie-table">
+<colgroup>
+<col class="col-title">
+<col class="col-profit">
+<col class="col-rank">
+</colgroup>
+<thead>
+<tr>
+<th>Movie</th>
+<th class="text-end">Profit (ROI)</th>
+<th class="text-end" title="Profit rank within the movie's release season">Rank</th>
+</tr>
+</thead>
+<tbody>
+<tr data-imdb="tt1" data-kind="candidate">
+<td class="cell-title" title="Alpha">
+<span class="owner-badge" style="background:#123456">A</span>
+<span class="scorecard-pick-icon">
+<svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<line x1="2" y1="12" x2="22" y2="12"/>
+<line x1="12" y1="2" x2="12" y2="22"/>
+<path d="m20 16-4-4 4-4"/>
+<path d="m4 8 4 4-4 4"/>
+<path d="m16 4-4 4-4-4"/>
+<path d="m8 20 4-4 4 4"/>
+</svg>
+</span>
+<a class="movie-title-link" href="/movies/?id=tt1">Alpha</a>
+</td>
+<td class="cell-profit text-end">
+<span class="text-pos">$300.0m</span> <span class="text-neu" style="font-size:0.9em">(+300.0%)</span>
+</td>
+<td class="text-end" title="Profit rank within the movie's release season">
+<span class="text-neu">#1</span>
+</td>
+</tr>
+<tr data-imdb="tt5" data-kind="candidate">
+<td class="cell-title" title="Echo">
+<span class="owner-badge" style="background:#6c757d">–</span>
+<span class="scorecard-pick-icon">
+<svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<line x1="2" y1="12" x2="22" y2="12"/>
+<line x1="12" y1="2" x2="12" y2="22"/>
+<path d="m20 16-4-4 4-4"/>
+<path d="m4 8 4 4-4 4"/>
+<path d="m16 4-4 4-4-4"/>
+<path d="m8 20 4-4 4 4"/>
+</svg>
+</span>
+<a class="movie-title-link" href="/movies/?id=tt5">Echo</a>
+</td>
+<td class="cell-profit text-end">
+<span class="text-pos">$200.0m</span> <span class="text-neu" style="font-size:0.9em">(+200.0%)</span>
+</td>
+<td class="text-end" title="Profit rank within the movie's release season">
+<span class="text-neu">#2</span>
+</td>
+</tr>
+<tr data-imdb="tt4" data-kind="candidate">
+<td class="cell-title" title="Delta">
+<span class="owner-badge" style="background:#654321">B</span>
+<span class="scorecard-pick-icon">
+<svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<line x1="2" y1="12" x2="22" y2="12"/>
+<line x1="12" y1="2" x2="12" y2="22"/>
+<path d="m20 16-4-4 4-4"/>
+<path d="m4 8 4 4-4 4"/>
+<path d="m16 4-4 4-4-4"/>
+<path d="m8 20 4-4 4 4"/>
+</svg>
+</span>
+<a class="movie-title-link" href="/movies/?id=tt4">Delta</a>
+</td>
+<td class="cell-profit text-end">
+<span class="text-pos">$120.0m</span> <span class="text-neu" style="font-size:0.9em">(+120.0%)</span>
+</td>
+<td class="text-end" title="Profit rank within the movie's release season">
+<span class="text-neu">#3</span>
+</td>
+</tr>
+<tr data-imdb="tt3" data-kind="candidate">
+<td class="cell-title" title="Charlie">
+<span class="owner-badge" style="background:#6c757d">–</span>
+<span class="scorecard-pick-icon">
+<svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<line x1="2" y1="12" x2="22" y2="12"/>
+<line x1="12" y1="2" x2="12" y2="22"/>
+<path d="m20 16-4-4 4-4"/>
+<path d="m4 8 4 4-4 4"/>
+<path d="m16 4-4 4-4-4"/>
+<path d="m8 20 4-4 4 4"/>
+</svg>
+</span>
+<a class="movie-title-link" href="/movies/?id=tt3">Charlie</a>
+</td>
+<td class="cell-profit text-end">
+<span class="text-pos">$100.0m</span> <span class="text-neu" style="font-size:0.9em">(+100.0%)</span>
+</td>
+<td class="text-end" title="Profit rank within the movie's release season">
+<span class="text-neu">#4</span>
+</td>
+</tr>
+<tr data-imdb="tt2" data-kind="candidate">
+<td class="cell-title" title="Bravo">
+<span class="owner-badge" style="background:#654321">B</span>
+<span class="scorecard-pick-icon">
+<svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<line x1="2" y1="12" x2="22" y2="12"/>
+<line x1="12" y1="2" x2="12" y2="22"/>
+<path d="m20 16-4-4 4-4"/>
+<path d="m4 8 4 4-4 4"/>
+<path d="m16 4-4 4-4-4"/>
+<path d="m8 20 4-4 4 4"/>
+</svg>
+</span>
+<a class="movie-title-link" href="/movies/?id=tt2">Bravo</a>
+</td>
+<td class="cell-profit text-end">
+<span class="text-pos">$50.0m</span> <span class="text-neu" style="font-size:0.9em">(+100.0%)</span>
+</td>
+<td class="text-end" title="Profit rank within the movie's release season">
+<span class="text-neu">#5</span>
+</td>
+</tr>
+<tr data-imdb="tt6" data-kind="candidate">
+<td class="cell-title" title="Foxtrot">
+<span class="owner-badge" style="background:#6c757d">–</span>
+<span class="scorecard-pick-icon">
+<svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<line x1="2" y1="12" x2="22" y2="12"/>
+<line x1="12" y1="2" x2="12" y2="22"/>
+<path d="m20 16-4-4 4-4"/>
+<path d="m4 8 4 4-4 4"/>
+<path d="m16 4-4 4-4-4"/>
+<path d="m8 20 4-4 4 4"/>
+</svg>
+</span>
+<a class="movie-title-link" href="/movies/?id=tt6">Foxtrot</a>
+</td>
+<td class="cell-profit text-end">
+<span class="text-pos">$10.0m</span> <span class="text-neu" style="font-size:0.9em">(+10.0%)</span>
+</td>
+<td class="text-end" title="Profit rank within the movie's release season">
+<span class="text-neu">#6</span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="info-tab-card draft-unpicked-card draft-unpicked-unreleased">
+<div class="draft-unpicked-header">Unreleased - All Year</div>
+<div class="info-card-table-wrap draft-unpicked-scroll">
+<table class="scorecard-movie-table">
+<thead>
+<tr>
+<th>Movie</th>
+<th class="text-end">Release date</th>
+</tr>
+</thead>
+<tbody>
+<tr data-imdb="tt7" data-kind="candidate">
+<td class="cell-title" title="Golf">
+<span class="owner-badge" style="background:#6c757d">–</span>
+<span class="scorecard-pick-icon">
+<svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<line x1="2" y1="12" x2="22" y2="12"/>
+<line x1="12" y1="2" x2="12" y2="22"/>
+<path d="m20 16-4-4 4-4"/>
+<path d="m4 8 4 4-4 4"/>
+<path d="m16 4-4 4-4-4"/>
+<path d="m8 20 4-4 4 4"/>
+</svg>
+</span>
+<a class="movie-title-link" href="/movies/?id=tt7">Golf</a>
+</td>
+<td class="text-end">Apr 20</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>"
+`;
+
+exports[`a Campaign scoring the box office alone > keeps its highlights 1`] = `
+"<div class="draft-hl-strip">
+<div class="draft-hl-tile draft-hl-pos">
+<div class="draft-hl-label">Steal of the Draft</div>
+<div class="draft-hl-value">
+<a class="movie-title-link" href="/movies/?id=tt4">Delta</a>
+</div>
+<div class="draft-hl-sub">
+<span class="owner-dot" style="background:#654321">
+</span>Bo &middot; Pick #4 &rarr; Profit rank #3</div>
+<div class="draft-hl-tagline">Lowest pick with the highest profit</div>
+</div>
+<div class="draft-hl-tile draft-hl-neg">
+<div class="draft-hl-label">Bust of the Draft</div>
+<div class="draft-hl-value">
+<a class="movie-title-link" href="/movies/?id=tt2">Bravo</a>
+</div>
+<div class="draft-hl-sub">
+<span class="owner-dot" style="background:#654321">
+</span>Bo &middot; Pick #2 &rarr; Profit rank #5</div>
+<div class="draft-hl-tagline">Highest pick with the lowest profit</div>
+</div>
+<div class="draft-hl-tile draft-hl-pos">
+<div class="draft-hl-label">Highest ROI</div>
+<div class="draft-hl-value">
+<a class="movie-title-link" href="/movies/?id=tt1">Alpha</a>
+</div>
+<div class="draft-hl-sub">
+<span class="owner-dot" style="background:#123456">
+</span>Ann &middot; +300.0%</div>
+<div class="draft-hl-tagline">Best profit-to-budget multiple</div>
+</div>
+<div class="draft-hl-tile draft-hl-pos">
+<div class="draft-hl-label">Mr. Consistent</div>
+<div class="draft-hl-value">
+<span class="owner-dot" style="background:#654321">
+</span>Bo</div>
+<div class="draft-hl-sub">$70.0m range across picks</div>
+<div class="draft-hl-tagline">Smallest gap between best and worst pick</div>
+</div>
+<div class="draft-hl-tile draft-hl-pos">
+<div class="draft-hl-label">Biggest Winner</div>
+<div class="draft-hl-value">
+<a class="movie-title-link" href="/movies/?id=tt1">Alpha</a>
+</div>
+<div class="draft-hl-sub">
+<span class="owner-dot" style="background:#123456">
+</span>Ann &middot; +$300.0m</div>
+<div class="draft-hl-tagline">Highest single-pick profit</div>
+</div>
+<div class="draft-hl-tile draft-hl-neg">
+<div class="draft-hl-label">Biggest Loser</div>
+<div class="draft-hl-value">
+<a class="movie-title-link" href="/movies/?id=tt2">Bravo</a>
+</div>
+<div class="draft-hl-sub">
+<span class="owner-dot" style="background:#654321">
+</span>Bo &middot; +$50.0m</div>
+<div class="draft-hl-tagline">Lowest single-pick profit</div>
+</div>
+</div>"
+`;
+
+exports[`a Campaign scoring the box office alone > keeps its picks table 1`] = `
+"<div class="info-tab-card draft-picks-card">
+    <div class="draft-unpicked-header">Winter Draft Order</div>
+    <div class="draft-picks-wrap">
+      <table class="draft-picks-table">
+        <thead>
+<tr>
+          <th class="text-end">#</th>
+          <th>Movie</th>
+          
+          <th class="text-end">B/E</th>
+          <th class="text-end">Profit</th>
+          <th class="text-end">ROI</th>
+          <th class="text-end" title="Profit rank within the movie's release season">Rank</th>
+          <th class="cell-clear" aria-hidden="true">
+</th>
+        </tr>
+</thead>
+        <tbody>
+<tr class="draft-row-swappable" data-imdb="tt1"
+      data-user="ann"
+      data-pick-type="seasonal" data-kind="slot">
+      <td class="text-end">1</td>
+      <td class="cell-title" title="Alpha">
+<span class="owner-badge" style="background:#123456">A</span>
+<span class="scorecard-pick-icon">
+<svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<line x1="2" y1="12" x2="22" y2="12"/>
+<line x1="12" y1="2" x2="12" y2="22"/>
+<path d="m20 16-4-4 4-4"/>
+<path d="m4 8 4 4-4 4"/>
+<path d="m16 4-4 4-4-4"/>
+<path d="m8 20 4-4 4 4"/>
+</svg>
+</span>
+<span class="draft-pick-title">
+<a class="movie-title-link" href="/movies/?id=tt1">Alpha</a>
+</span>
+</td>
+      
+      <td class="text-end">$100.0m</td>
+      <td class="text-end cell-profit">
+<span class="text-pos">$300.0m</span>
+</td>
+      <td class="text-end cell-roi">
+<span class="text-pos">+300.0%</span>
+</td>
+      <td class="text-end" title="Profit rank within the movie's release season">
+<span class="text-neu">#1</span>
+</td>
+      <td class="cell-clear">
+<button type="button" class="draft-clear-pick" aria-label="Clear pick">×</button>
+</td>
+    </tr>
+<tr class="draft-row-swappable" data-imdb="tt2"
+      data-user="bo"
+      data-pick-type="seasonal" data-kind="slot">
+      <td class="text-end">2</td>
+      <td class="cell-title" title="Bravo">
+<span class="owner-badge" style="background:#654321">B</span>
+<span class="scorecard-pick-icon">
+<svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<line x1="2" y1="12" x2="22" y2="12"/>
+<line x1="12" y1="2" x2="12" y2="22"/>
+<path d="m20 16-4-4 4-4"/>
+<path d="m4 8 4 4-4 4"/>
+<path d="m16 4-4 4-4-4"/>
+<path d="m8 20 4-4 4 4"/>
+</svg>
+</span>
+<span class="draft-pick-title">
+<a class="movie-title-link" href="/movies/?id=tt2">Bravo</a>
+</span>
+</td>
+      
+      <td class="text-end">$50.0m</td>
+      <td class="text-end cell-profit">
+<span class="text-pos">$50.0m</span>
+</td>
+      <td class="text-end cell-roi">
+<span class="text-pos">+100.0%</span>
+</td>
+      <td class="text-end" title="Profit rank within the movie's release season">
+<span class="text-neu">#5</span>
+</td>
+      <td class="cell-clear">
+<button type="button" class="draft-clear-pick" aria-label="Clear pick">×</button>
+</td>
+    </tr>
+<tr class="draft-row-ghost draft-row-swappable" data-kind="slot-ghost"
+      data-user="ann"
+      data-pick-type="seasonal"
+      data-draft-pick="3"
+      data-cleared-imdb="tt3" title="Cleared: Charlie">
+      <td class="text-end">3</td>
+      <td>
+<span class="owner-badge" style="background:#123456">A</span>
+<span class="draft-row-ghost-label">— cleared —</span>
+</td>
+      
+      <td class="text-end">
+<span class="text-neu">—</span>
+</td>
+      <td class="text-end cell-profit">
+<span class="text-neu">—</span>
+</td>
+      <td class="text-end cell-roi">
+<span class="text-neu">—</span>
+</td>
+      <td class="text-end">
+<span class="text-neu">—</span>
+</td>
+      <td class="cell-clear">
+</td>
+    </tr>
+<tr class="draft-row-swappable" data-imdb="tt4"
+      data-user="bo"
+      data-pick-type="seasonal" data-kind="slot">
+      <td class="text-end">4</td>
+      <td class="cell-title" title="Delta">
+<span class="owner-badge" style="background:#654321">B</span>
+<span class="scorecard-pick-icon">
+<svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<line x1="2" y1="12" x2="22" y2="12"/>
+<line x1="12" y1="2" x2="12" y2="22"/>
+<path d="m20 16-4-4 4-4"/>
+<path d="m4 8 4 4-4 4"/>
+<path d="m16 4-4 4-4-4"/>
+<path d="m8 20 4-4 4 4"/>
+</svg>
+</span>
+<span class="draft-pick-title">
+<a class="movie-title-link" href="/movies/?id=tt4">Delta</a>
+</span>
+</td>
+      
+      <td class="text-end">$100.0m</td>
+      <td class="text-end cell-profit">
+<span class="text-pos">$120.0m</span>
+</td>
+      <td class="text-end cell-roi">
+<span class="text-pos">+120.0%</span>
+</td>
+      <td class="text-end" title="Profit rank within the movie's release season">
+<span class="text-neu">#3</span>
+</td>
+      <td class="cell-clear">
+<button type="button" class="draft-clear-pick" aria-label="Clear pick">×</button>
+</td>
+    </tr>
+<tr class="draft-row-dimmed draft-row-locked" data-imdb="tt8"
+      data-user="ann"
+      data-pick-type="hit" data-kind="slot">
+      <td class="text-end">5</td>
+      <td class="cell-title" title="Hotel">
+<span class="owner-badge" style="background:#123456">A</span>
+<span class="scorecard-pick-icon">
+<svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+</svg>
+</span>
+<span class="draft-pick-title">
+<a class="movie-title-link" href="/movies/?id=tt8">Hotel</a>
+</span>
+</td>
+      
+      <td class="text-end">$100.0m</td>
+      <td class="text-end cell-profit">
+<span class="text-pos">$1.000b</span>
+</td>
+      <td class="text-end cell-roi">
+<span class="text-pos">+1000.0%</span>
+</td>
+      <td class="text-end" title="Profit rank within the movie's release season">
+<span class="text-neu">#1</span>
+</td>
+      <td class="cell-clear">
+</td>
+    </tr>
+<tr class="draft-row-dimmed draft-row-locked" data-imdb="tt9"
+      data-user="bo"
+      data-pick-type="bomb" data-kind="slot">
+      <td class="text-end">6</td>
+      <td class="cell-title" title="India">
+<span class="owner-badge" style="background:#654321">B</span>
+<span class="scorecard-pick-icon">
+<svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<circle cx="11" cy="13" r="9"/>
+<path d="m19.5 9.5 1.8-1.8a2.4 2.4 0 0 0 0-3.4l-1.6-1.6a2.4 2.4 0 0 0-3.4 0l-1.8 1.8"/>
+<path d="m22 2-1.5 1.5"/>
+</svg>
+</span>
+<span class="draft-pick-title">
+<a class="movie-title-link" href="/movies/?id=tt9">India</a>
+</span>
+</td>
+      
+      <td class="text-end">$100.0m</td>
+      <td class="text-end cell-profit">
+<span class="text-neg">-$50.0m</span>
+</td>
+      <td class="text-end cell-roi">
+<span class="text-neg">-50.0%</span>
+</td>
+      <td class="text-end" title="Profit rank within the movie's release season">
+<span class="text-neu">#1</span>
+</td>
+      <td class="cell-clear">
+</td>
+    </tr>
+</tbody>
+      </table>
+    </div>
+  </div>"
+`;
+
+exports[`a Campaign scoring the box office alone > keeps its unpicked Movies 1`] = `
+"<div class="info-tab-card draft-unpicked-card draft-unpicked-released">
+<div class="draft-unpicked-header">Released - Unpicked - Winter</div>
+<div class="info-card-table-wrap draft-unpicked-scroll">
+<table class="scorecard-movie-table">
+<colgroup>
+<col class="col-title">
+<col class="col-profit">
+<col class="col-rank">
+</colgroup>
+<thead>
+<tr>
+<th>Movie</th>
+<th class="text-end">Profit (ROI)</th>
+<th class="text-end" title="Profit rank within the movie's release season">Rank</th>
+</tr>
+</thead>
+<tbody>
+<tr data-imdb="tt5" data-kind="candidate">
+<td class="cell-title" title="Echo">
+<span class="scorecard-pick-icon">
+<svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<line x1="2" y1="12" x2="22" y2="12"/>
+<line x1="12" y1="2" x2="12" y2="22"/>
+<path d="m20 16-4-4 4-4"/>
+<path d="m4 8 4 4-4 4"/>
+<path d="m16 4-4 4-4-4"/>
+<path d="m8 20 4-4 4 4"/>
+</svg>
+</span>
+<a class="movie-title-link" href="/movies/?id=tt5">Echo</a>
+</td>
+<td class="cell-profit text-end">
+<span class="text-pos">$200.0m</span> <span class="text-neu" style="font-size:0.9em">(+200.0%)</span>
+</td>
+<td class="text-end" title="Profit rank within the movie's release season">
+<span class="text-neu">#2</span>
+</td>
+</tr>
+<tr data-imdb="tt3" data-kind="candidate">
+<td class="cell-title" title="Charlie">
+<span class="scorecard-pick-icon">
+<svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<line x1="2" y1="12" x2="22" y2="12"/>
+<line x1="12" y1="2" x2="12" y2="22"/>
+<path d="m20 16-4-4 4-4"/>
+<path d="m4 8 4 4-4 4"/>
+<path d="m16 4-4 4-4-4"/>
+<path d="m8 20 4-4 4 4"/>
+</svg>
+</span>
+<a class="movie-title-link" href="/movies/?id=tt3">Charlie</a>
+</td>
+<td class="cell-profit text-end">
+<span class="text-pos">$100.0m</span> <span class="text-neu" style="font-size:0.9em">(+100.0%)</span>
+</td>
+<td class="text-end" title="Profit rank within the movie's release season">
+<span class="text-neu">#4</span>
+</td>
+</tr>
+<tr data-imdb="tt6" data-kind="candidate">
+<td class="cell-title" title="Foxtrot">
+<span class="scorecard-pick-icon">
+<svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<line x1="2" y1="12" x2="22" y2="12"/>
+<line x1="12" y1="2" x2="12" y2="22"/>
+<path d="m20 16-4-4 4-4"/>
+<path d="m4 8 4 4-4 4"/>
+<path d="m16 4-4 4-4-4"/>
+<path d="m8 20 4-4 4 4"/>
+</svg>
+</span>
+<a class="movie-title-link" href="/movies/?id=tt6">Foxtrot</a>
+</td>
+<td class="cell-profit text-end">
+<span class="text-pos">$10.0m</span> <span class="text-neu" style="font-size:0.9em">(+10.0%)</span>
+</td>
+<td class="text-end" title="Profit rank within the movie's release season">
+<span class="text-neu">#6</span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="info-tab-card draft-unpicked-card draft-unpicked-unreleased">
+<div class="draft-unpicked-header">Unreleased - Unpicked - Winter</div>
+<div class="info-card-table-wrap draft-unpicked-scroll">
+<table class="scorecard-movie-table">
+<thead>
+<tr>
+<th>Movie</th>
+<th class="text-end">Release date</th>
+</tr>
+</thead>
+<tbody>
+<tr data-imdb="tt7" data-kind="candidate">
+<td class="cell-title" title="Golf">
+<span class="scorecard-pick-icon">
+<svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<line x1="2" y1="12" x2="22" y2="12"/>
+<line x1="12" y1="2" x2="12" y2="22"/>
+<path d="m20 16-4-4 4-4"/>
+<path d="m4 8 4 4-4 4"/>
+<path d="m16 4-4 4-4-4"/>
+<path d="m8 20 4-4 4 4"/>
+</svg>
+</span>
+<a class="movie-title-link" href="/movies/?id=tt7">Golf</a>
+</td>
+<td class="text-end">Apr 20</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>"
+`;
+
+exports[`a Campaign scoring the box office alone > keeps its unpicked Movies with none released 1`] = `
+"<div class="info-tab-card draft-unpicked-card draft-unpicked-released">
+<div class="draft-unpicked-header">Released - Unpicked - Fall</div>
+<p class="draft-empty draft-unpicked-empty">No unpicked releases with profit data.</p>
+</div>"
+`;
