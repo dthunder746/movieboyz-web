@@ -25,6 +25,16 @@ export function fmt(value) {
   return `${sign}$${Math.round(abs)}`;
 }
 
+// Points (CONTEXT.md), abbreviated as money is and without the dollar symbol.
+export function fmtPoints(value) {
+  return fmt(value).replace('$', '');
+}
+
+// `text` with a plus in front where `value` is a gain.
+export function signed(value, text) {
+  return value > 0 ? `+${text}` : text;
+}
+
 // Percentages carry an explicit plus so a gain reads as one at a glance.
 export function fmtPct(value) {
   const sign = value >= 0 ? '+' : '';
