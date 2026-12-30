@@ -1,0 +1,12 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`Picked in, for a Campaign scoring the box office alone > keeps its card 1`] = `
+"<h2 class="movie-section-heading">Picked in</h2><div class="movie-picks-grid"><a class="movie-pick" href="../league/movieboyz/2026/">
+        <div class="movie-pick-title">
+          Movieboyz 2026
+          <span class="badge text-bg-secondary site-nav-badge">Drafting</span>
+        </div>
+        <div class="movie-pick-user">Marcus · Hit</div>
+        <div class="movie-pick-profit text-pos">$70.0m</div>
+      </a></div>"
+`;
