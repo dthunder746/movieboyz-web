@@ -12,7 +12,8 @@
 //   weeks     — oldest first, each `{ num, gross }`: `num` is the ISO week
 //               number the axis labels, `gross` what the Movie took that week.
 //               The Score chart and table read `{ num, score, total }`
-//   thisWeek  — what it has taken in the current week, or null
+//   thisWeek  — what it has taken in the current week, or its Score that week
+//               on the Score cards, or null
 //
 // Ticket 41 (#162) makes the Movies page's rows carry the same names.
 //
@@ -186,7 +187,7 @@ export function weeklyScoreModule(weeks, color, thisWeek) {
     label: 'Weekly score',
     solo: 'Score this week',
     thisWeekText: thisWeek === null ? null : signed(thisWeek, fmtPoints(thisWeek)),
-    shapes: weeks.length < 2 || span === 0 ? null : bars,
+    shapes: span === 0 ? null : bars,
   });
 }
 

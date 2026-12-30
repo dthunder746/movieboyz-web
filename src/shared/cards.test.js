@@ -143,10 +143,18 @@ describe('weeklyScoreModule', () => {
     expect(html).not.toContain('$');
   });
 
-  it('is the caption alone for a single week, and nothing for none', () => {
-    const solo = weeklyScoreModule(weeks.slice(0, 1), '#ff0000', -200e6);
-    expect(solo).toContain('Score this week</span>-200.0m');
-    expect(solo).not.toContain('<svg');
+  it('draws a single week, whether or not it is this week', () => {
+    const { zero, bars } = read(weeks.slice(0, 1));
+    expect(bars).toHaveLength(1);
+    expect(bars[0].top).toBeCloseTo(zero);
+    expect(bars[0].bottom).toBeCloseTo(30);
+
+    const past = weeklyScoreModule(weeks.slice(0, 1), '#ff0000', null);
+    expect(past).toContain('<rect');
+    expect(past).not.toContain('This week');
+  });
+
+  it('is nothing for a Movie with no weeks', () => {
     expect(weeklyScoreModule([], '#ff0000', null)).toBe('');
   });
 });

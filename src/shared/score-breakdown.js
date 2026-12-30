@@ -64,10 +64,10 @@ export function breakdownMarkup(title, lines) {
 }
 
 // A Score that opens its breakdown. `figure` is the Score's own markup.
-export function scoreTrigger(figure, { title, scoreTd, breakdown }, className = '') {
+export function scoreTrigger(figure, { title, scoreTd, breakdown }) {
   if (!breakdown) return figure;
   return detailTrigger(figure, breakdownMarkup(title, breakdown), {
     label: `Score ${fmtPoints(scoreTd)}, show the breakdown`,
-    className: `score-trigger ${className}`.trim(),
+    className: 'score-trigger',
   });
 }

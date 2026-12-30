@@ -44,10 +44,6 @@ import {
 
 const UNHELD_COLOR = '#6c757d';
 
-// The badge ships with the site (`public/letterboxd.svg`), so the card makes
-// no request to a third party for it. Built per render rather than held as a
-// constant, because the address hangs off the site root and only the document
-// knows where that is (#167).
 function ratingChip(score, icon, label, text) {
   return `<span class="rating-chip ${ratingColorClass(score)}">`
     + `<img class="rating-icon" src="${ratingIconUrl(icon)}" alt="${label}" width="14" height="14">`
