@@ -12,8 +12,6 @@ const LANDING = {
       user_id: 'marcus',
       username: 'Marcus',
       profit: 1796490701,
-      gross: 3255490700.5,
-      breakeven: 1459000000,
       bomb_impact_absorbed: -110568422,
       bomb_impact_dealt: 15723777,
       movies_picked: 11,
@@ -23,8 +21,6 @@ const LANDING = {
       user_id: 'chris',
       username: 'Chris',
       profit: 476259289,
-      gross: 1841759288.75,
-      breakeven: 1365500000,
       bomb_impact_absorbed: -106637478,
       bomb_impact_dealt: 0,
       movies_picked: 11,
@@ -40,14 +36,12 @@ describe.each(LANDING_CONTRACTS)('buildAllTimeRows on $contract', ({ publish }) 
     expect(buildAllTimeRows(published).map((row) => row.username)).toEqual(['Marcus', 'Chris']);
   });
 
-  it('carries every figure the artifact publishes', () => {
+  it('carries the figures the table shows', () => {
     expect(buildAllTimeRows(published)[0]).toEqual({
       rank: 1,
       userId: 'marcus',
       username: 'Marcus',
       score: 1796490701,
-      gross: 3255490700.5,
-      breakeven: 1459000000,
       beyondTheBoxOffice: null,
       bombAbsorbed: -110568422,
       bombDealt: 15723777,
@@ -78,8 +72,6 @@ describe.each(LANDING_CONTRACTS)('buildAllTimeRows on $contract', ({ publish }) 
       userId: 'nobody',
       username: 'Nobody',
       score: null,
-      gross: null,
-      breakeven: null,
       beyondTheBoxOffice: null,
       bombAbsorbed: null,
       bombDealt: null,

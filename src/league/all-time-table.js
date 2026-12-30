@@ -1,7 +1,7 @@
 // The All time table's markup. Pure: no DOM.
 
 import {
-  colorClass, escapeHtml, fmt, fmtPoints, signed,
+  colorClass, escapeHtml, fmt, fmtPoints,
 } from '../shared/format.js';
 
 import { scoresBeyondTheBoxOffice } from './all-time.js';
@@ -19,9 +19,6 @@ export function allTimeHead(rows = []) {
     + '<th scope="col" class="league-rank-col">#</th>'
     + '<th scope="col">Player</th>'
     + `<th scope="col" class="league-num-col">All-time ${beyond ? 'score' : 'profit'}</th>`
-    + '<th scope="col" class="league-num-col">Gross</th>'
-    + '<th scope="col" class="league-num-col">Breakeven</th>'
-    + (beyond ? '<th scope="col" class="league-num-col">Beyond the box office</th>' : '')
     + '<th scope="col" class="league-num-col">Bombs absorbed</th>'
     + '<th scope="col" class="league-num-col">Bombs dealt</th>'
     + '<th scope="col" class="league-num-col">Movies picked</th>'
@@ -44,7 +41,6 @@ function countCell(value) {
 function allTimeRow(row, beyond) {
   // A bomb passes on its Score, so its columns are in the total's unit.
   const figure = beyond ? fmtPoints : fmt;
-  const extra = row.beyondTheBoxOffice;
 
   return '<tr>'
     + `<th scope="row" class="league-rank">${row.rank}</th>`
@@ -52,9 +48,6 @@ function allTimeRow(row, beyond) {
     // Only the total is coloured. A bomb column's sign says which way it went,
     // not how a year is going.
     + figureCell(figure(row.score), colorClass(row.score))
-    + figureCell(fmt(row.gross))
-    + figureCell(fmt(row.breakeven))
-    + (beyond ? figureCell(signed(extra, fmtPoints(extra))) : '')
     + figureCell(figure(row.bombAbsorbed))
     + figureCell(figure(row.bombDealt))
     + countCell(row.moviesPicked)

@@ -43,8 +43,6 @@ exports[`a League whose years all score the box office alone > keeps its All tim
 <th scope="col" class="league-rank-col">#</th>
 <th scope="col">Player</th>
 <th scope="col" class="league-num-col">All-time profit</th>
-<th scope="col" class="league-num-col">Gross</th>
-<th scope="col" class="league-num-col">Breakeven</th>
 <th scope="col" class="league-num-col">Bombs absorbed</th>
 <th scope="col" class="league-num-col">Bombs dealt</th>
 <th scope="col" class="league-num-col">Movies picked</th>
@@ -54,8 +52,6 @@ exports[`a League whose years all score the box office alone > keeps its All tim
 <th scope="row" class="league-rank">1</th>
 <td class="league-user">Marcus</td>
 <td class="league-num text-pos">$2.721b</td>
-<td class="league-num ">$4.630b</td>
-<td class="league-num ">$1.909b</td>
 <td class="league-num ">-$136.3m</td>
 <td class="league-num ">$15.8m</td>
 <td class="league-num">11</td>
@@ -65,8 +61,6 @@ exports[`a League whose years all score the box office alone > keeps its All tim
 <th scope="row" class="league-rank">2</th>
 <td class="league-user">Matt</td>
 <td class="league-num text-neg">-$40.0m</td>
-<td class="league-num ">$60.0m</td>
-<td class="league-num ">$100.0m</td>
 <td class="league-num ">$0</td>
 <td class="league-num ">$0</td>
 <td class="league-num">2</td>

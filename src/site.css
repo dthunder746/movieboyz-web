@@ -2168,14 +2168,11 @@ details:not([open]) > .site-directory-summary::after {
   margin-bottom: 1.25rem;
 }
 
-/* The mega league is the wider of the two: nine columns against six, and its
-   figures are whole-league totals rather than one year's. Below 1300px the
-   columns stack and the table keeps its own horizontal scroll: side by side,
-   the nine columns wrap their headers and the table scrolls well before the
-   viewport is narrow enough to call a phone. */
+/* Below 1300px the columns stack, because half the width no longer fits a year
+   that scores more than the box office. */
 .league-columns {
   display: grid;
-  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 1.5rem;
   align-items: start;
 }
@@ -2211,8 +2208,8 @@ details:not([open]) > .site-directory-summary::after {
   margin: 0.5rem 0 0;
 }
 
-/* Nine columns of money do not fit a phone, and squeezing them would cost the
-   figures their alignment. The table scrolls inside its panel instead. */
+/* Seven columns do not fit a phone, and squeezing them would cost the figures
+   their alignment. The table scrolls inside its panel instead. */
 .league-table-scroll {
   overflow-x: auto;
 }

@@ -45,7 +45,7 @@ function profitTable(rows, colorMap) {
 
 // ── A Campaign scoring more than the box office ───────────────────────────
 
-const NOT_ON_A_PHONE = ' d-none d-sm-table-cell';
+const NOT_ON_A_PHONE = ' d-none d-md-table-cell';
 
 const phoneClass = (part) => (part.key === 'bomb_impact' ? '' : NOT_ON_A_PHONE);
 

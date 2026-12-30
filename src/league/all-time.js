@@ -29,10 +29,7 @@ export function buildAllTimeRows(landing) {
     // somebody rather than nobody.
     username: standing.username ?? standing.user_id,
     score: allTimeFigure(standing),
-    // Bombs count as shares of the Movies they landed from (CONTEXT.md: All time
-    // score), so `breakeven` is not an all-time break-even line.
-    gross: orNull(standing.gross),
-    breakeven: orNull(standing.breakeven),
+    // Not shown. It settles whether the table is in dollars or points.
     beyondTheBoxOffice: orNull(standing.beyond_the_box_office),
     // Bombs counted from both ends: what other Users' bombs passed to this
     // User, and what this User's own bombs passed to the rest of the Roster. They
@@ -40,9 +37,8 @@ export function buildAllTimeRows(landing) {
     // back rounded and the other is computed unrounded.
     bombAbsorbed: orNull(standing.bomb_impact_absorbed),
     bombDealt: orNull(standing.bomb_impact_dealt),
-    // Draft based, and the one column that is not co-production based: it
-    // answers what the User chose, so their own bombs count and the bombs
-    // co-produced onto them do not.
+    // What the User chose: their own bombs count, and the bombs that landed on
+    // them do not.
     moviesPicked: orNull(standing.movies_picked),
     // Campaigns the User was Rostered in, less the `drafting` ones. A year
     // nobody has picked in is not a year competed.
@@ -50,8 +46,8 @@ export function buildAllTimeRows(landing) {
   }));
 }
 
-// Whether a year scoring more than the box office has added anything to the
-// table. The landing artifact carries no Ruleset, so this is read off the
+// Whether a year scoring more than the box office has added anything to a
+// total. The landing artifact carries no Ruleset, so this is read off the
 // published figures.
 export function scoresBeyondTheBoxOffice(rows) {
   return rows.some((row) => Boolean(row.beyondTheBoxOffice));

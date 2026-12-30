@@ -11,13 +11,11 @@ const lines = (markup) => markup.replace(/></g, '>\n<');
 const BOX_OFFICE_YEARS = {
   all_time: [
     {
-      user_id: 'marcus', username: 'Marcus', score: 2_720_928_321, gross: 4_629_928_320.75,
-      breakeven: 1_909_000_000, beyond_the_box_office: 0, bomb_impact_absorbed: -136_325_734,
+      user_id: 'marcus', username: 'Marcus', score: 2_720_928_321, beyond_the_box_office: 0, bomb_impact_absorbed: -136_325_734,
       bomb_impact_dealt: 15_838_416, movies_picked: 11, years_competed: 1,
     },
     {
-      user_id: 'matt', username: 'Matt', score: -40_000_000, gross: 60_000_000,
-      breakeven: 100_000_000, beyond_the_box_office: 0, bomb_impact_absorbed: 0,
+      user_id: 'matt', username: 'Matt', score: -40_000_000, beyond_the_box_office: 0, bomb_impact_absorbed: 0,
       bomb_impact_dealt: 0, movies_picked: 2, years_competed: 1,
     },
   ],
@@ -52,38 +50,33 @@ describe('a League with a year that scores more than the box office', () => {
   const MIXED_YEARS = {
     all_time: [
       {
-        user_id: 'connie', username: 'Connie', score: 1_420_000_000, gross: 2_500_000_000,
-        breakeven: 1_200_000_000, beyond_the_box_office: 120_000_000,
+        user_id: 'connie', username: 'Connie', score: 1_420_000_000, beyond_the_box_office: 120_000_000,
         bomb_impact_absorbed: -80_000_000, bomb_impact_dealt: 45_500_000, movies_picked: 22,
         years_competed: 2,
       },
       {
-        user_id: 'matt', username: 'Matt', score: 280_000_000, gross: 500_000_000,
-        breakeven: 200_000_000, beyond_the_box_office: -20_000_000,
+        user_id: 'matt', username: 'Matt', score: 280_000_000, beyond_the_box_office: -20_000_000,
         bomb_impact_absorbed: 0, bomb_impact_dealt: 0, movies_picked: 22, years_competed: 2,
       },
     ],
   };
   const rows = buildAllTimeRows(MIXED_YEARS);
 
-  it('explains the All time score in parts, with a $ on Gross and Breakeven alone', () => {
+  it('shows each All time score and what bombs did to it, with no $', () => {
     expect(cells(allTimeHead(rows) + allTimeBody(rows))).toEqual([
-      ['#', 'Player', 'All-time score', 'Gross', 'Breakeven', 'Beyond the box office',
-        'Bombs absorbed', 'Bombs dealt', 'Movies picked', 'Years'],
-      ['1', 'Connie', '1.420b', '$2.500b', '$1.200b', '+120.0m', '-80.0m', '45.5m', '22', '2'],
-      ['2', 'Matt', '280.0m', '$500.0m', '$200.0m', '-20.0m', '0', '0', '22', '2'],
+      ['#', 'Player', 'All-time score', 'Bombs absorbed', 'Bombs dealt', 'Movies picked', 'Years'],
+      ['1', 'Connie', '1.420b', '-80.0m', '45.5m', '22', '2'],
+      ['2', 'Matt', '280.0m', '0', '0', '22', '2'],
     ]);
   });
 
-  it('shows the column where only one User has anything in it', () => {
+  it('counts as one where a single User has scored beyond the box office', () => {
     const [connie, matt] = MIXED_YEARS.all_time;
-    const landing = { all_time: [{ ...connie, beyond_the_box_office: 0 }, matt] };
-    const [head, first] = cells(
-      allTimeHead(buildAllTimeRows(landing)) + allTimeBody(buildAllTimeRows(landing)),
-    );
+    const one = buildAllTimeRows({ all_time: [{ ...connie, beyond_the_box_office: 0 }, matt] });
+    const [head, first] = cells(allTimeHead(one) + allTimeBody(one));
 
-    expect(head).toContain('Beyond the box office');
-    expect(first[5]).toBe('0');
+    expect(head[2]).toBe('All-time score');
+    expect(first[2]).toBe('1.420b');
   });
 
   it('calls the ranking a score', () => {
