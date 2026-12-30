@@ -1,0 +1,75 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`a League whose years all score the box office alone > keeps a year’s standings 1`] = `
+"<table class="table table-sm league-standings">
+<thead>
+<tr>
+<th scope="col" class="league-rank-col">#</th>
+<th scope="col">Player</th>
+<th scope="col" class="league-num-col">Picks total</th>
+<th scope="col" class="league-num-col">Bombs</th>
+<th scope="col" class="league-num-col">ROI</th>
+<th scope="col" class="league-num-col">Total</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row" class="league-rank">1</th>
+<td class="league-user">
+<span class="owner-dot" style="background:#4e79a7">
+</span>Chris</td>
+<td class="league-num">$0</td>
+<td class="league-num">$0</td>
+<td class="league-num">—</td>
+<td class="league-num text-neu">$0</td>
+</tr>
+<tr>
+<th scope="row" class="league-rank">2</th>
+<td class="league-user">
+<span class="owner-dot" style="background:#f28e2b">
+</span>Marcus</td>
+<td class="league-num">$70.0m</td>
+<td class="league-num">-$86.2m</td>
+<td class="league-num">+700.0%</td>
+<td class="league-num text-neg">-$16.2m</td>
+</tr>
+</tbody>
+</table>
+<p class="league-card-measured">Scored to 2026-08-06.</p>"
+`;
+
+exports[`a League whose years all score the box office alone > keeps its All time table 1`] = `
+"<tr>
+<th scope="col" class="league-rank-col">#</th>
+<th scope="col">Player</th>
+<th scope="col" class="league-num-col">All-time profit</th>
+<th scope="col" class="league-num-col">Gross</th>
+<th scope="col" class="league-num-col">Breakeven</th>
+<th scope="col" class="league-num-col">Bombs absorbed</th>
+<th scope="col" class="league-num-col">Bombs dealt</th>
+<th scope="col" class="league-num-col">Movies picked</th>
+<th scope="col" class="league-num-col">Years</th>
+</tr>
+<tr>
+<th scope="row" class="league-rank">1</th>
+<td class="league-user">Marcus</td>
+<td class="league-num text-pos">$2.721b</td>
+<td class="league-num ">$4.630b</td>
+<td class="league-num ">$1.909b</td>
+<td class="league-num ">-$136.3m</td>
+<td class="league-num ">$15.8m</td>
+<td class="league-num">11</td>
+<td class="league-num">1</td>
+</tr>
+<tr>
+<th scope="row" class="league-rank">2</th>
+<td class="league-user">Matt</td>
+<td class="league-num text-neg">-$40.0m</td>
+<td class="league-num ">$60.0m</td>
+<td class="league-num ">$100.0m</td>
+<td class="league-num ">$0</td>
+<td class="league-num ">$0</td>
+<td class="league-num">2</td>
+<td class="league-num">1</td>
+</tr>"
+`;

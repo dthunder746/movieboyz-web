@@ -10,6 +10,8 @@
 // Two columns, per decision 26 of the parent spec (#58): the mega league down
 // the left, the per-year accordion down the right.
 
+import { allTimeHead } from './all-time-table.js';
+
 export const LEAGUE_LAYOUT = `
 <!-- ── Header ─────────────────────────────────────────────────────────── -->
 <nav class="navbar navbar-expand-lg site-navbar mb-3 border-bottom">
@@ -42,19 +44,7 @@ export const LEAGUE_LAYOUT = `
       </p>
       <div class="league-table-scroll">
         <table class="table table-sm league-table">
-          <thead>
-            <tr>
-              <th scope="col" class="league-rank-col">#</th>
-              <th scope="col">Player</th>
-              <th scope="col" class="league-num-col">All-time profit</th>
-              <th scope="col" class="league-num-col">Gross</th>
-              <th scope="col" class="league-num-col">Breakeven</th>
-              <th scope="col" class="league-num-col">Bombs absorbed</th>
-              <th scope="col" class="league-num-col">Bombs dealt</th>
-              <th scope="col" class="league-num-col">Movies picked</th>
-              <th scope="col" class="league-num-col">Years</th>
-            </tr>
-          </thead>
+          <thead id="all-time-head">${allTimeHead()}</thead>
           <tbody id="all-time-rows"></tbody>
         </table>
       </div>

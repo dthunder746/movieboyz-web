@@ -13,21 +13,21 @@
 // the order is published with it.
 
 import { loadManifest } from '../shared/artifacts.js';
-import { escapeHtml, fmt, fmtPct, colorClass, fmtTimestamp } from '../shared/format.js';
+import { escapeHtml, fmtTimestamp } from '../shared/format.js';
 import { stateTone } from '../shared/lifecycle.js';
 import { mountNav, mountNavPlaceholder } from '../shared/nav.js';
-import { buildColorMap } from '../shared/palettes.js';
 import { renderNotice } from '../shared/notice.js';
 import { currentRoot } from '../shared/location.js';
 import { createThemeSwitch } from '../shared/theme.js';
 
 import { expansionAction } from './accordion.js';
+import { allTimeBody } from './all-time-table.js';
 import { buildAllTimeRows } from './all-time.js';
 import { buildCampaignCards } from './cards.js';
 import { LeagueUnavailable, loadCampaignYear, loadLeague } from './data.js';
 import { leagueLede, leagueName } from './heading.js';
 import { LEAGUE_LAYOUT } from './layout.js';
-import { buildYearStandings } from './standings.js';
+import { standingsTable } from './standings-table.js';
 
 // The site's own name, which is also this League's. Named so the two readings
 // can be told apart where they matter.
@@ -35,43 +35,12 @@ const BRAND = 'MovieBoyz';
 
 // ── The mega league ───────────────────────────────────────────────────────
 
-// No User colours in this table, deliberately. A colour is handed out by
-// position within one Campaign's sorted Roster, so there is no such thing as an
-// all-time one: the same person would be one colour here and another inside an
-// expanded card. The rank and the name carry the row instead.
-function moneyCell(value, { coloured = false } = {}) {
-  const tone = coloured ? colorClass(value) : '';
-  return `<td class="league-num ${tone}">${escapeHtml(fmt(value))}</td>`;
-}
-
-function countCell(value) {
-  return `<td class="league-num">${value === null ? '—' : escapeHtml(String(value))}</td>`;
-}
-
-function allTimeRow(row) {
-  return '<tr>'
-    + `<th scope="row" class="league-rank">${row.rank}</th>`
-    + `<td class="league-user">${escapeHtml(row.username)}</td>`
-    // Profit is the only coloured figure here, and it is coloured the way the
-    // Campaign page colours Profit, so being in the red reads the same
-    // everywhere. The two bomb columns are money moved rather than money won,
-    // and their sign says which way it went rather than how a year is going.
-    + moneyCell(row.profit, { coloured: true })
-    + moneyCell(row.gross)
-    + moneyCell(row.breakeven)
-    + moneyCell(row.bombAbsorbed)
-    + moneyCell(row.bombDealt)
-    + countCell(row.moviesPicked)
-    + countCell(row.yearsCompeted)
-    + '</tr>';
-}
-
 function renderAllTime(landing) {
   const rows = buildAllTimeRows(landing);
   const body = document.getElementById('all-time-rows');
   const empty = document.getElementById('all-time-empty');
 
-  if (body) body.innerHTML = rows.map(allTimeRow).join('');
+  if (body) body.innerHTML = allTimeBody(rows);
   if (empty) empty.classList.toggle('d-none', rows.length > 0);
   document.querySelector('.league-table-scroll')?.classList.toggle('d-none', rows.length === 0);
 }
@@ -115,49 +84,6 @@ function campaignCard(card, root) {
     + `<a class="league-card-link" href="${escapeHtml(href)}">Open ${escapeHtml(String(card.year))} →</a>`
     + '</div>'
     + '</article>';
-}
-
-// ── An expanded year ──────────────────────────────────────────────────────
-
-function standingsRow(row, colorMap) {
-  const color = colorMap[row.userId] || '#888';
-
-  return '<tr>'
-    + `<th scope="row" class="league-rank">${row.rank}</th>`
-    + '<td class="league-user">'
-    + `<span class="owner-dot" style="background:${escapeHtml(color)}"></span>`
-    + escapeHtml(row.username)
-    + '</td>'
-    + `<td class="league-num">${escapeHtml(fmt(row.slateProfit))}</td>`
-    + `<td class="league-num">${escapeHtml(fmt(row.bombImpact))}</td>`
-    + `<td class="league-num">${row.roi === null ? '—' : escapeHtml(fmtPct(row.roi))}</td>`
-    + `<td class="league-num ${colorClass(row.total)}">${escapeHtml(fmt(row.total))}</td>`
-    + '</tr>';
-}
-
-function standingsTable(campaign) {
-  const { latestDate, rows } = buildYearStandings(campaign);
-  if (rows.length === 0) return '<p class="league-card-empty">Nobody was rostered in this year.</p>';
-
-  // The colours a Campaign's own page uses, so an expanded card and the year it
-  // links to agree about who is who. They are per Campaign by construction,
-  // which is why the mega league above has none.
-  const colorMap = buildColorMap(rows.map((row) => row.userId));
-
-  return '<table class="table table-sm league-standings">'
-    + '<thead><tr>'
-    + '<th scope="col" class="league-rank-col">#</th>'
-    + '<th scope="col">Player</th>'
-    + '<th scope="col" class="league-num-col">Picks total</th>'
-    + '<th scope="col" class="league-num-col">Bombs</th>'
-    + '<th scope="col" class="league-num-col">ROI</th>'
-    + '<th scope="col" class="league-num-col">Total</th>'
-    + '</tr></thead>'
-    + `<tbody>${rows.map((row) => standingsRow(row, colorMap)).join('')}</tbody>`
-    + '</table>'
-    + (latestDate
-      ? `<p class="league-card-measured">Scored to ${escapeHtml(latestDate)}.</p>`
-      : '');
 }
 
 // ── Wiring ────────────────────────────────────────────────────────────────
