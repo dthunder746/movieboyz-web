@@ -89,9 +89,7 @@ function init({ campaign, slices }) {
   });
 
   const filters = createFilterState({ onChange: (snapshot) => rerenderForFilters(snapshot) });
-  const toolbar = createToolbar({
-    filters, users, colorMap, boxOfficeAlone: board.boxOfficeAlone,
-  });
+  const toolbar = createToolbar({ filters, users, colorMap, board });
 
   // ── Chart ───────────────────────────────────────────────────────────────
 
@@ -104,11 +102,7 @@ function init({ campaign, slices }) {
     // now, and `chartHeadingHtml` escapes everything else it says (#188).
     if (heading) {
       heading.innerHTML = chartHeadingHtml({
-        activeUsers,
-        activeMovieIds,
-        byId: board.byId,
-        usernames,
-        boxOfficeAlone: board.boxOfficeAlone,
+        activeUsers, activeMovieIds, board, usernames,
       });
     }
   }

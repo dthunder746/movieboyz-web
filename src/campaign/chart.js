@@ -1,4 +1,4 @@
-// The Campaign chart. `profit-series.js` decides what to plot; this module turns
+// The Campaign chart. `chart-series.js` decides what to plot; this module turns
 // those lines into a Chart.js instance and owns the zoom, the pan and the
 // release-marker tooltip.
 //
@@ -9,7 +9,7 @@ import { fmt, fmtPoints } from '../shared/format.js';
 import { buildMoviePalette } from '../shared/palettes.js';
 import { chartColors, currentTheme } from '../shared/theme.js';
 
-import { buildProfitSeries } from './profit-series.js';
+import { buildChartSeries } from './chart-series.js';
 
 const MILLION = 1e6;
 const MS_PER_DAY = 86400000;
@@ -78,7 +78,7 @@ function showReleaseTip(event, title) {
 export function buildChart(campaign, activeUserIds, activeMovieIds, colorMap) {
   document.getElementById('chart-release-tip')?.remove();
 
-  const built = buildProfitSeries(campaign, activeUserIds, activeMovieIds);
+  const built = buildChartSeries(campaign, activeUserIds, activeMovieIds);
   const figure = built.boxOfficeAlone ? fmt : fmtPoints;
   const colors = lineColors(built, colorMap);
   const datasets = built.series.map((line, index) => toDataset(line, colors[index]));

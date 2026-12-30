@@ -27,7 +27,7 @@ function resultFilter(boxOfficeAlone) {
     );
     vi.stubGlobal('document', { getElementById: (id) => elements[id] });
     const filters = createFilterState({ onChange: () => toolbar.refresh() });
-    const toolbar = createToolbar({ filters, users: [], colorMap: {}, boxOfficeAlone });
+    const toolbar = createToolbar({ filters, users: [], colorMap: {}, board: { boxOfficeAlone } });
     elements['filters-toggle'].fire('click');
     const panel = elements['filters-panel'];
     const row = panel.innerHTML.split('<div class="filter-row">')

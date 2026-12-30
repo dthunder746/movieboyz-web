@@ -29,8 +29,7 @@ const PICK_TYPES = [
   { key: 'bomb', label: 'Bomb' },
 ];
 
-// The Score filter's wording. Where the box office is all that scores, it is
-// worded as Profit.
+// The Score filter's wording, by whether the box office is all that scores.
 const PROFIT_WORDING = {
   label: 'Profitability',
   options: [
@@ -55,9 +54,9 @@ function capitalise(value) {
 }
 
 export function createToolbar({
-  filters, users, colorMap, boxOfficeAlone,
+  filters, users, colorMap, board,
 }) {
-  const scoreWording = boxOfficeAlone ? PROFIT_WORDING : SCORE_WORDING;
+  const scoreWording = board.boxOfficeAlone ? PROFIT_WORDING : SCORE_WORDING;
 
   // ── Panel sections ──────────────────────────────────────────────────────
 

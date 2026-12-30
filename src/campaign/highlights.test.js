@@ -163,21 +163,21 @@ describe('buildHighlights', () => {
   });
 
   describe('highest and lowest Scores', () => {
-    it('ranks the Movies in profit, biggest first', () => {
+    it('ranks the Movies above zero, highest first', () => {
       expect(titles(highlights().highest)).toEqual(['In Profit', 'Held From Last Year']);
     });
 
-    it('ranks the Movies in the red, deepest first', () => {
+    it('ranks the Movies below zero, lowest first', () => {
       expect(titles(highlights().lowest)).toEqual(['In The Red']);
     });
 
-    it('leaves a Movie with no published profit out of both', () => {
+    it('leaves a Movie with no Score yet out of both', () => {
       const all = highlights();
       expect(titles(all.highest)).not.toContain('Still To Come');
       expect(titles(all.lowest)).not.toContain('Still To Come');
     });
 
-    it('leaves a Movie sitting exactly on break-even out of both', () => {
+    it('leaves a Movie on a Score of zero out of both', () => {
       const artifact = campaign();
       artifact.movies[0].profit_td = 0;
       const all = highlights(artifact);

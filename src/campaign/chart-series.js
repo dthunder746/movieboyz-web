@@ -169,7 +169,7 @@ function chooseMode(activeUserIds, activeMovieIds) {
   return activeUserIds.length === 1 ? 'slate' : 'users';
 }
 
-export function buildProfitSeries(campaign, activeUserIds, activeMovieIds = []) {
+export function buildChartSeries(campaign, activeUserIds, activeMovieIds = []) {
   const boxOfficeAlone = scoresBoxOfficeAlone(campaign.ruleset);
   const charted = chartedMovies(campaign, boxOfficeAlone);
   const dates = collectDates(campaign, charted);

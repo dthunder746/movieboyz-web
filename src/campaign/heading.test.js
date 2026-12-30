@@ -44,7 +44,7 @@ describe('chartHeadingHtml', () => {
 
   function heading(activeUsers, activeMovieIds, boxOfficeAlone = true) {
     return chartHeadingHtml({
-      activeUsers, activeMovieIds, byId, usernames, boxOfficeAlone,
+      activeUsers, activeMovieIds, board: { byId, boxOfficeAlone }, usernames,
     });
   }
 
