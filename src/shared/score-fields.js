@@ -38,6 +38,22 @@ export function dailyScore(movie, latestDate) {
   return changes;
 }
 
+// A Movie's Score standing on each day it is published for, up to `latestDate`,
+// ending on its Score to date. Empty until the Movie has a Score.
+export function scoreSeries(movie, latestDate) {
+  if ((movie.score_td ?? null) === null) return {};
+
+  const changes = dailyScore(movie, latestDate);
+  const published = Object.keys(movie.score ?? {}).filter((day) => day <= latestDate);
+  const series = {};
+  let standing = 0;
+  for (const day of [...new Set([...published, ...Object.keys(changes)])].sort()) {
+    standing += changes[day] ?? 0;
+    series[day] = standing;
+  }
+  return series;
+}
+
 export function weeklyScore(daily) {
   const weeks = {};
   for (const [day, change] of Object.entries(daily)) {

@@ -1,6 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import contract4 from '../shared/testing/fixtures/contract-4.json';
+import everyPart from '../shared/testing/fixtures/contract-4-every-part.json';
 
 import { buildChart } from './chart.js';
 
@@ -58,5 +59,12 @@ describe('the chart of a Campaign scoring the box office alone', () => {
         ],
       }
     `);
+  });
+});
+
+describe('the chart of a Campaign scoring more than the box office', () => {
+  it('draws Score in points for Users and Movies', () => {
+    expect(drawn(everyPart)).toEqual({ axis: '-50.0m', tooltips: [' Chris: 0', ' Marcus: -126.2m'] });
+    expect(drawn(everyPart, ['marcus'])).toEqual({ axis: '-50.0m', tooltips: [' A Hit: 100.0m'] });
   });
 });

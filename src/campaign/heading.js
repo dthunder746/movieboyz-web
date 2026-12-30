@@ -30,7 +30,7 @@ export function campaignHeading(campaign) {
 // Past two films the heading counts them instead: three names is a list, not a
 // heading, and the chart's legend is where the reader reads them off.
 export function chartHeadingHtml({
-  activeUsers, activeMovieIds, byId, usernames,
+  activeUsers, activeMovieIds, byId, usernames, boxOfficeAlone,
 }) {
   if (activeMovieIds.length === 1) {
     const title = byId.get(activeMovieIds[0])?.title;
@@ -47,7 +47,7 @@ export function chartHeadingHtml({
   }
   if (activeMovieIds.length > 2) return `${activeMovieIds.length} Movies`;
   if (activeUsers.length === 1) {
-    return `${escapeHtml(usernames.get(activeUsers[0]) ?? activeUsers[0])}: Movie Profits`;
+    return `${escapeHtml(usernames.get(activeUsers[0]) ?? activeUsers[0])}: Movie ${boxOfficeAlone ? 'Profits' : 'Scores'}`;
   }
-  return 'Profit Over Time';
+  return `${boxOfficeAlone ? 'Profit' : 'Score'} Over Time`;
 }

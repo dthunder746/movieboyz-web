@@ -1,5 +1,6 @@
-// The lines the Profit chart draws, derived from the published Campaign
-// artifact. Pure: no Chart.js, no DOM. Colour is left to the view, which knows
+// The lines the Campaign chart draws, derived from the published Campaign
+// artifact: Profit where the box office is all that scores, Score otherwise.
+// Pure: no Chart.js, no DOM. Colour is left to the view, which knows
 // which palette a mode calls for.
 //
 // Four modes, carried over from the old site. Picking Movies out of the table
@@ -13,14 +14,22 @@
 // Chart.js `interaction.mode: 'index'` lines the hover up across all of them.
 
 import { shiftIsoDate } from '../shared/format.js';
-import { movieSeries, slateSeries } from '../shared/score-fields.js';
+import { movieSeries, scoreSeries, slateSeries } from '../shared/score-fields.js';
 
-import { usernameMap } from './board.js';
+import { scoresBoxOfficeAlone, usernameMap } from './board.js';
 import { totalSeries } from './standings.js';
 
 const MILLION = 1e6;
 
-// The last figure published at or before this date. A Profit series can skip
+// Each Movie with the series its line is drawn from.
+function chartedMovies(campaign, boxOfficeAlone) {
+  return (campaign.movies || []).map((movie) => ({
+    movie,
+    series: boxOfficeAlone ? movieSeries(movie) : scoreSeries(movie, campaign.latest_date),
+  }));
+}
+
+// The last figure published at or before this date. A series can skip
 // days, and a gap means "unchanged since", not "back to nothing".
 function valueAsOf(series, date) {
   let carried = null;
@@ -32,15 +41,15 @@ function valueAsOf(series, date) {
 }
 
 // Every day from the first any line has a figure for to the last. A Pick can
-// carry Profit from before the first day its User was scored, and a series
+// carry a figure from before the first day its User was scored, and a series
 // recorded by change skips the days it did not move, so the gaps are filled in.
-function collectDates(campaign) {
+function collectDates(campaign, charted) {
   const dates = new Set();
   for (const user of campaign.users || []) {
     for (const date of Object.keys(slateSeries(user))) dates.add(date);
   }
-  for (const movie of campaign.movies || []) {
-    for (const date of Object.keys(movieSeries(movie))) dates.add(date);
+  for (const { series } of charted) {
+    for (const date of Object.keys(series)) dates.add(date);
   }
   const published = [...dates].sort();
   if (published.length === 0) return [];
@@ -86,12 +95,11 @@ function userLines(campaign, dates, users) {
   });
 }
 
-// One Movie's Profit as a line. Null before its first published figure, so the
+// One Movie as a line. Null before its first published figure, so the
 // line starts where the Movie did rather than being drawn flat along the axis
 // from the start of the Campaign.
-function movieLine(movie, dates) {
-  const profit = movieSeries(movie);
-  const published = Object.keys(profit).sort();
+function movieLine({ movie, series }, dates) {
+  const published = Object.keys(series).sort();
   if (published.length === 0) return null;
   const [firstDate] = published;
 
@@ -100,28 +108,28 @@ function movieLine(movie, dates) {
     label: movie.title,
     points: dates.map((date) => ({
       x: date,
-      y: date >= firstDate ? valueAsOf(profit, date) / MILLION : null,
+      y: date >= firstDate ? valueAsOf(series, date) / MILLION : null,
     })),
     releaseMarkers: {},
   };
 }
 
-function slateLines(campaign, dates, userId) {
-  return (campaign.movies || [])
-    .filter((movie) => movie.user_id === userId)
-    .map((movie) => movieLine(movie, dates))
+function slateLines(charted, dates, userId) {
+  return charted
+    .filter(({ movie }) => movie.user_id === userId)
+    .map((entry) => movieLine(entry, dates))
     .filter(Boolean);
 }
 
 // The Movies picked out in the table, in the order they were picked. Selection
 // order rather than Board order because the palette is handed out by index:
 // re-sorting here would repaint every line each time one was added.
-function selectedMovieLines(campaign, dates, movieIds) {
-  const byId = new Map((campaign.movies || []).map((movie) => [movie.imdb_id, movie]));
+function selectedMovieLines(charted, dates, movieIds) {
+  const byId = new Map(charted.map((entry) => [entry.movie.imdb_id, entry]));
   return movieIds
     .map((id) => byId.get(id))
     .filter(Boolean)
-    .map((movie) => movieLine(movie, dates))
+    .map((entry) => movieLine(entry, dates))
     .filter(Boolean);
 }
 
@@ -162,7 +170,9 @@ function chooseMode(activeUserIds, activeMovieIds) {
 }
 
 export function buildProfitSeries(campaign, activeUserIds, activeMovieIds = []) {
-  const dates = collectDates(campaign);
+  const boxOfficeAlone = scoresBoxOfficeAlone(campaign.ruleset);
+  const charted = chartedMovies(campaign, boxOfficeAlone);
+  const dates = collectDates(campaign, charted);
   const selected = (campaign.users || []).filter((user) => activeUserIds.includes(user.user_id));
 
   // The mode follows what was selected, not what resolved. Selecting one card
@@ -173,15 +183,16 @@ export function buildProfitSeries(campaign, activeUserIds, activeMovieIds = []) 
 
   let series;
   if (mode === 'movies') {
-    series = selectedMovieLines(campaign, dates, activeMovieIds);
+    series = selectedMovieLines(charted, dates, activeMovieIds);
   } else if (mode === 'slate') {
-    series = selected.flatMap((user) => slateLines(campaign, dates, user.user_id));
+    series = selected.flatMap((user) => slateLines(charted, dates, user.user_id));
   } else {
     series = userLines(campaign, dates, selected.length ? selected : campaign.users || []);
   }
 
   return {
     mode,
+    boxOfficeAlone,
     dates,
     series,
     trim: computeTrim(dates, series),

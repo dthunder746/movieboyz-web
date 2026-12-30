@@ -1,11 +1,11 @@
-// The profit chart. `profit-series.js` decides what to plot; this module turns
+// The Campaign chart. `profit-series.js` decides what to plot; this module turns
 // those lines into a Chart.js instance and owns the zoom, the pan and the
 // release-marker tooltip.
 //
 // Chart, its date adapter, Hammer and the zoom plugin are CDN globals loaded
 // before the module entry, as on the old site.
 
-import { fmt } from '../shared/format.js';
+import { fmt, fmtPoints } from '../shared/format.js';
 import { buildMoviePalette } from '../shared/palettes.js';
 import { chartColors, currentTheme } from '../shared/theme.js';
 
@@ -79,6 +79,7 @@ export function buildChart(campaign, activeUserIds, activeMovieIds, colorMap) {
   document.getElementById('chart-release-tip')?.remove();
 
   const built = buildProfitSeries(campaign, activeUserIds, activeMovieIds);
+  const figure = built.boxOfficeAlone ? fmt : fmtPoints;
   const colors = lineColors(built, colorMap);
   const datasets = built.series.map((line, index) => toDataset(line, colors[index]));
 
@@ -116,7 +117,7 @@ export function buildChart(campaign, activeUserIds, activeMovieIds, colorMap) {
           filter: (item) => item.parsed.y !== null,
           itemSort: (a, b) => b.parsed.y - a.parsed.y,
           callbacks: {
-            label: (context) => ` ${context.dataset.label}: ${fmt(context.parsed.y * MILLION)}`,
+            label: (context) => ` ${context.dataset.label}: ${figure(context.parsed.y * MILLION)}`,
           },
         },
         zoom: {
@@ -144,7 +145,7 @@ export function buildChart(campaign, activeUserIds, activeMovieIds, colorMap) {
           grid: { color: grid },
         },
         y: {
-          ticks: { color: tick, callback: (value) => fmt(value * MILLION) },
+          ticks: { color: tick, callback: (value) => figure(value * MILLION) },
           grid: { color: grid },
         },
       },

@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
 import { CAMPAIGN_CONTRACTS } from '../shared/testing/contracts.js';
+import everyPart from '../shared/testing/fixtures/contract-4-every-part.json';
 
 import { buildProfitSeries } from './profit-series.js';
 
@@ -222,5 +223,56 @@ describe.each(CAMPAIGN_CONTRACTS)('buildProfitSeries trim on $contract', ({ publ
     const { trim, dates } = buildProfitSeries(empty, []);
     expect(dates).toEqual([]);
     expect(trim).toEqual({ initialMin: null, limitMin: null, limitMax: null });
+  });
+});
+
+describe('buildProfitSeries in a Campaign scoring more than the box office', () => {
+  const [bomb, hit] = everyPart.movies;
+  const lineOf = (movie, rules = {}) => {
+    const scored = {
+      ...everyPart, ruleset: { ...everyPart.ruleset, ...rules }, movies: [bomb, { ...hit, ...movie }],
+    };
+    return buildProfitSeries(scored, ['marcus']).series[0]?.points ?? null;
+  };
+  const at = (points, date) => points.find((point) => point.x === date).y;
+
+  it("draws each Movie's Score, ending on its published Score", () => {
+    const { series } = buildProfitSeries(everyPart, [], [bomb.imdb_id, hit.imdb_id]);
+    expect(series.map((line) => line.points.at(-1))).toEqual([
+      { x: '2026-08-06', y: -236.22406 },
+      { x: '2026-08-06', y: 100 },
+    ]);
+  });
+
+  it('starts at the first day of Score and holds it between changes', () => {
+    const points = lineOf();
+    expect(at(points, '2026-06-04')).toBe(0);
+    expect(at(points, '2026-06-05')).toBe(71);
+    expect(at(points, '2026-06-07')).toBe(71);
+    expect(at(points, '2026-06-08')).toBe(74);
+  });
+
+  it('shows the lost Breakeven of a Movie that took nothing from its release', () => {
+    const points = lineOf({ score: { '2026-06-04': 0 }, score_td: -10 * MILLION });
+    expect(at(points, '2026-06-04')).toBe(0);
+    expect(at(points, '2026-06-05')).toBe(-10);
+    expect(points.at(-1).y).toBe(-10);
+  });
+
+  it('stops at the latest date', () => {
+    const points = lineOf({ score: { ...hit.score, '2026-09-01': 500 * MILLION } });
+    expect(points.at(-1)).toEqual({ x: '2026-08-06', y: 100 });
+  });
+
+  it('draws no line for a Movie with no Score yet', () => {
+    expect(lineOf({ score: { '2026-06-04': 0 }, score_td: null })).toBeNull();
+  });
+
+  it('draws Score with the box office off', () => {
+    const points = lineOf(
+      { score: { '2026-06-05': 100 * MILLION }, score_td: 100 * MILLION, profit_td: null },
+      { box_office: { on: false } },
+    );
+    expect(points.at(-1).y).toBe(100);
   });
 });

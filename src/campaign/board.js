@@ -84,7 +84,7 @@ function measurementDate(campaign, slices) {
 
 // Whether the Ruleset scores the box office and nothing else. A contract 3 file
 // lists no Scoring categories, because the box office was the only one.
-function scoresBoxOfficeAlone(ruleset) {
+export function scoresBoxOfficeAlone(ruleset) {
   return Object.entries(ruleset ?? {}).every(([name, setting]) => (
     typeof setting?.on !== 'boolean' || setting.on === (name === 'box_office')
   ));
