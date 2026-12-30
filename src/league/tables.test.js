@@ -1,13 +1,9 @@
 import { describe, expect, it } from 'vitest';
 
-import { buildBoard } from '../campaign/board.js';
-import { buildStandings } from '../campaign/standings.js';
-import everyPart from '../shared/testing/fixtures/contract-4-every-part.json';
 import contract4 from '../shared/testing/fixtures/contract-4.json';
 
 import { allTimeBody, allTimeHead, allTimeNote } from './all-time-table.js';
 import { buildAllTimeRows } from './all-time.js';
-import { buildYearStandings } from './standings.js';
 import { standingsTable } from './standings-table.js';
 
 const lines = (markup) => markup.replace(/></g, '>\n<');
@@ -31,6 +27,13 @@ describe('a League whose years all score the box office alone', () => {
   it('keeps its All time table', () => {
     const rows = buildAllTimeRows(BOX_OFFICE_YEARS);
     expect(lines(allTimeHead(rows) + allTimeBody(rows))).toMatchSnapshot();
+  });
+
+  it('calls the ranking a profit', () => {
+    expect(allTimeNote(buildAllTimeRows(BOX_OFFICE_YEARS))).toBe(
+      'Every player who has competed, ranked by all-time profit. Each year\'s profit is added'
+      + ' according to the rules used that year.',
+    );
   });
 
   it('keeps a year’s standings', () => {
@@ -84,8 +87,10 @@ describe('a League with a year that scores more than the box office', () => {
   });
 
   it('calls the ranking a score', () => {
-    expect(allTimeNote(rows)).toContain('ranked by all-time score');
-    expect(allTimeNote(buildAllTimeRows(BOX_OFFICE_YEARS))).toContain('ranked by all-time profit');
+    expect(allTimeNote(rows)).toBe(
+      'Every player who has competed, ranked by all-time score. Each year\'s score is added'
+      + ' according to the rules used that year.',
+    );
   });
 });
 
@@ -179,16 +184,5 @@ describe('the standings of a year that scores more than the box office', () => {
       .map(([, , text]) => text);
 
     expect(kept).toEqual(['Player', 'Bombs', 'Total']);
-  });
-
-  it('agrees with the scorecards', () => {
-    for (const campaign of [year(), everyPart]) {
-      const league = buildYearStandings(campaign).rows;
-      const scorecards = buildStandings(campaign, buildBoard(campaign, [])).rows;
-      expect(league.map((row) => row.totalParts)).toEqual(scorecards.map((row) => row.totalParts));
-      for (const row of league) {
-        expect(row.totalParts.reduce((sum, part) => sum + part.value, 0)).toBe(row.total);
-      }
-    }
   });
 });

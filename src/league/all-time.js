@@ -28,17 +28,14 @@ export function buildAllTimeRows(landing) {
     // registry to look an id up in. A row that arrives without one still names
     // somebody rather than nobody.
     username: standing.username ?? standing.user_id,
-    // CONTEXT.md: All time score.
     score: allTimeFigure(standing),
-    // The money the score is made from, with every bomb modelled as
-    // a forced co-production (spec #58, decision 13). `breakeven` is that
-    // co-production total and not an all-time break-even line: there is none,
-    // because each year's multiplier is inside each year's figures already.
+    // Bombs count as shares of the Movies they landed from (CONTEXT.md: All time
+    // score), so `breakeven` is not an all-time break-even line.
     gross: orNull(standing.gross),
     breakeven: orNull(standing.breakeven),
     beyondTheBoxOffice: orNull(standing.beyond_the_box_office),
-    // The same money counted from both ends: what other Users' bombs paid this
-    // User, and what this User's own bombs paid the rest of the Roster. They
+    // Bombs counted from both ends: what other Users' bombs passed to this
+    // User, and what this User's own bombs passed to the rest of the Roster. They
     // are two views of one figure rather than an identity, because one is read
     // back rounded and the other is computed unrounded.
     bombAbsorbed: orNull(standing.bomb_impact_absorbed),

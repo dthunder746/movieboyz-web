@@ -8,7 +8,7 @@
 
 import { daysBetween } from '../shared/format.js';
 import { movieScoreToDate, slateSeries } from '../shared/score-fields.js';
-import { totalPartsByUser } from '../shared/total-parts.js';
+import { totalPartsByUser, withoutEmptyDiminishing } from '../shared/total-parts.js';
 
 import { usernameMap } from './board.js';
 
@@ -111,6 +111,7 @@ export function buildStandings(campaign, board) {
   const partsByUser = board ? totalPartsByUser(campaign) : null;
 
   const rows = (campaign.users || []).map((user) => {
+    const parts = partsByUser?.get(user.user_id);
     const slate = (campaign.movies || []).filter((movie) => movie.user_id === user.user_id);
     const slateProfit = valueAt(slateSeries(user), latestDate);
 
@@ -132,7 +133,7 @@ export function buildStandings(campaign, board) {
       total: user.total ?? null,
       slateProfit,
       bombImpact: valueAt(user.bomb_impact, latestDate),
-      totalParts: partsByUser?.get(user.user_id) ?? null,
+      totalParts: parts ? withoutEmptyDiminishing(parts) : null,
       // Published, not derived. Excluding a bomb's Breakeven from the
       // denominator is a scoring rule, so it belongs where the rest of them
       // are (`processor.scoring.slate_roi`, ADR 0003) rather than in a

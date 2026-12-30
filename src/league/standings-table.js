@@ -2,9 +2,10 @@
 // DOM.
 
 import {
-  colorClass, escapeHtml, fmt, fmtPct, fmtPoints, signed,
+  colorClass, escapeHtml, fmt, fmtPct, fmtPoints,
 } from '../shared/format.js';
 import { buildColorMap } from '../shared/palettes.js';
+import { partFigure, partHeading } from '../shared/total-parts.js';
 
 import { buildYearStandings } from './standings.js';
 
@@ -48,30 +49,21 @@ const NOT_ON_A_PHONE = ' d-none d-sm-table-cell';
 
 const phoneClass = (part) => (part.key === 'bomb_impact' ? '' : NOT_ON_A_PHONE);
 
-function partHeading(part) {
-  const text = part.key === 'bomb_impact' ? 'Bombs' : (part.heading ?? part.label);
-  const full = part.heading ? ` title="${part.label}"` : '';
-  return `<th scope="col" class="league-num-col${phoneClass(part)}"${full}>${text}</th>`;
+function headingCell(part) {
+  const { text, title } = partHeading(part);
+  return `<th scope="col" class="league-num-col${phoneClass(part)}"${title}>`
+    + `${part.key === 'bomb_impact' ? 'Bombs' : text}</th>`;
 }
 
-function partCell(part, row) {
-  // A User whose Movies lost nothing to Diminishing returns has no such part.
-  const value = row.totalParts.find(({ key }) => key === part.key)?.value ?? 0;
-  const figure = part.money ? fmt(value) : signed(value, fmtPoints(value));
-  return `<td class="league-num${phoneClass(part)}">${figure}</td>`;
+function partCell(part) {
+  return `<td class="league-num${phoneClass(part)}">${partFigure(part)}</td>`;
 }
 
 function scoreTable(rows, colorMap) {
-  // Users differ only in whether they have Diminishing returns, so the longest
-  // list names every column.
-  const columns = rows
-    .map((row) => row.totalParts)
-    .reduce((longest, parts) => (parts.length > longest.length ? parts : longest));
-
   const body = rows.map((row) => '<tr>'
     + `<th scope="row" class="league-rank${NOT_ON_A_PHONE}">${row.rank}</th>`
     + userCell(row, colorMap)
-    + columns.map((part) => partCell(part, row)).join('')
+    + row.totalParts.map(partCell).join('')
     + `<td class="league-num ${colorClass(row.total)}">${fmtPoints(row.total)}</td>`
     + '</tr>');
 
@@ -79,7 +71,7 @@ function scoreTable(rows, colorMap) {
     + '<thead><tr>'
     + `<th scope="col" class="league-rank-col${NOT_ON_A_PHONE}">#</th>`
     + '<th scope="col">Player</th>'
-    + columns.map(partHeading).join('')
+    + rows[0].totalParts.map(headingCell).join('')
     + '<th scope="col" class="league-num-col">Total</th>'
     + '</tr></thead>'
     + `<tbody>${body.join('')}</tbody>`

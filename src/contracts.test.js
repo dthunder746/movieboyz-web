@@ -84,6 +84,28 @@ describe('a Campaign on contract 4 scoring every part', () => {
     expect(everyPart.users.map((user) => user.total)).toContain(-126_224_060);
   });
 
+  it('gives the League page a list of parts that adds up to each total, the same for every User', () => {
+    const { rows } = buildYearStandings(everyPart);
+
+    for (const { total, totalParts } of rows) {
+      expect(totalParts.map((part) => part.key)).toEqual([
+        'profit', 'metacritic', 'oscars', 'diminishing_returns', 'bomb_impact', 'watch_bonus',
+      ]);
+      expect(totalParts.reduce((sum, part) => sum + part.value, 0)).toBe(total);
+    }
+  });
+
+  it('puts the same parts on the League page and the scorecards', () => {
+    const league = buildYearStandings(everyPart).rows;
+    const scorecards = buildStandings(everyPart, buildBoard(everyPart, [])).rows;
+    const [chris, marcus] = league.map((row) => row.totalParts);
+
+    expect(scorecards.map((row) => row.totalParts)).toEqual([
+      chris.filter((part) => part.key !== 'diminishing_returns'),
+      marcus,
+    ]);
+  });
+
   it('draws a Movie’s Score, the figure its Score column carries', () => {
     const { series: [line] } = buildChartSeries(everyPart, [], [HIT]);
 

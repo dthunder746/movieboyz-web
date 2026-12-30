@@ -9,7 +9,7 @@
 // the dependency.
 
 import {
-  colorClass, escapeHtml, fmt, fmtPct, fmtPoints, fmtPointsAdded, signed,
+  colorClass, escapeHtml, fmt, fmtPct, fmtPoints, fmtPointsAdded,
 } from '../shared/format.js';
 
 import { markedTitle, movieTitleLink } from '../shared/cards.js';
@@ -18,6 +18,7 @@ import { pickIcon } from '../shared/icons.js';
 import { ratingIconUrl } from '../shared/location.js';
 import { LETTERBOXD_ICON, ratingSource } from '../shared/ratings.js';
 import { scoreTrigger } from '../shared/score-breakdown.js';
+import { partFigure, partHeading } from '../shared/total-parts.js';
 
 const BOMB_ICON_SM = '<svg xmlns="http://www.w3.org/2000/svg" width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="13" r="9"/><path d="m19.5 9.5 1.8-1.8a2.4 2.4 0 0 0 0-3.4l-1.6-1.6a2.4 2.4 0 0 0-3.4 0l-1.8 1.8"/><path d="m22 2-1.5 1.5"/></svg>';
 
@@ -112,12 +113,11 @@ function boxOfficeStats(row) {
 // ── A Campaign scoring more than the box office ───────────────────────────
 
 function totalPartsMarkup(parts) {
-  const cells = parts.map(({ label, heading, money, value }) => {
-    const figure = money ? fmt(value) : signed(value, fmtPoints(value));
-    const full = heading ? ` title="${label}"` : '';
+  const cells = parts.map((part) => {
+    const { text, title } = partHeading(part);
     return '<div class="scorecard-stat">'
-      + `<div class="scorecard-stat-value ${colorClass(value)}">${figure}</div>`
-      + `<div class="scorecard-stat-label"${full}>${heading ?? label}</div>`
+      + `<div class="scorecard-stat-value ${colorClass(part.value)}">${partFigure(part)}</div>`
+      + `<div class="scorecard-stat-label"${title}>${text}</div>`
       + '</div>';
   });
   return `<div class="scorecard-stats scorecard-total-parts">${cells.join('')}</div>`;

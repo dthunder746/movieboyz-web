@@ -49,10 +49,8 @@ function allTimeRow(row, beyond) {
   return '<tr>'
     + `<th scope="row" class="league-rank">${row.rank}</th>`
     + `<td class="league-user">${escapeHtml(row.username)}</td>`
-    // The total is the only coloured figure here, and it is coloured the way
-    // the Campaign page colours one, so being in the red reads the same
-    // everywhere. The two bomb columns are what moved rather than what was won,
-    // and their sign says which way it went rather than how a year is going.
+    // Only the total is coloured. A bomb column's sign says which way it went,
+    // not how a year is going.
     + figureCell(figure(row.score), colorClass(row.score))
     + figureCell(fmt(row.gross))
     + figureCell(fmt(row.breakeven))
