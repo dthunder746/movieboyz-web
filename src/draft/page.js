@@ -196,7 +196,8 @@ function init({ campaign, slices }) {
     // does not make the year's figures go away (#88).
     const whatifEnabled = whatifStore.getState().enabled;
     buildStandingsStrip(
-      whatifStandings(currentView),
+      board,
+      whatifStandings(board, currentView.rows),
       colorMap,
       standingsEl,
       { enabled: whatifEnabled },

@@ -2499,7 +2499,7 @@ button.league-card-header:hover {
 
 /* The strip collapses in and out with the what-if banner, on the same class
    and the same transition. `max-height` is a ceiling rather than a height: it
-   only has to clear a header and five rows. */
+   only has to clear a header, five rows and the note. */
 #draft-standings {
   opacity: 0;
   max-height: 0;
@@ -2578,6 +2578,12 @@ button.league-card-header:hover {
   text-transform: uppercase;
   color: var(--bs-secondary-color);
   border-top: 0;
+}
+
+.draft-standings-note {
+  margin-top: 0.35rem;
+  font-size: 0.75rem;
+  color: var(--bs-secondary-color);
 }
 
 .draft-standings-order {

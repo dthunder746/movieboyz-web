@@ -21,7 +21,7 @@ The sixth is a score of its own, and it is the exception above
 | `totalParts` | `src/campaign/standings.js` | What a User's Season Total is made of: each published part added up over their scored Picks, beside the published Bomb impact and Watch bonus. Used only where the Campaign scores more than the box office. |
 | `ratingLabel` | `src/shared/score-breakdown.js` | How far a Movie's published Rating sits from the Ruleset's baseline, shown beside the points it earned. |
 | `leaderboardForDraft` | `src/draft/season-helpers.js` | A User's published Scores to date added up over the Picks they hold on one Season's draft board, alts left out, so the board can be ordered. |
-| `whatifStandings` | `src/draft/standings.js` | Every roster User's whole year total under the swaps a reader has made on the draft board, bomb split and all. The only figure the site scores for itself. |
+| `whatifStandings` | `src/draft/standings.js` | Every roster User's published total plus what the swaps a reader has made on the draft board change, bomb split and all. The only figure the site scores for itself. |
 
 The line between the two kinds is whether changing the figure would change who
 wins. None of the first five would: each is a published number restated for a
@@ -51,11 +51,11 @@ with is conditional. It was accepted on three grounds. What-if Standings are
 hypothetical by construction: they are never published and they never feed the
 Mega league. They are visibly fenced behind a mode the reader has to turn on.
 And there is nothing upstream could publish instead, because the swaps exist
-only in one browser. The arithmetic mirrors the processor's closely enough to
-reproduce every published total to the dollar when no swaps are applied, except
-in a Campaign with the Watch bonus or `targeted` bombs, because the artifact
-does not say who watched what or who was targeted. The tests beside
-`src/draft/standings.js` hold it to that.
+only in one browser. The totals start from the published ones, so with no swaps
+they are the published ones. Two things stay approximate, because the artifact
+does not say who watched what or who was targeted: the Watch bonus keeps its
+published value, and a swapped `targeted` bomb lands on every other Rostered
+User. The strip says so where either rule is on.
 
 ## Branches
 
