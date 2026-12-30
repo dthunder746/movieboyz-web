@@ -192,6 +192,16 @@ describe('whatifStandings', () => {
     });
   });
 
+  it('lands a swapped targeted bomb on every other Rostered User', () => {
+    const board = view({
+      bombMode: 'targeted',
+      publishedTotals: { a: 0, b: -300, c: 0 },
+      rows: [pick('a', 'bomb', -300)],
+    });
+    const deltas = whatifStandings(board, [pick('a', 'bomb', -500)]).map((row) => [row.userId, row.delta]);
+    expect(Object.fromEntries(deltas)).toEqual({ a: 0, b: -200, c: -200 });
+  });
+
   it('leaves the delta and the rank change unknown for a User with no published total', () => {
     const rows = whatifStandings(view({
       publishedTotals: { a: 250 },

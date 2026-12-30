@@ -17,7 +17,7 @@ import { scoreFormat } from './score-text.js';
 function noteHtml({ watchBonusOn, bombMode }) {
   const notes = [];
   if (watchBonusOn) notes.push('The Watch bonus stays as published, whatever you swap.');
-  if (bombMode === 'targeted') notes.push('A swapped bomb counts against every other player.');
+  if (bombMode === 'targeted') notes.push('A swapped bomb lands on every other player.');
   return notes.length ? `<div class="draft-standings-note">${notes.join(' ')}</div>` : '';
 }
 

@@ -54,8 +54,8 @@ And there is nothing upstream could publish instead, because the swaps exist
 only in one browser. The totals start from the published ones, so with no swaps
 they are the published ones. Two things stay approximate, because the artifact
 does not say who watched what or who was targeted: the Watch bonus keeps its
-published value, and a swapped `targeted` bomb lands on every other player. The
-strip says so where either rule is on.
+published value, and a swapped `targeted` bomb lands on every other Rostered
+User. The strip says so where either rule is on.
 
 ## Branches
 

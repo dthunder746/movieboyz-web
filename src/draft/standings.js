@@ -45,8 +45,8 @@ function rankMap(entries) {
 }
 
 // Each User's total from the Scores of the Movies in `rows`. The Watch bonus is
-// not in it, and a `targeted` bomb lands on every other player, because the
-// artifact publishes neither Watches nor Bomb targets.
+// not in it, and a `targeted` bomb lands on every other Rostered User, because
+// the artifact publishes neither Watches nor Bomb targets.
 function rebuiltTotals(board, rows) {
   const roster = (board?.users || []).map((user) => user.userId);
 
@@ -92,12 +92,12 @@ function rebuiltTotals(board, rows) {
   )));
 }
 
-// The Standings with the Board's rows swapped for `rows`, highest total first. A
-// User with no published total gets the rebuilt one, and no change.
-export function whatifStandings(board, rows = board?.rows) {
+// The Standings under the reader's swaps, highest total first. A User
+// with no published total gets the rebuilt one, and no change.
+export function whatifStandings(board, swappedRows = board?.rows) {
   const published = board?.publishedTotals || {};
   const before = rebuiltTotals(board, board?.rows);
-  const after = rebuiltTotals(board, rows);
+  const after = rebuiltTotals(board, swappedRows);
 
   const totals = (board?.users || []).map(({ userId, username }) => {
     const publishedTotal = published[userId] ?? null;

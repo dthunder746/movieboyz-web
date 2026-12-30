@@ -7,7 +7,7 @@ import { applyToRows } from './whatif-store.js';
 import { BOX_OFFICE_ONLY, RULES_2027, sampleCampaign } from './testing/sample-campaign.js';
 
 const WATCH_NOTE = 'The Watch bonus stays as published, whatever you swap.';
-const BOMB_NOTE = 'A swapped bomb counts against every other player.';
+const BOMB_NOTE = 'A swapped bomb lands on every other player.';
 
 // Bo's bomb is cleared, which lifts Ann's total.
 function strip(ruleset) {
