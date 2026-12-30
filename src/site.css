@@ -497,6 +497,48 @@ body { font-size: 0.9rem; }
   border-bottom: none;
 }
 
+/* A Campaign scoring more than the box office. Its top row holds as many
+   figures as the Ruleset has parts, so the cells wrap and fill each line. */
+.scorecard-total-parts {
+  display: flex;
+  flex-wrap: wrap;
+}
+.scorecard-total-parts .scorecard-stat { flex: 1 1 84px; }
+@media (max-width: 575.98px) {
+  .scorecard-total-parts .scorecard-stat { flex-basis: 40%; }
+}
+
+/* The name takes what the figures leave and is cut short, so the table never
+   outgrows its card. */
+.scorecard-score-table { font-variant-numeric: tabular-nums; }
+.scorecard-score-table td:first-child {
+  width: 100%;
+  max-width: 0;
+}
+.scorecard-score-table :is(th, td):not(:first-child) { padding-left: 8px; }
+.scorecard-movie-name {
+  display: flex;
+  align-items: center;
+}
+.scorecard-movie-name .scorecard-pick-icon { flex: 0 0 auto; }
+.scorecard-movie-name .movie-title-link {
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
+}
+.scorecard-movie-name .movie-title-text {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+/* Room for `(+400m)`, so the ratings before it end on one line. */
+.rating-points {
+  display: inline-block;
+  min-width: 7.5ch;
+  text-align: right;
+}
+.scorecard-score { position: relative; }
+
 .scorecard-pick-icon {
   display: inline-flex;
   align-items: center;

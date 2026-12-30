@@ -323,7 +323,7 @@ function init({ campaign, slices }) {
 
   // ── First render ────────────────────────────────────────────────────────
 
-  buildScorecards(standings, colorMap);
+  buildScorecards(standings, colorMap, board);
   buildInfoCards(highlights, colorMap);
   rebuildChart([], []);
   renderTable(renderedMode);

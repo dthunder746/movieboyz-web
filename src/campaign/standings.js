@@ -9,7 +9,7 @@
 // its bomb exclusion was a scoring rule and ADR 0003 keeps those in one place.
 
 import { daysBetween } from '../shared/format.js';
-import { slateSeries } from '../shared/score-fields.js';
+import { movieScoreToDate, slateSeries } from '../shared/score-fields.js';
 
 import { usernameMap } from './board.js';
 
@@ -46,7 +46,39 @@ function pickView(movie, boardRow) {
     breakeven: movie.breakeven,
     grossTd: boardRow ? boardRow.grossTd : null,
     profitTd: movie.profit_td,
+    scoreTd: movieScoreToDate(movie),
+    scoreParts: boardRow?.scoreParts ?? {},
+    breakdown: boardRow?.breakdown ?? null,
+    ratings: boardRow?.ratings ?? null,
+    oscars: boardRow?.oscars ?? null,
   };
+}
+
+// What a User's Season Total is made of, in the order it is shown, or null
+// where the box office is all that scores. A bomb is left out because its Score
+// goes to its Bomb targets, and an alt because it scores nothing.
+function totalParts(campaign, board, user, slate, date) {
+  if (!board || board.boxOfficeAlone) return null;
+
+  const scored = slate.filter((movie) => movie.pick_type !== 'bomb' && movie.pick_type !== 'alt');
+  const sum = (figure) => scored.reduce((total, movie) => total + (figure(movie) ?? 0), 0);
+
+  const parts = [];
+  if (board.boxOfficeScored) {
+    parts.push({
+      key: 'profit', label: 'Profit', money: true, value: sum((movie) => movie.profit_td),
+    });
+  }
+  for (const { key, label, heading } of board.parts) {
+    const value = sum((movie) => board.byId.get(movie.imdb_id)?.scoreParts[key]);
+    if (key === 'diminishing_returns' && value === 0) continue;
+    parts.push({ key, label, heading, value });
+  }
+  parts.push({ key: 'bomb_impact', label: 'Bomb impact', value: valueAt(user.bomb_impact, date) ?? 0 });
+  if (campaign.ruleset.watch_bonus?.on) {
+    parts.push({ key: 'watch_bonus', label: 'Watch bonus', value: valueAt(user.watch_bonus, date) ?? 0 });
+  }
+  return parts;
 }
 
 // The scorecard's audience figure. Letterboxd alone, because that is the one
@@ -100,7 +132,13 @@ export function buildStandings(campaign, board) {
   // day. The two diverge when a capture lands gross that has not been scored
   // yet, and anchoring on the gross day would show a Pick as released while its
   // Profit still read as nothing.
-  const latestDate = campaign.latest_profit_date;
+  //
+  // A Campaign scoring more than the box office is anchored on the latest date
+  // instead, the day its published totals and Scores stand on, so that the parts
+  // of a total add up to it.
+  const latestDate = !board || board.boxOfficeAlone
+    ? campaign.latest_profit_date
+    : campaign.latest_date;
   const usernames = usernameMap(campaign);
 
   const rows = (campaign.users || []).map((user) => {
@@ -125,6 +163,7 @@ export function buildStandings(campaign, board) {
       total: user.total ?? null,
       slateProfit,
       bombImpact: valueAt(user.bomb_impact, latestDate),
+      totalParts: totalParts(campaign, board, user, slate, latestDate),
       // Published, not derived. Excluding a bomb's Breakeven from the
       // denominator is a scoring rule, so it belongs where the rest of them
       // are (`processor.scoring.slate_roi`, ADR 0003) rather than in a
