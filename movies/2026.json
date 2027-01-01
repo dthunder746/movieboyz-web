@@ -22015,7 +22015,7 @@
       "budget": 90000000,
       "estimated_budget": false,
       "season": "FALL",
-      "gross_td": 129714855,
+      "gross_td": 130045180,
       "days_running": 36,
       "daily_change": {
         "2026-11-22": 172429,
@@ -22040,7 +22040,8 @@
         "2026-12-19": 5634884,
         "2026-12-22": 5121631,
         "2026-12-27": 6091210,
-        "2026-12-30": 720900
+        "2026-12-30": 720900,
+        "2026-12-31": 330325
       },
       "weekly_gross": {
         "2026-W47": 172429,
@@ -22049,7 +22050,7 @@
         "2026-W50": 36369415,
         "2026-W51": 6230634,
         "2026-W52": 11212841,
-        "2026-W53": 720900
+        "2026-W53": 1051225
       },
       "gross": {
         "2026-04-13": 0,
@@ -22082,7 +22083,8 @@
         "2026-12-26": 122902745,
         "2026-12-27": 128993955,
         "2026-12-29": 128993955,
-        "2026-12-30": 129714855
+        "2026-12-30": 129714855,
+        "2026-12-31": 130045180
       },
       "ratings": {
         "fetched_at": "2026-12-28",
@@ -28147,57 +28149,6 @@
         }
       },
       "released_digital": "2026-07-14",
-      "status": "SCHEDULED",
-      "hype_score": null,
-      "bomb_hype_score": null,
-      "awards": []
-    },
-    {
-      "imdb_id": "tt38353588",
-      "title": "The Summer I Turned Pretty: The Movie",
-      "release_date": "2026-06-30",
-      "budget": null,
-      "estimated_budget": false,
-      "season": "SUMMER",
-      "gross_td": 0,
-      "days_running": 184,
-      "daily_change": {},
-      "weekly_gross": {},
-      "gross": {
-        "2026-12-30": 0
-      },
-      "ratings": {
-        "fetched_at": "2027-01-02",
-        "imdb": {
-          "score": null,
-          "votes": null
-        },
-        "rt_critic": {
-          "score": null,
-          "votes": null
-        },
-        "rt_audience": {
-          "score": null,
-          "votes": null
-        },
-        "metacritic": {
-          "score": null,
-          "votes": null
-        },
-        "tmdb": {
-          "score": null,
-          "votes": null
-        },
-        "letterboxd": {
-          "score": null,
-          "votes": null
-        },
-        "trakt": {
-          "score": 65,
-          "votes": 6
-        }
-      },
-      "released_digital": null,
       "status": "SCHEDULED",
       "hype_score": null,
       "bomb_hype_score": null,

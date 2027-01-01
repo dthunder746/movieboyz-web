@@ -3995,6 +3995,57 @@
       "awards": []
     },
     {
+      "imdb_id": "tt38353588",
+      "title": "The Summer I Turned Pretty: The Movie",
+      "release_date": "2027-06-30",
+      "budget": null,
+      "estimated_budget": false,
+      "season": null,
+      "gross_td": null,
+      "days_running": null,
+      "daily_change": {},
+      "weekly_gross": {},
+      "gross": {
+        "2026-12-30": 0
+      },
+      "ratings": {
+        "fetched_at": "2027-01-02",
+        "imdb": {
+          "score": null,
+          "votes": null
+        },
+        "rt_critic": {
+          "score": null,
+          "votes": null
+        },
+        "rt_audience": {
+          "score": null,
+          "votes": null
+        },
+        "metacritic": {
+          "score": null,
+          "votes": null
+        },
+        "tmdb": {
+          "score": null,
+          "votes": null
+        },
+        "letterboxd": {
+          "score": null,
+          "votes": null
+        },
+        "trakt": {
+          "score": 65,
+          "votes": 6
+        }
+      },
+      "released_digital": null,
+      "status": "SCHEDULED",
+      "hype_score": 0.0,
+      "bomb_hype_score": 0.0,
+      "awards": []
+    },
+    {
       "imdb_id": "tt38492840",
       "title": "Play House",
       "release_date": "2027-04-02",

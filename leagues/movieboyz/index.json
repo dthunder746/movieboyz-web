@@ -1,6 +1,6 @@
 {
   "contract_version": 4,
-  "generated_at": "2027-01-01T22:42:11.570312Z",
+  "generated_at": "2027-01-01T23:42:20.067192Z",
   "league_slug": "movieboyz",
   "league_name": "MovieBoyz",
   "all_time": [
@@ -47,8 +47,8 @@
       "user_id": "chris",
       "username": "Chris",
       "color": "#4e79a7",
-      "score": 1302362368,
-      "gross": 3834862368.5,
+      "score": 1302692693,
+      "gross": 3835192693.5,
       "breakeven": 2532500000,
       "beyond_the_box_office": 0,
       "bomb_impact_absorbed": -117012774,
