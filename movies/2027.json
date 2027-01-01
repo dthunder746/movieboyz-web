@@ -1567,10 +1567,10 @@
         "2026-12-11": 0
       },
       "ratings": {
-        "fetched_at": "2026-12-26",
+        "fetched_at": "2027-01-02",
         "imdb": {
           "score": 81,
-          "votes": 101
+          "votes": 108
         },
         "rt_critic": {
           "score": null,
@@ -2379,7 +2379,7 @@
         "2026-11-20": 0
       },
       "ratings": {
-        "fetched_at": "2027-01-01",
+        "fetched_at": "2027-01-02",
         "imdb": {
           "score": null,
           "votes": null
